@@ -1,0 +1,16 @@
+{
+  "name": "CompareTable - ThreeRows",
+  "id": "7639936f-1476-4b40-ab7f-1dd5a3b9f55d",
+  "url": "/isolated-components/CompareTable?s=ThreeRows",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "CompareTable",
+  "scenarioType": "component",
+  "description": "The CompareTable component."
+}

@@ -1,0 +1,263 @@
+{
+  "entities": {
+    "lib/landing/content.ts::CompareRowData": {
+      "filePath": "lib/landing/content.ts",
+      "importedBy": [
+        "components/landing/Compare.tsx::Compare"
+      ],
+      "imports": [],
+      "name": "CompareRowData"
+    },
+    "lib/landing/content.ts::FOOTER_SERVICE_LINKS": {
+      "filePath": "lib/landing/content.ts",
+      "importedBy": [
+        "components/landing/footer/FooterTop.tsx::FooterTop"
+      ],
+      "imports": [
+        "lib/landing/content.ts::NavLink"
+      ],
+      "name": "FOOTER_SERVICE_LINKS"
+    },
+    "lib/landing/content.ts::NavLink": {
+      "filePath": "lib/landing/content.ts",
+      "importedBy": [
+        "lib/landing/content.ts::FOOTER_SERVICE_LINKS"
+      ],
+      "imports": [],
+      "name": "NavLink"
+    },
+    "lib/landing/content.ts::ServiceData": {
+      "filePath": "lib/landing/content.ts",
+      "importedBy": [
+        "components/landing/Services.tsx::Services"
+      ],
+      "imports": [],
+      "name": "ServiceData"
+    },
+    "lib/landing/content.ts::TestimonialData": {
+      "filePath": "lib/landing/content.ts",
+      "importedBy": [
+        "components/landing/Testimonials.tsx::Testimonials"
+      ],
+      "imports": [],
+      "name": "TestimonialData"
+    },
+    "lib/landing/content.ts::__file_root__": {
+      "filePath": "lib/landing/content.ts",
+      "importedBy": [
+        "components/landing/Compare.tsx::Compare",
+        "components/landing/Credentials.tsx::Credentials",
+        "components/landing/Services.tsx::Services",
+        "components/landing/SiteFooter.tsx::SiteFooter",
+        "components/landing/SiteHeader.tsx::SiteHeader",
+        "components/landing/Testimonials.tsx::Testimonials",
+        "components/landing/compare/CompareRow.tsx::__file_root__",
+        "components/landing/compare/CompareTable.tsx::__file_root__",
+        "components/landing/footer/FooterLegal.tsx::__file_root__",
+        "components/landing/footer/FooterLinkColumn.tsx::__file_root__",
+        "components/landing/footer/FooterTop.tsx::FooterTop",
+        "components/landing/header/DesktopNav.tsx::__file_root__",
+        "components/landing/header/MobileMenu.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "lib/landing/differencePoints.tsx::__file_root__": {
+      "filePath": "lib/landing/differencePoints.tsx",
+      "importedBy": [
+        "components/landing/Difference.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "lib/landing/format.test.ts::__file_root__": {
+      "filePath": "lib/landing/format.test.ts",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/format.ts::padIndex"
+      ],
+      "name": "__file_root__"
+    },
+    "lib/landing/format.ts::padIndex": {
+      "filePath": "lib/landing/format.ts",
+      "importedBy": [
+        "components/landing/difference/DifferencePanel.tsx::DifferencePanel",
+        "components/landing/difference/DifferenceTab.tsx::DifferenceTab",
+        "components/landing/header/MobileMenu.tsx::MobileMenu",
+        "components/landing/services/IndustryChip.tsx::IndustryChip",
+        "components/landing/services/ServiceItem.tsx::ServiceItem",
+        "lib/landing/format.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "padIndex"
+    },
+    "lib/landing/nav.test.ts::__file_root__": {
+      "filePath": "lib/landing/nav.test.ts",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/nav.ts::anchorScrollBehavior",
+        "lib/landing/nav.ts::headerClassName",
+        "lib/landing/nav.ts::isScrollableAnchor",
+        "lib/landing/nav.ts::navLinkProps"
+      ],
+      "name": "__file_root__"
+    },
+    "lib/landing/nav.ts::anchorScrollBehavior": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [
+        "lib/landing/hooks/useSmoothAnchorScroll.ts::useSmoothAnchorScroll",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "anchorScrollBehavior"
+    },
+    "lib/landing/nav.ts::headerClassName": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "headerClassName"
+    },
+    "lib/landing/nav.ts::isScrollableAnchor": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [
+        "lib/landing/hooks/useSmoothAnchorScroll.ts::useSmoothAnchorScroll",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "isScrollableAnchor"
+    },
+    "lib/landing/nav.ts::navLinkProps": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [
+        "components/landing/header/DesktopNav.tsx::DesktopNav",
+        "components/landing/header/MobileMenu.tsx::MobileMenu",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "navLinkProps"
+    },
+    "lib/landing/scrollMath.test.ts::__file_root__": {
+      "filePath": "lib/landing/scrollMath.test.ts",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/scrollMath.ts::activeIndexFromScroll",
+        "lib/landing/scrollMath.ts::activeSectionKey",
+        "lib/landing/scrollMath.ts::jumpScrollTop",
+        "lib/landing/scrollMath.ts::sectionTops"
+      ],
+      "name": "__file_root__"
+    },
+    "lib/landing/scrollMath.ts::activeIndexFromScroll": {
+      "filePath": "lib/landing/scrollMath.ts",
+      "importedBy": [
+        "lib/landing/hooks/useScrollDrivenIndex.ts::useScrollDrivenIndex",
+        "lib/landing/scrollMath.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "activeIndexFromScroll"
+    },
+    "lib/landing/scrollMath.ts::activeSectionKey": {
+      "filePath": "lib/landing/scrollMath.ts",
+      "importedBy": [
+        "lib/landing/hooks/useActiveSection.ts::useActiveSection",
+        "lib/landing/scrollMath.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "activeSectionKey"
+    },
+    "lib/landing/scrollMath.ts::jumpScrollTop": {
+      "filePath": "lib/landing/scrollMath.ts",
+      "importedBy": [
+        "lib/landing/hooks/useScrollDrivenIndex.ts::useScrollDrivenIndex",
+        "lib/landing/scrollMath.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "jumpScrollTop"
+    },
+    "lib/landing/scrollMath.ts::sectionTops": {
+      "filePath": "lib/landing/scrollMath.ts",
+      "importedBy": [
+        "lib/landing/hooks/useActiveSection.ts::useActiveSection",
+        "lib/landing/scrollMath.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "sectionTops"
+    }
+  },
+  "files": {
+    "lib/landing/content.ts": {
+      "importedBy": [
+        "components/landing/Compare.tsx",
+        "components/landing/Credentials.tsx",
+        "components/landing/Services.tsx",
+        "components/landing/SiteFooter.tsx",
+        "components/landing/SiteHeader.tsx",
+        "components/landing/Testimonials.tsx",
+        "components/landing/compare/CompareRow.tsx",
+        "components/landing/compare/CompareTable.tsx",
+        "components/landing/footer/FooterLegal.tsx",
+        "components/landing/footer/FooterLinkColumn.tsx",
+        "components/landing/footer/FooterTop.tsx",
+        "components/landing/header/DesktopNav.tsx",
+        "components/landing/header/MobileMenu.tsx"
+      ],
+      "imports": []
+    },
+    "lib/landing/differencePoints.tsx": {
+      "importedBy": [
+        "components/landing/Difference.tsx"
+      ],
+      "imports": []
+    },
+    "lib/landing/format.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "lib/landing/format.ts"
+      ]
+    },
+    "lib/landing/format.ts": {
+      "importedBy": [
+        "components/landing/difference/DifferencePanel.tsx",
+        "components/landing/difference/DifferenceTab.tsx",
+        "components/landing/header/MobileMenu.tsx",
+        "components/landing/services/IndustryChip.tsx",
+        "components/landing/services/ServiceItem.tsx",
+        "lib/landing/format.test.ts"
+      ],
+      "imports": []
+    },
+    "lib/landing/nav.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "lib/landing/nav.ts"
+      ]
+    },
+    "lib/landing/nav.ts": {
+      "importedBy": [
+        "components/landing/SiteHeader.tsx",
+        "components/landing/header/DesktopNav.tsx",
+        "components/landing/header/MobileMenu.tsx",
+        "lib/landing/hooks/useSmoothAnchorScroll.ts",
+        "lib/landing/nav.test.ts"
+      ],
+      "imports": []
+    },
+    "lib/landing/scrollMath.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "lib/landing/scrollMath.ts"
+      ]
+    },
+    "lib/landing/scrollMath.ts": {
+      "importedBy": [
+        "lib/landing/hooks/useActiveSection.ts",
+        "lib/landing/hooks/useScrollDrivenIndex.ts",
+        "lib/landing/scrollMath.test.ts"
+      ],
+      "imports": []
+    }
+  }
+}

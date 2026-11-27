@@ -1,0 +1,16 @@
+{
+  "name": "HeroText - Default",
+  "id": "440db03f-a5c4-4e43-9be9-16655f1347f2",
+  "url": "/isolated-components/HeroText?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "HeroText",
+  "scenarioType": "component",
+  "description": "The HeroText component."
+}

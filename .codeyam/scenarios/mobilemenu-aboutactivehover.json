@@ -1,0 +1,21 @@
+{
+  "name": "MobileMenu - AboutActiveHover",
+  "id": "9976905d-0196-4e66-89dd-713cdb0716d2",
+  "url": "/isolated-components/MobileMenu?s=AboutActiveHover",
+  "dimensions": [
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "MobileMenu",
+  "scenarioType": "component",
+  "description": "The MobileMenu component.",
+  "interactions": [
+    {
+      "action": "hover",
+      "text": "What We Do"
+    }
+  ]
+}

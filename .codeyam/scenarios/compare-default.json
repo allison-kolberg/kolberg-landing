@@ -1,0 +1,16 @@
+{
+  "name": "Compare - Default",
+  "id": "36960d30-4a60-4e26-a833-0b38cf48f61f",
+  "url": "/isolated-components/Compare?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Compare",
+  "scenarioType": "component",
+  "description": "The Compare component."
+}

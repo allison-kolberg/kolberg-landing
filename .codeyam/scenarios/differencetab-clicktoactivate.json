@@ -1,0 +1,21 @@
+{
+  "name": "DifferenceTab - ClickToActivate",
+  "id": "9b8575eb-f05e-49e0-9da6-b388bed533b9",
+  "url": "/isolated-components/DifferenceTab?s=ClickToActivate",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "DifferenceTab",
+  "scenarioType": "component",
+  "description": "The DifferenceTab component.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Business-minded counsel"
+    }
+  ]
+}

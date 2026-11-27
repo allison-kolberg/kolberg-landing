@@ -1,0 +1,15 @@
+{
+  "name": "AboutCloser - Default",
+  "id": "b7784545-26e9-4626-8fcc-0eea917425ee",
+  "url": "/isolated-components/AboutCloser?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "AboutCloser",
+  "scenarioType": "component",
+  "description": "The AboutCloser component."
+}

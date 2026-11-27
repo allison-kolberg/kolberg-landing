@@ -1,0 +1,15 @@
+{
+  "name": "TestimonialsHead - Default",
+  "id": "179b5ab9-1e2c-4d1c-b4ff-cf3ef0910b2d",
+  "url": "/isolated-components/TestimonialsHead?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "TestimonialsHead",
+  "scenarioType": "component",
+  "description": "The TestimonialsHead component."
+}

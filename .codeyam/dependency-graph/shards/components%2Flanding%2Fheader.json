@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "components/landing/header/BurgerButton.tsx::BurgerButton": {
+      "filePath": "components/landing/header/BurgerButton.tsx",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader"
+      ],
+      "imports": [],
+      "name": "BurgerButton"
+    },
+    "components/landing/header/DesktopNav.tsx::DesktopNav": {
+      "filePath": "components/landing/header/DesktopNav.tsx",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader"
+      ],
+      "imports": [
+        "lib/landing/nav.ts::navLinkProps"
+      ],
+      "name": "DesktopNav"
+    },
+    "components/landing/header/DesktopNav.tsx::__file_root__": {
+      "filePath": "components/landing/header/DesktopNav.tsx",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "components/landing/header/MobileMenu.tsx::MobileMenu": {
+      "filePath": "components/landing/header/MobileMenu.tsx",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader"
+      ],
+      "imports": [
+        "components/landing/header/MobileMenuFoot.tsx::MobileMenuFoot",
+        "lib/landing/format.ts::padIndex",
+        "lib/landing/nav.ts::navLinkProps"
+      ],
+      "name": "MobileMenu"
+    },
+    "components/landing/header/MobileMenu.tsx::__file_root__": {
+      "filePath": "components/landing/header/MobileMenu.tsx",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "components/landing/header/MobileMenuFoot.tsx::MobileMenuFoot": {
+      "filePath": "components/landing/header/MobileMenuFoot.tsx",
+      "importedBy": [
+        "components/landing/header/MobileMenu.tsx::MobileMenu"
+      ],
+      "imports": [
+        "components/landing/ui/Button.tsx::Button"
+      ],
+      "name": "MobileMenuFoot"
+    }
+  },
+  "files": {
+    "components/landing/header/BurgerButton.tsx": {
+      "importedBy": [
+        "components/landing/SiteHeader.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/header/DesktopNav.tsx": {
+      "importedBy": [
+        "components/landing/SiteHeader.tsx"
+      ],
+      "imports": [
+        "lib/landing/nav.ts",
+        "lib/landing/content.ts"
+      ],
+      "typeOnlyImports": [
+        "lib/landing/content.ts"
+      ]
+    },
+    "components/landing/header/MobileMenu.tsx": {
+      "importedBy": [
+        "components/landing/SiteHeader.tsx"
+      ],
+      "imports": [
+        "lib/landing/nav.ts",
+        "lib/landing/format.ts",
+        "lib/landing/content.ts",
+        "components/landing/header/MobileMenuFoot.tsx"
+      ],
+      "typeOnlyImports": [
+        "lib/landing/content.ts"
+      ]
+    },
+    "components/landing/header/MobileMenuFoot.tsx": {
+      "importedBy": [
+        "components/landing/header/MobileMenu.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Button.tsx"
+      ]
+    }
+  }
+}

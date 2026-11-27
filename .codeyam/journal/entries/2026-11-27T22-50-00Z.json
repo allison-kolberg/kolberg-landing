@@ -1,0 +1,2967 @@
+{
+  "timestamp": "2026-11-27T22:50:00Z",
+  "title": "Kolberg landing en Next.js",
+  "type": "feature",
+  "userRequest": "ya lo subí desde el editor, fijate ahora.codeyam/uploads/kolberg-law-manrope.html",
+  "description": "Ported the single-file Kolberg Law & Advisory landing to Next.js: one component per section (split further into sub-components and shared ui primitives), copy in lib/landing/content.ts, images in public/images, Manrope via the original Google Fonts link. Before the user's design tweaks it rendered byte-identical to the source HTML at 1440/1024/390; at the user's request the map arcs are now navy and the giant KOLBERG footer wordmark spans the full width and sits on the page bottom. Scope verdict: DELIVERED the Next.js rebuild, one-component-per-section, images as separate files, and Vercel readiness (npm run build green; prisma generate in build; Playwright download skipped on Vercel; build script EXDEV fix). DEFERRED by the user: publishing online on Vercel (user has since asked to publish; needs their Vercel login). Disclosures: template lint command already broken; browser hooks covered by scenarios and tested pure helpers, not hook unit tests (DOM test library install not permitted).",
+  "modifiedFiles": [
+    {
+      "path": ".codex/config.toml",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/capture.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/data-structure.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/index.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/%root.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/.claude%2Fhooks.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/.claude%2Fskills%2Freview-session%2Fscripts.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/app%2Fapi%2Fcodeyam-revalidate.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/app%2Fcodeyam-isolate.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/app%2Flib.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/app%2Fscenario%2F%5Bslug%5D.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/app.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fabout.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fcompare.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fcontact.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fcredentials.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fdifference.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Ffooter.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fheader.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fhero.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fposition.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fservices.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Ftestimonials.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fui.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/lib%2Flanding%2Fhooks.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/lib%2Flanding.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/prisma.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/scripts.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/README.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/airbnb.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/airtable.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/apple.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/binance.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/bmw-m.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/bmw.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/bugatti.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/cal.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/claude.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/clay.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/clickhouse.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/cohere.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/coinbase.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/composio.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/cursor.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/dell-1996.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/elevenlabs.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/expo.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/ferrari.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/figma.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/framer.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/hashicorp.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/hp.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/ibm.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/intercom.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/kraken.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/lamborghini.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/linear.app.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/lovable.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/mastercard.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/meta.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/minimax.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/mintlify.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/miro.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/mistral.ai.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/mongodb.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/nike.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/nintendo-2001.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/notion.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/nvidia.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/ollama.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/opencode.ai.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/pinterest.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/playstation.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/posthog.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/raycast.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/renault.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/replicate.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/resend.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/revolut.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/runwayml.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/sanity.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/sentry.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/shopify.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/slack.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/spacex.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/spotify.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/starbucks.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/stripe.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/supabase.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/superhuman.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/tesla.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/theverge.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/together.ai.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/uber.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/vercel.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/vodafone.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/voltagent.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/warp.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/webflow.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/wired.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/wise.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/x.ai.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_references/zapier.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/README.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/atlas.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/bureau-north.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/clean-dashboard.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/coder.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/console.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/editorial.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/ethereal.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/gardener.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/gummy.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/keylime.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/letters-to-sean.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/manifesto.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/marquee.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/minimalistic.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/mono-brutalist.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/n15.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/neo-brutalist.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/plinth.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/design_systems/space-odyssey.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/editor.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/first-build-session.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/About.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/About.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/AboutCloser.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/AboutCloser.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/AboutIntro.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/AboutIntro.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BrandLink.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BrandLink.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BurgerButton.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BurgerButton.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Button.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Button.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CodeYamCredit.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CodeYamCredit.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CodeYamWordmark.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CodeYamWordmark.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Compare.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Compare.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CompareCell.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CompareCell.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CompareIntro.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CompareIntro.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CompareRow.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CompareRow.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CompareTable.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CompareTable.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Contact.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Contact.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ContactHeadline.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ContactHeadline.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Credentials.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Credentials.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DesktopNav.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DesktopNav.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Difference.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Difference.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferenceHead.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferenceHead.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferencePanel.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferencePanel.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferenceTab.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferenceTab.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferenceTabs.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferenceTabs.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/EmailIcon.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/EmailIcon.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ExperienceStep.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ExperienceStep.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Eyebrow.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Eyebrow.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterBottom.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterBottom.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterContactColumn.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterContactColumn.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterLegal.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterLegal.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterLinkColumn.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterLinkColumn.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterTop.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterTop.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GiantWordmark.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GiantWordmark.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Hero.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Hero.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/HeroMedia.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/HeroMedia.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/HeroText.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/HeroText.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/IndustryChip.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/IndustryChip.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/LandingMain.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/LandingMain.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/LegalNotice.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/LegalNotice.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/LinkedInIcon.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/LinkedInIcon.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Logo.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Logo.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/MarqueeTrack.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/MarqueeTrack.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/MobileMenu.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/MobileMenu.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/MobileMenuFoot.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/MobileMenuFoot.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Monogram.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Monogram.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Position.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Position.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PositionColumns.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PositionColumns.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/SectionTitle.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/SectionTitle.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ServiceItem.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ServiceItem.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Services.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Services.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ServicesIntro.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ServicesIntro.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/SiteFooter.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/SiteFooter.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/SiteHeader.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/SiteHeader.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/SocialLinks.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/SocialLinks.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TestimonialCard.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TestimonialCard.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Testimonials.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Testimonials.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TestimonialsHead.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TestimonialsHead.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/UsMap.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/UsMap.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WhoWeServe.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WhoWeServe.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/package.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/package.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/preview-liveness.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/project-deliverables.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-check-attribution.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-check-hub-functions.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-check-run.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-content-probe.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-dom-fingerprint.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-handlers.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-interactivity.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-issues.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-launch-diagnostics.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-launch.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-metrics.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-mocks.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-page-state.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-playwright.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-targeting.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-visual-state.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/about-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/aboutcloser-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/aboutintro-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/brandlink-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/burgerbutton-closed.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/burgerbutton-toggle.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/button-coralarrow.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/button-dark.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/button-plain.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/codeyamcredit-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/codeyamwordmark-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/compare-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/compare-tworows.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/comparecell-dim.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/comparecell-kla.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/comparecell-klalast.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/compareintro-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/comparerow-last.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/comparerow-middle.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/comparetable-singlerow.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/comparetable-threerows.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/contact-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/contactheadline-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/home.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/credentials-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/credentials-shortlist.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/desktopnav-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/desktopnav-servicesactive.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/difference-clicklastpoint.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/difference-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/differencehead-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/differencepanel-active.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/differencetab-active.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/differencetab-clicktoactivate.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/differencetab-inactive.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/differencetabs-firstactive.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/differencetabs-selectthird.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/emailicon-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/experiencestep-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/eyebrow-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/eyebrow-marqueelabel.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/footerbottom-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/footercontactcolumn-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/footerlegal-threenotices.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/footerlinkcolumn-firm.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/footertop-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/giantwordmark-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/hero-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/heromedia-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/herotext-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/industrychip-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/landing-full-page.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/landing-mobile-menu-open.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/landingmain-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/legalnotice-fullwidth.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/legalnotice-regular.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/linkedinicon-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/logo-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/marqueetrack-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/mobilemenu-aboutactivehover.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/mobilemenu-open.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/mobilemenufoot-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/monogram-watermarknavy.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/position-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/positioncolumns-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/root-layout-manrope-shell.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/.capture-pipeline.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/about-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/about-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/about-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/aboutcloser-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/aboutcloser-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/aboutintro-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/aboutintro-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/brandlink-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/brandlink-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/burgerbutton-closed--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/burgerbutton-closed--mobile.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/burgerbutton-toggle--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/burgerbutton-toggle--mobile.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/button-coralarrow--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/button-coralarrow--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/button-dark--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/button-dark--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/button-plain--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/button-plain--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/codeyamcredit-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/codeyamcredit-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/codeyamwordmark-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/codeyamwordmark-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-tworows--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-tworows--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-tworows--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparecell-dim--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparecell-dim--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparecell-kla--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparecell-kla--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparecell-klalast--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparecell-klalast--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compareintro-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compareintro-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparerow-last--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparerow-last--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparerow-middle--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparerow-middle--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-singlerow--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-singlerow--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-singlerow--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-threerows--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-threerows--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-threerows--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/contact-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/contact-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/contact-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/contactheadline-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/contactheadline-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/contactheadline-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/credentials-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/credentials-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/credentials-shortlist--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/credentials-shortlist--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/desktopnav-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/desktopnav-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/desktopnav-servicesactive--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/desktopnav-servicesactive--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/difference-clicklastpoint--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/difference-clicklastpoint--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/difference-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/difference-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencehead-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencehead-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencepanel-active--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencepanel-active--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencepanel-active--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetab-active--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetab-active--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetab-clicktoactivate--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetab-clicktoactivate--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetab-inactive--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetab-inactive--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetabs-firstactive--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetabs-firstactive--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetabs-selectthird--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/differencetabs-selectthird--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/emailicon-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/emailicon-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/experiencestep-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/experiencestep-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/eyebrow-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/eyebrow-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/eyebrow-marqueelabel--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/eyebrow-marqueelabel--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerbottom-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerbottom-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerbottom-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footercontactcolumn-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footercontactcolumn-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerlegal-threenotices--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerlegal-threenotices--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerlinkcolumn-firm--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerlinkcolumn-firm--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footertop-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footertop-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footertop-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/giantwordmark-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/giantwordmark-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/hero-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/hero-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/hero-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/heromedia-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/heromedia-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/herotext-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/herotext-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/herotext-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/industrychip-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/industrychip-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-full-page--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-full-page--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-full-page--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-mobile-menu-open--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-mobile-menu-open--mobile.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landingmain-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landingmain-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/legalnotice-fullwidth--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/legalnotice-fullwidth--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/legalnotice-regular--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/legalnotice-regular--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/linkedinicon-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/linkedinicon-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/logo-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/logo-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/marqueetrack-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/marqueetrack-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenu-aboutactivehover--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenu-aboutactivehover--mobile.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenu-open--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenu-open--mobile.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenufoot-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenufoot-default--mobile.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/monogram-watermarknavy--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/monogram-watermarknavy--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/position-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/position-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/position-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/positioncolumns-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/positioncolumns-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/positioncolumns-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/root-layout-manrope-shell--laptop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/root-layout-manrope-shell--laptop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sectiontitle-leadonly--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sectiontitle-leadonly--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sectiontitle-withaccent--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sectiontitle-withaccent--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/serviceitem-first--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/serviceitem-first--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/serviceitem-tenthlongtitle--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/serviceitem-tenthlongtitle--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/services-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/services-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/services-twoservicestwoindustries--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/services-twoservicestwoindustries--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/servicesintro-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/servicesintro-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sitefooter-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sitefooter-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sitefooter-default--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/siteheader-burgertap--mobile.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/siteheader-burgertap--mobile.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/siteheader-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/siteheader-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sociallinks-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sociallinks-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonialcard-feature--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonialcard-feature--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonialcard-longquote--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonialcard-longquote--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonialcard-regular--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonialcard-regular--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonials-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonials-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonials-realquotes--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonials-realquotes--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonialshead-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonialshead-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/usmap-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/usmap-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/whoweserve-default--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/whoweserve-default--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/whoweserve-oneindustry--desktop.png",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/whoweserve-oneindustry--desktop.png.hash",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/sectiontitle-leadonly.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/sectiontitle-withaccent.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/serviceitem-first.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/serviceitem-tenthlongtitle.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/services-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/services-twoservicestwoindustries.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/servicesintro-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/sitefooter-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/siteheader-burgertap.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/siteheader-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/sociallinks-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/testimonialcard-feature.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/testimonialcard-longquote.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/testimonialcard-regular.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/testimonials-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/testimonials-realquotes.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/testimonialshead-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/usmap-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/whoweserve-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/whoweserve-oneindustry.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/seed-adapter.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/setup-answers.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/source-map-decode.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/stack.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/state/scenario-taxonomy.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/test-cache/all.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/test-cache/blobs/852a8e3257d6ab3eea48d213022fa3190f06cec3f101240ef79147c8bc018a8e.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/test-cache/blobs/d4b6bd3b8e8c44c441a35cd46c9e7699d1032a3d49e6f77153b1a4bf0c73afbf.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/v8-coverage-attribution.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/wasm-name-section.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/wasm-source-attribution.js",
+      "status": "added"
+    },
+    {
+      "path": ".env",
+      "status": "added"
+    },
+    {
+      "path": ".gitattributes",
+      "status": "added"
+    },
+    {
+      "path": ".gitignore",
+      "status": "added"
+    },
+    {
+      "path": "AUTH_PATTERNS.md",
+      "status": "added"
+    },
+    {
+      "path": "AUTH_UPGRADE.md",
+      "status": "added"
+    },
+    {
+      "path": "DATABASE.md",
+      "status": "added"
+    },
+    {
+      "path": "FEATURE_PATTERNS.md",
+      "status": "added"
+    },
+    {
+      "path": "README.md",
+      "status": "added"
+    },
+    {
+      "path": "app/api/codeyam-revalidate/route.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/codeyam-isolate/layout.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/globals.css",
+      "status": "added"
+    },
+    {
+      "path": "app/layout.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/lib/loadEnv.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/lib/prisma.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/scenario/[slug]/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/About.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Compare.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Contact.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Credentials.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Difference.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Hero.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/LandingMain.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Logo.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Position.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Services.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/SiteFooter.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/SiteHeader.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/SmoothAnchorScroll.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/Testimonials.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/about/AboutCloser.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/about/AboutIntro.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/about/ExperienceStep.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/about/UsMap.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/compare/CompareCell.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/compare/CompareIntro.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/compare/CompareRow.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/compare/CompareTable.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/contact/ContactHeadline.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/credentials/MarqueeTrack.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/difference/DifferenceHead.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/difference/DifferencePanel.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/difference/DifferenceTab.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/difference/DifferenceTabs.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/CodeYamCredit.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/CodeYamWordmark.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/EmailIcon.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/FooterBottom.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/FooterContactColumn.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/FooterLegal.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/FooterLinkColumn.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/FooterTop.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/GiantWordmark.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/LegalNotice.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/LinkedInIcon.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/footer/SocialLinks.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/header/BurgerButton.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/header/DesktopNav.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/header/MobileMenu.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/header/MobileMenuFoot.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/hero/HeroMedia.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/hero/HeroText.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/position/PositionColumns.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/services/IndustryChip.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/services/ServiceItem.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/services/ServicesIntro.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/services/WhoWeServe.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/testimonials/TestimonialCard.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/testimonials/TestimonialsHead.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/ui/BrandLink.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/ui/Button.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/ui/Eyebrow.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/ui/Monogram.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/ui/SectionTitle.tsx",
+      "status": "added"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/content.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/differencePoints.tsx",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/format.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/format.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/hooks/useActiveSection.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/hooks/useMobileMenu.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/hooks/useScrollDrivenIndex.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/hooks/useScrolledPast.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/hooks/useSmoothAnchorScroll.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/nav.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/nav.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/scrollMath.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/scrollMath.ts",
+      "status": "added"
+    },
+    {
+      "path": "next.config.ts",
+      "status": "added"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "added"
+    },
+    {
+      "path": "package.json",
+      "status": "added"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "status": "added"
+    },
+    {
+      "path": "prisma.config.ts",
+      "status": "added"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "status": "added"
+    },
+    {
+      "path": "prisma/seed.ts",
+      "status": "added"
+    },
+    {
+      "path": "public/images/hero-signing.jpg",
+      "status": "added"
+    },
+    {
+      "path": "public/images/monogram-cream.svg",
+      "status": "added"
+    },
+    {
+      "path": "public/images/monogram-navy.svg",
+      "status": "added"
+    },
+    {
+      "path": "scripts/build-app.mjs",
+      "status": "added"
+    },
+    {
+      "path": "tsconfig.json",
+      "status": "added"
+    },
+    {
+      "path": "vitest.config.ts",
+      "status": "added"
+    }
+  ],
+  "scenarioScreenshots": [
+    {
+      "name": "Landing - Full Page",
+      "screenshotPath": "landing-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Mobile Menu Open",
+      "screenshotPath": "landing-mobile-menu-open--mobile.png"
+    },
+    {
+      "name": "Root Layout - Manrope Shell",
+      "screenshotPath": "root-layout-manrope-shell--laptop.png"
+    },
+    {
+      "name": "About - Default",
+      "screenshotPath": "about-default--desktop.png"
+    },
+    {
+      "name": "AboutCloser - Default",
+      "screenshotPath": "aboutcloser-default--desktop.png"
+    },
+    {
+      "name": "AboutIntro - Default",
+      "screenshotPath": "aboutintro-default--desktop.png"
+    },
+    {
+      "name": "BrandLink - Default",
+      "screenshotPath": "brandlink-default--desktop.png"
+    },
+    {
+      "name": "BurgerButton - Closed",
+      "screenshotPath": "burgerbutton-closed--mobile.png"
+    },
+    {
+      "name": "BurgerButton - Toggle",
+      "screenshotPath": "burgerbutton-toggle--mobile.png"
+    },
+    {
+      "name": "Button - CoralArrow",
+      "screenshotPath": "button-coralarrow--desktop.png"
+    },
+    {
+      "name": "Button - Dark",
+      "screenshotPath": "button-dark--desktop.png"
+    },
+    {
+      "name": "Button - Plain",
+      "screenshotPath": "button-plain--desktop.png"
+    },
+    {
+      "name": "CodeYamCredit - Default",
+      "screenshotPath": "codeyamcredit-default--desktop.png"
+    },
+    {
+      "name": "CodeYamWordmark - Default",
+      "screenshotPath": "codeyamwordmark-default--desktop.png"
+    },
+    {
+      "name": "Compare - Default",
+      "screenshotPath": "compare-default--desktop.png"
+    },
+    {
+      "name": "Compare - TwoRows",
+      "screenshotPath": "compare-tworows--desktop.png"
+    },
+    {
+      "name": "CompareCell - Dim",
+      "screenshotPath": "comparecell-dim--desktop.png"
+    },
+    {
+      "name": "CompareCell - Kla",
+      "screenshotPath": "comparecell-kla--desktop.png"
+    },
+    {
+      "name": "CompareCell - KlaLast",
+      "screenshotPath": "comparecell-klalast--desktop.png"
+    },
+    {
+      "name": "CompareIntro - Default",
+      "screenshotPath": "compareintro-default--desktop.png"
+    },
+    {
+      "name": "CompareRow - Last",
+      "screenshotPath": "comparerow-last--desktop.png"
+    },
+    {
+      "name": "CompareRow - Middle",
+      "screenshotPath": "comparerow-middle--desktop.png"
+    },
+    {
+      "name": "CompareTable - SingleRow",
+      "screenshotPath": "comparetable-singlerow--desktop.png"
+    },
+    {
+      "name": "CompareTable - ThreeRows",
+      "screenshotPath": "comparetable-threerows--desktop.png"
+    },
+    {
+      "name": "Contact - Default",
+      "screenshotPath": "contact-default--desktop.png"
+    },
+    {
+      "name": "ContactHeadline - Default",
+      "screenshotPath": "contactheadline-default--desktop.png"
+    },
+    {
+      "name": "Credentials - Default",
+      "screenshotPath": "credentials-default--desktop.png"
+    },
+    {
+      "name": "Credentials - ShortList",
+      "screenshotPath": "credentials-shortlist--desktop.png"
+    },
+    {
+      "name": "DesktopNav - Default",
+      "screenshotPath": "desktopnav-default--desktop.png"
+    },
+    {
+      "name": "DesktopNav - ServicesActive",
+      "screenshotPath": "desktopnav-servicesactive--desktop.png"
+    },
+    {
+      "name": "Difference - ClickLastPoint",
+      "screenshotPath": "difference-clicklastpoint--desktop.png"
+    },
+    {
+      "name": "Difference - Default",
+      "screenshotPath": "difference-default--desktop.png"
+    },
+    {
+      "name": "DifferenceHead - Default",
+      "screenshotPath": "differencehead-default--desktop.png"
+    },
+    {
+      "name": "DifferencePanel - Active",
+      "screenshotPath": "differencepanel-active--desktop.png"
+    },
+    {
+      "name": "DifferenceTab - Active",
+      "screenshotPath": "differencetab-active--desktop.png"
+    },
+    {
+      "name": "DifferenceTab - ClickToActivate",
+      "screenshotPath": "differencetab-clicktoactivate--desktop.png"
+    },
+    {
+      "name": "DifferenceTab - Inactive",
+      "screenshotPath": "differencetab-inactive--desktop.png"
+    },
+    {
+      "name": "DifferenceTabs - FirstActive",
+      "screenshotPath": "differencetabs-firstactive--desktop.png"
+    },
+    {
+      "name": "DifferenceTabs - SelectThird",
+      "screenshotPath": "differencetabs-selectthird--desktop.png"
+    },
+    {
+      "name": "EmailIcon - Default",
+      "screenshotPath": "emailicon-default--desktop.png"
+    },
+    {
+      "name": "ExperienceStep - Default",
+      "screenshotPath": "experiencestep-default--desktop.png"
+    },
+    {
+      "name": "Eyebrow - Default",
+      "screenshotPath": "eyebrow-default--desktop.png"
+    },
+    {
+      "name": "Eyebrow - MarqueeLabel",
+      "screenshotPath": "eyebrow-marqueelabel--desktop.png"
+    },
+    {
+      "name": "FooterBottom - Default",
+      "screenshotPath": "footerbottom-default--desktop.png"
+    },
+    {
+      "name": "FooterContactColumn - Default",
+      "screenshotPath": "footercontactcolumn-default--desktop.png"
+    },
+    {
+      "name": "FooterLegal - ThreeNotices",
+      "screenshotPath": "footerlegal-threenotices--desktop.png"
+    },
+    {
+      "name": "FooterLinkColumn - Firm",
+      "screenshotPath": "footerlinkcolumn-firm--desktop.png"
+    },
+    {
+      "name": "FooterTop - Default",
+      "screenshotPath": "footertop-default--desktop.png"
+    },
+    {
+      "name": "GiantWordmark - Default",
+      "screenshotPath": "giantwordmark-default--desktop.png"
+    },
+    {
+      "name": "Hero - Default",
+      "screenshotPath": "hero-default--desktop.png"
+    },
+    {
+      "name": "HeroMedia - Default",
+      "screenshotPath": "heromedia-default--desktop.png"
+    },
+    {
+      "name": "HeroText - Default",
+      "screenshotPath": "herotext-default--desktop.png"
+    },
+    {
+      "name": "IndustryChip - Default",
+      "screenshotPath": "industrychip-default--desktop.png"
+    },
+    {
+      "name": "LandingMain - Default",
+      "screenshotPath": "landingmain-default--desktop.png"
+    },
+    {
+      "name": "LegalNotice - FullWidth",
+      "screenshotPath": "legalnotice-fullwidth--desktop.png"
+    },
+    {
+      "name": "LegalNotice - Regular",
+      "screenshotPath": "legalnotice-regular--desktop.png"
+    },
+    {
+      "name": "LinkedInIcon - Default",
+      "screenshotPath": "linkedinicon-default--desktop.png"
+    },
+    {
+      "name": "Logo - Default",
+      "screenshotPath": "logo-default--desktop.png"
+    },
+    {
+      "name": "MarqueeTrack - Default",
+      "screenshotPath": "marqueetrack-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - AboutActiveHover",
+      "screenshotPath": "mobilemenu-aboutactivehover--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "MobileMenuFoot - Default",
+      "screenshotPath": "mobilemenufoot-default--mobile.png"
+    },
+    {
+      "name": "Monogram - WatermarkNavy",
+      "screenshotPath": "monogram-watermarknavy--desktop.png"
+    },
+    {
+      "name": "Position - Default",
+      "screenshotPath": "position-default--desktop.png"
+    },
+    {
+      "name": "PositionColumns - Default",
+      "screenshotPath": "positioncolumns-default--desktop.png"
+    },
+    {
+      "name": "SectionTitle - LeadOnly",
+      "screenshotPath": "sectiontitle-leadonly--desktop.png"
+    },
+    {
+      "name": "SectionTitle - WithAccent",
+      "screenshotPath": "sectiontitle-withaccent--desktop.png"
+    },
+    {
+      "name": "ServiceItem - First",
+      "screenshotPath": "serviceitem-first--desktop.png"
+    },
+    {
+      "name": "ServiceItem - TenthLongTitle",
+      "screenshotPath": "serviceitem-tenthlongtitle--desktop.png"
+    },
+    {
+      "name": "Services - Default",
+      "screenshotPath": "services-default--desktop.png"
+    },
+    {
+      "name": "Services - TwoServicesTwoIndustries",
+      "screenshotPath": "services-twoservicestwoindustries--desktop.png"
+    },
+    {
+      "name": "ServicesIntro - Default",
+      "screenshotPath": "servicesintro-default--desktop.png"
+    },
+    {
+      "name": "SiteFooter - Default",
+      "screenshotPath": "sitefooter-default--desktop.png"
+    },
+    {
+      "name": "SiteHeader - BurgerTap",
+      "screenshotPath": "siteheader-burgertap--mobile.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "SocialLinks - Default",
+      "screenshotPath": "sociallinks-default--desktop.png"
+    },
+    {
+      "name": "TestimonialCard - Feature",
+      "screenshotPath": "testimonialcard-feature--desktop.png"
+    },
+    {
+      "name": "TestimonialCard - LongQuote",
+      "screenshotPath": "testimonialcard-longquote--desktop.png"
+    },
+    {
+      "name": "TestimonialCard - Regular",
+      "screenshotPath": "testimonialcard-regular--desktop.png"
+    },
+    {
+      "name": "Testimonials - Default",
+      "screenshotPath": "testimonials-default--desktop.png"
+    },
+    {
+      "name": "Testimonials - RealQuotes",
+      "screenshotPath": "testimonials-realquotes--desktop.png"
+    },
+    {
+      "name": "TestimonialsHead - Default",
+      "screenshotPath": "testimonialshead-default--desktop.png"
+    },
+    {
+      "name": "UsMap - Default",
+      "screenshotPath": "usmap-default--desktop.png"
+    },
+    {
+      "name": "WhoWeServe - Default",
+      "screenshotPath": "whoweserve-default--desktop.png"
+    },
+    {
+      "name": "WhoWeServe - OneIndustry",
+      "screenshotPath": "whoweserve-oneindustry--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 37,
+        "passed": 37
+      }
+    ]
+  }
+}

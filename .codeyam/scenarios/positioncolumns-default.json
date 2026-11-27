@@ -1,0 +1,16 @@
+{
+  "name": "PositionColumns - Default",
+  "id": "bfd7a435-a0ec-4431-b226-8fdeb953c82f",
+  "url": "/isolated-components/PositionColumns?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "PositionColumns",
+  "scenarioType": "component",
+  "description": "The PositionColumns component."
+}

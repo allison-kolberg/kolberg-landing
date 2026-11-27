@@ -1,0 +1,15 @@
+{
+  "name": "CompareCell - KlaLast",
+  "id": "00e70fcd-050f-481b-b5f1-c73bc20a0605",
+  "url": "/isolated-components/CompareCell?s=KlaLast",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "CompareCell",
+  "scenarioType": "component",
+  "description": "The CompareCell component."
+}

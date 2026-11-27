@@ -1,0 +1,21 @@
+{
+  "name": "BurgerButton - Toggle",
+  "id": "6a900478-5be2-475f-9d99-e105162e04b7",
+  "url": "/isolated-components/BurgerButton?s=Toggle",
+  "dimensions": [
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "BurgerButton",
+  "scenarioType": "component",
+  "description": "The BurgerButton component.",
+  "interactions": [
+    {
+      "action": "click",
+      "selector": ".burger"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "SocialLinks - Default",
+  "id": "2e36789f-1abb-4a4b-9439-6555be99a9a6",
+  "url": "/isolated-components/SocialLinks?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "SocialLinks",
+  "scenarioType": "component",
+  "description": "The SocialLinks component."
+}

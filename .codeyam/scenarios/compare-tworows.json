@@ -1,0 +1,16 @@
+{
+  "name": "Compare - TwoRows",
+  "id": "3e4351ff-2292-43da-abb5-573865955957",
+  "url": "/isolated-components/Compare?s=TwoRows",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Compare",
+  "scenarioType": "component",
+  "description": "The Compare component."
+}

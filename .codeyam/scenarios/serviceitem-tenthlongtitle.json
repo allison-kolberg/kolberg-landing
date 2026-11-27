@@ -1,0 +1,15 @@
+{
+  "name": "ServiceItem - TenthLongTitle",
+  "id": "b5f381c6-b2f4-480f-bd8e-2ddd67d3e564",
+  "url": "/isolated-components/ServiceItem?s=TenthLongTitle",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T22:07:53Z"
+  },
+  "componentName": "ServiceItem",
+  "scenarioType": "component",
+  "description": "The ServiceItem component."
+}

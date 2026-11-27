@@ -1,0 +1,16 @@
+{
+  "name": "Hero - Default",
+  "id": "b320271e-3f34-448e-8e0b-6339b93af1a8",
+  "url": "/isolated-components/Hero?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Hero",
+  "scenarioType": "component",
+  "description": "The Hero component."
+}

@@ -1,0 +1,21 @@
+import Monogram from "./ui/Monogram";
+import Eyebrow from "./ui/Eyebrow";
+import Button from "./ui/Button";
+import ContactHeadline from "./contact/ContactHeadline";
+
+/** Closing call to action with the mailto link. */
+export default function Contact() {
+  return (
+    <section id="contact" className="closing">
+      <Monogram placement="closing-mono" tone="navy" />
+      <div className="wrap">
+        <Eyebrow>Let&apos;s talk</Eyebrow>
+        <ContactHeadline />
+        <p>Tell us about your company and what&apos;s ahead. We&apos;ll take it from there.</p>
+        <div className="ctas">
+          <Button href="mailto:info@kolberglegal.com" arrow>Schedule an introductory conversation</Button>
+        </div>
+      </div>
+    </section>
+  );
+}

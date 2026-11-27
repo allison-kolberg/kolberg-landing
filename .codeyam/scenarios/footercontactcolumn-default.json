@@ -1,0 +1,15 @@
+{
+  "name": "FooterContactColumn - Default",
+  "id": "09566935-500e-4942-94bc-99f2e662f897",
+  "url": "/isolated-components/FooterContactColumn?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "FooterContactColumn",
+  "scenarioType": "component",
+  "description": "The FooterContactColumn component."
+}

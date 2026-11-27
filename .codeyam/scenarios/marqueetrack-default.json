@@ -1,0 +1,15 @@
+{
+  "name": "MarqueeTrack - Default",
+  "id": "a2b4bd9c-0112-41fe-a413-62ba03ac81ff",
+  "url": "/isolated-components/MarqueeTrack?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "MarqueeTrack",
+  "scenarioType": "component",
+  "description": "The MarqueeTrack component."
+}

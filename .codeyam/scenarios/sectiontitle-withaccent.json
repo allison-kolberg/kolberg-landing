@@ -1,0 +1,15 @@
+{
+  "name": "SectionTitle - WithAccent",
+  "id": "ca43ab9c-2f8e-4f17-8ad2-145c5b6f8276",
+  "url": "/isolated-components/SectionTitle?s=WithAccent",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "SectionTitle",
+  "scenarioType": "component",
+  "description": "The SectionTitle component."
+}

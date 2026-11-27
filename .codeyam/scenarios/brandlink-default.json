@@ -1,0 +1,15 @@
+{
+  "name": "BrandLink - Default",
+  "id": "b555cf2e-cf5c-4727-bef4-da712f5ea6e8",
+  "url": "/isolated-components/BrandLink?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "BrandLink",
+  "scenarioType": "component",
+  "description": "The BrandLink component."
+}

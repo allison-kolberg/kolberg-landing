@@ -1,0 +1,15 @@
+{
+  "name": "SiteHeader - Default",
+  "id": "cab3e135-f662-4faf-97e0-e8bb5ca607ad",
+  "url": "/isolated-components/SiteHeader?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "SiteHeader",
+  "scenarioType": "component",
+  "description": "The SiteHeader component."
+}

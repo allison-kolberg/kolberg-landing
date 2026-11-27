@@ -1,0 +1,16 @@
+{
+  "name": "DifferencePanel - Active",
+  "id": "b99503aa-05b2-4513-8554-bf181445154f",
+  "url": "/isolated-components/DifferencePanel?s=Active",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "DifferencePanel",
+  "scenarioType": "component",
+  "description": "The DifferencePanel component."
+}

@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "components/landing/difference/DifferenceHead.tsx::DifferenceHead": {
+      "filePath": "components/landing/difference/DifferenceHead.tsx",
+      "importedBy": [
+        "components/landing/Difference.tsx::Difference"
+      ],
+      "imports": [
+        "components/landing/ui/Button.tsx::Button",
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "components/landing/ui/SectionTitle.tsx::SectionTitle"
+      ],
+      "name": "DifferenceHead"
+    },
+    "components/landing/difference/DifferencePanel.tsx::DifferencePanel": {
+      "filePath": "components/landing/difference/DifferencePanel.tsx",
+      "importedBy": [
+        "components/landing/Difference.tsx::Difference"
+      ],
+      "imports": [
+        "lib/landing/format.ts::padIndex"
+      ],
+      "name": "DifferencePanel"
+    },
+    "components/landing/difference/DifferenceTab.tsx::DifferenceTab": {
+      "filePath": "components/landing/difference/DifferenceTab.tsx",
+      "importedBy": [
+        "components/landing/difference/DifferenceTabs.tsx::DifferenceTabs"
+      ],
+      "imports": [
+        "lib/landing/format.ts::padIndex"
+      ],
+      "name": "DifferenceTab"
+    },
+    "components/landing/difference/DifferenceTabs.tsx::DifferenceTabs": {
+      "filePath": "components/landing/difference/DifferenceTabs.tsx",
+      "importedBy": [
+        "components/landing/Difference.tsx::Difference"
+      ],
+      "imports": [
+        "components/landing/difference/DifferenceTab.tsx::DifferenceTab"
+      ],
+      "name": "DifferenceTabs"
+    }
+  },
+  "files": {
+    "components/landing/difference/DifferenceHead.tsx": {
+      "importedBy": [
+        "components/landing/Difference.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/ui/SectionTitle.tsx",
+        "components/landing/ui/Button.tsx"
+      ]
+    },
+    "components/landing/difference/DifferencePanel.tsx": {
+      "importedBy": [
+        "components/landing/Difference.tsx"
+      ],
+      "imports": [
+        "lib/landing/format.ts"
+      ]
+    },
+    "components/landing/difference/DifferenceTab.tsx": {
+      "importedBy": [
+        "components/landing/difference/DifferenceTabs.tsx"
+      ],
+      "imports": [
+        "lib/landing/format.ts"
+      ]
+    },
+    "components/landing/difference/DifferenceTabs.tsx": {
+      "importedBy": [
+        "components/landing/Difference.tsx"
+      ],
+      "imports": [
+        "components/landing/difference/DifferenceTab.tsx"
+      ]
+    }
+  }
+}

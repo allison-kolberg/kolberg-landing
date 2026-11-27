@@ -1,0 +1,15 @@
+{
+  "name": "MobileMenuFoot - Default",
+  "id": "fc21e0cd-f2bd-44a0-a7a8-12fbfd4439f0",
+  "url": "/isolated-components/MobileMenuFoot?s=Default",
+  "dimensions": [
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "MobileMenuFoot",
+  "scenarioType": "component",
+  "description": "The MobileMenuFoot component."
+}

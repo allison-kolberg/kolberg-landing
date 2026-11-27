@@ -1,0 +1,338 @@
+{
+  "tests": [
+    {
+      "description": "A slice boundary belongs to the following slice",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeIndexFromScroll › assigns a boundary to the next slice",
+      "line": 15,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Before the track starts the first item is active",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeIndexFromScroll › clamps to 0 above the track",
+      "line": 6,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Past the end of the track the last item stays active",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeIndexFromScroll › clamps to the last index below the track",
+      "line": 19,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Each quarter of the range selects the next of four items",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeIndexFromScroll › picks the slice under the scroll position",
+      "line": 10,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A track no taller than the viewport yields no index",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeIndexFromScroll › returns null when range is not positive",
+      "line": 23,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "An empty list yields no index",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeIndexFromScroll › returns null when there are no items",
+      "line": 28,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Reaching the contact section clears the highlight",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeSectionKey › clears the highlight at a mark with an empty key",
+      "line": 67,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A custom threshold is honored",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeSectionKey › honors a custom threshold",
+      "line": 71,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No marks means no highlight",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeSectionKey › returns empty string for no marks",
+      "line": 76,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "At the top of the page no section is highlighted",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeSectionKey › returns empty string when no section crossed the threshold",
+      "line": 55,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The last crossed section wins",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeSectionKey › returns the last section above the threshold",
+      "line": 59,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A section exactly at the threshold counts as crossed",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "activeSectionKey › treats top equal to threshold as crossed",
+      "line": 63,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Reduced motion jumps instantly",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "anchorScrollBehavior › is auto with reduced motion",
+      "line": 61,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Default is smooth scrolling",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "anchorScrollBehavior › is smooth otherwise",
+      "line": 65,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Both states combine in order",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "headerClassName › combines solid and open",
+      "line": 18,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Menu open adds open",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "headerClassName › is open when the menu is open",
+      "line": 14,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Scrolled header is solid",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "headerClassName › is solid when scrolled",
+      "line": 10,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "At rest the header has no class attribute",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "headerClassName › is undefined when neither solid nor open",
+      "line": 6,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Section anchors scroll",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "isScrollableAnchor › accepts section anchors",
+      "line": 40,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A bare hash placeholder is left to the browser",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "isScrollableAnchor › rejects a bare hash",
+      "line": 44,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "External and mailto links are not anchors",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "isScrollableAnchor › rejects non hash links",
+      "line": 48,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Missing href is not an anchor",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "isScrollableAnchor › rejects null and undefined",
+      "line": 53,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A zero range targets the track top",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "jumpScrollTop › returns top when range is zero",
+      "line": 46,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Jumping to a slice and reading it back selects the same slice",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "jumpScrollTop › round trips through activeIndexFromScroll",
+      "line": 40,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The target is the middle of the requested slice",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "jumpScrollTop › targets the middle of slice k",
+      "line": 35,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "An empty active key highlights nothing, even a bare hash link",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "navLinkProps › highlights nothing when the key is empty",
+      "line": 33,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Other links are not marked",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "navLinkProps › leaves other links unmarked",
+      "line": 29,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The link matching the active section is marked active",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "navLinkProps › marks the matching link active",
+      "line": 25,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Three-digit ordinals are not truncated",
+      "file": "lib/landing/format.test.ts",
+      "format": "vitest",
+      "key": "padIndex › does not truncate three digit ordinals",
+      "line": 18,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The first item is labelled 01",
+      "file": "lib/landing/format.test.ts",
+      "format": "vitest",
+      "key": "padIndex › labels index 0 as 01",
+      "line": 6,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Ordinal 10 needs no padding",
+      "file": "lib/landing/format.test.ts",
+      "format": "vitest",
+      "key": "padIndex › leaves two digit ordinals alone",
+      "line": 14,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Single-digit ordinals get a leading zero",
+      "file": "lib/landing/format.test.ts",
+      "format": "vitest",
+      "key": "padIndex › pads single digit ordinals",
+      "line": 10,
+      "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Combined with activeSectionKey it picks the crossed section",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "sectionTops › feeds activeSectionKey",
+      "line": 105,
+      "registeredAt": "2026-11-27T21:53:06.452265583+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A top of zero is kept, not treated as missing",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "sectionTops › keeps a zero top",
+      "line": 97,
+      "registeredAt": "2026-11-27T21:53:06.452265583+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No marks gives no tops",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "sectionTops › returns an empty list for no marks",
+      "line": 101,
+      "registeredAt": "2026-11-27T21:53:06.452265583+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Every resolvable selector yields its top with its key, in order",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "sectionTops › returns tops in mark order",
+      "line": 84,
+      "registeredAt": "2026-11-27T21:53:06.452265583+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Selectors missing from the page are skipped",
+      "file": "lib/landing/scrollMath.test.ts",
+      "format": "vitest",
+      "key": "sectionTops › skips unresolved selectors",
+      "line": 91,
+      "registeredAt": "2026-11-27T21:53:06.452265583+00:00",
+      "runner": "tests"
+    }
+  ],
+  "version": 2
+}

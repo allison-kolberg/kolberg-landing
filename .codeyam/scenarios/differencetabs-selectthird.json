@@ -1,0 +1,21 @@
+{
+  "name": "DifferenceTabs - SelectThird",
+  "id": "b8e1dd9f-572b-4a1f-b74f-115b418694cd",
+  "url": "/isolated-components/DifferenceTabs?s=SelectThird",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "DifferenceTabs",
+  "scenarioType": "component",
+  "description": "The DifferenceTabs component.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Technology as a competitive advantage"
+    }
+  ]
+}

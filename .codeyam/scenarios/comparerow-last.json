@@ -1,0 +1,15 @@
+{
+  "name": "CompareRow - Last",
+  "id": "7607cd09-292f-4b23-a099-873fa88b3887",
+  "url": "/isolated-components/CompareRow?s=Last",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "CompareRow",
+  "scenarioType": "component",
+  "description": "The CompareRow component."
+}

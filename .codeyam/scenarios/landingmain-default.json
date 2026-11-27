@@ -1,0 +1,15 @@
+{
+  "name": "LandingMain - Default",
+  "id": "d6618fcf-6780-479a-b328-23f9c5fa6fa8",
+  "url": "/isolated-components/LandingMain?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "LandingMain",
+  "scenarioType": "component",
+  "description": "The LandingMain component."
+}

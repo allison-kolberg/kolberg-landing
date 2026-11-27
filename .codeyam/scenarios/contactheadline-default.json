@@ -1,0 +1,16 @@
+{
+  "name": "ContactHeadline - Default",
+  "id": "44618814-5462-4658-9618-42db78342cd5",
+  "url": "/isolated-components/ContactHeadline?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "ContactHeadline",
+  "scenarioType": "component",
+  "description": "The ContactHeadline component."
+}

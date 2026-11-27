@@ -1,0 +1,15 @@
+{
+  "name": "Button - CoralArrow",
+  "id": "fd3b477c-c86c-4b4f-acd7-7b4f6004692d",
+  "url": "/isolated-components/Button?s=CoralArrow",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Button",
+  "scenarioType": "component",
+  "description": "The Button component."
+}

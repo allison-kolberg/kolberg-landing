@@ -1,0 +1,242 @@
+{
+  "$comment": "Per-developer settings (port, provider, proxy ports, startCommand, etc.) belong in editor.local.json. That file is gitignored and is deep-merged on top of this one at load time. Changing `provider` after scaffold does NOT install that agent's surface — re-run `codeyam-editor editor install-hooks` (or `codeyam-editor init --provider <name>`) to install it. See CLAUDE.md or run `codeyam-editor editor config-show` to inspect the effective config.",
+  "apps": [
+    {
+      "dir": ".",
+      "name": "Kolberg Law & Advisory",
+      "port": 3000,
+      "startCommand": "npm run dev",
+      "type": "web"
+    }
+  ],
+  "audit": {
+    "allowedDocumentationOnlySlugs": [
+      "post-merge-drift-sweep"
+    ],
+    "branchBaseRef": "main",
+    "coverageBootstrap": {
+      "enabled": true
+    },
+    "itemShape": {
+      "changeWithoutVerify": "note",
+      "compound": "warning",
+      "vague": "warning"
+    },
+    "scenarioFreshnessDays": 14,
+    "sharedBaselineMinScenarios": 10,
+    "sizeBudget": {
+      "maxEntityLines": 150,
+      "maxFileLines": 500,
+      "severity": "warning"
+    },
+    "stepBudget": {
+      "maxChecklistItems": 6,
+      "maxLines": 80,
+      "severity": "warning"
+    },
+    "suppressions": {
+      "ratchet": true,
+      "severity": "warning"
+    },
+    "testNamingConventions": {}
+  },
+  "catalogAutoAdd": {
+    "allow": [],
+    "deny": []
+  },
+  "cleanup": {
+    "completedPlanMinAgeDays": 90,
+    "completedPlanRetention": 500,
+    "logCompress": true,
+    "logDeleteDays": 30,
+    "logRotateDays": 7,
+    "screenshotPruneOrphans": true,
+    "tmpDeleteHours": 24
+  },
+  "coverageThresholds": {
+    "global": {
+      "minLinePercent": 90.0
+    }
+  },
+  "database": null,
+  "defaultScreenSize": "Desktop",
+  "deviceScaleFactor": 2.0,
+  "env": {},
+  "files": {
+    "eventLogMaxBytes": null,
+    "journalShardEntries": null,
+    "logKeepRotated": null,
+    "textLogMaxBytes": null
+  },
+  "formatters": [],
+  "git": {
+    "commitQueue": {
+      "enabled": true,
+      "headAutoReclaimEnabled": true,
+      "heartbeatIntervalSec": 15,
+      "machineAliveHookTimeoutMs": 5000,
+      "maxHookPrunePerSweep": 10,
+      "maxProgressStallSec": 900,
+      "pollIntervalMs": 2000,
+      "rehearseAtPosition": 2,
+      "serverHeartbeatIntervalSec": 60,
+      "stallEscalationSec": 1800,
+      "surfaceWaitAfterSec": 1800,
+      "waitTimeoutSec": 300,
+      "yieldOnQuestionSec": 600
+    },
+    "planClaims": {
+      "enabled": true,
+      "fetchIntervalSec": 3,
+      "livenessIntervalSec": 120
+    }
+  },
+  "hooks": {},
+  "port": 3000,
+  "projectDescription": "Usá como base el archivo /Users/nani/Dev/codeyam-editor/Claude outputs/kolberg-law/kolberg-law-manrope.html. Es la landing de Kolberg Law & Advisory en un solo HTML autocontenido: el CSS, el JS y las imágenes están adentro en data URIs y las fuentes vienen de Google Fonts. La fuente es Manrope, fijada con data-font=\"manrope\" en <html>.",
+  "projectTitle": "Kolberg Law & Advisory",
+  "proposedPlans": {
+    "agedOutAfterDays": 30
+  },
+  "proxy": {
+    "controlPort": 14303,
+    "dbPort": 14205,
+    "httpPort": 14204,
+    "httpsPassthrough": [
+      "crates.io",
+      "static.crates.io",
+      "index.crates.io",
+      "registry.npmjs.org",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "proxy.golang.org",
+      "sum.golang.org",
+      "storage.googleapis.com",
+      "cdn.playwright.dev",
+      "rubygems.org",
+      "github.com",
+      "codeload.github.com",
+      "objects.githubusercontent.com"
+    ],
+    "httpsPreview": false
+  },
+  "runnerTimeout": {
+    "changedFanoutMaxExtraSeconds": 1800,
+    "changedFanoutPerUnitSeconds": 180,
+    "changedFanoutThreshold": 2,
+    "floorSeconds": 900,
+    "headroomSeconds": 90,
+    "mode": "auto"
+  },
+  "scenarios": {
+    "dir": ".codeyam/scenarios"
+  },
+  "screenSizes": {
+    "Desktop": {
+      "height": 900,
+      "width": 1440
+    },
+    "Laptop": {
+      "height": 800,
+      "width": 1280
+    },
+    "Mobile": {
+      "height": 844,
+      "width": 390
+    },
+    "Tablet": {
+      "height": 1024,
+      "width": 768
+    }
+  },
+  "server": {
+    "access": {
+      "mode": "loopback"
+    },
+    "agentIdleStopMinutes": 20,
+    "autoRestartOnStaleBinary": true,
+    "devServerMaxRssMb": null,
+    "environment": "local",
+    "maxRssMb": 6144
+  },
+  "setupBrowserEnabled": false,
+  "silenceHookStderr": false,
+  "startCommand": "npm run dev",
+  "staticChecks": [
+    {
+      "command": "npx tsc --noEmit",
+      "description": "TypeScript strict type-check",
+      "excludePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**"
+      ],
+      "filePatterns": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "name": "tsc"
+    },
+    {
+      "command": "codeyam-editor editor check-lockfile-sync",
+      "description": "package-lock.json passes `npm ci` under the project's pinned npm — the npm CI uses",
+      "excludePatterns": [
+        "**/node_modules/**"
+      ],
+      "filePatterns": [
+        "**/package.json",
+        "**/package-lock.json"
+      ],
+      "name": "lockfile-sync"
+    }
+  ],
+  "testCacheIgnorePatterns": [],
+  "testParallelism": {
+    "loadGuard": true
+  },
+  "testPartitions": [],
+  "testRunners": [
+    {
+      "changedCommand": "npx vitest run --reporter=json --outputFile=.codeyam/state/vitest-report.json --changed",
+      "command": "npx vitest run --reporter=json --outputFile=.codeyam/state/vitest-report.json",
+      "excludePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**"
+      ],
+      "name": "tests",
+      "outputFormat": "vitest-json",
+      "sourceFilePatterns": [
+        "**/*.{ts,tsx,js,jsx}"
+      ],
+      "targetedCommand": "npx vitest run --reporter=json --outputFile=.codeyam/state/vitest-report.json -t \"{test_names}\"",
+      "testFilePatterns": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.test.js",
+        "**/*.test.jsx"
+      ]
+    }
+  ],
+  "toolchainPaths": [],
+  "workflow": {
+    "audience": null,
+    "autoResumeOffGate": null,
+    "checkIns": {
+      "hardeningCompleted": {
+        "autoAction": "commit",
+        "pause": true
+      },
+      "planAccepted": {
+        "pause": true
+      },
+      "prototypeCompleted": {
+        "pause": true
+      },
+      "push": {
+        "pause": true
+      }
+    },
+    "contextResetBefore": null
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "UsMap - Default",
+  "id": "13d02c2a-5b66-41eb-afc3-7f8ca890ab70",
+  "url": "/isolated-components/UsMap?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "UsMap",
+  "scenarioType": "component",
+  "description": "The UsMap component."
+}

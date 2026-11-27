@@ -1,0 +1,15 @@
+{
+  "name": "Services - Default",
+  "id": "47f767c4-2cac-43ef-9ddb-d51516702c92",
+  "url": "/isolated-components/Services?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Services",
+  "scenarioType": "component",
+  "description": "The Services component."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "DifferenceTabs - FirstActive",
+  "id": "bc39b589-8b16-4818-9641-594a1790a7d3",
+  "url": "/isolated-components/DifferenceTabs?s=FirstActive",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "DifferenceTabs",
+  "scenarioType": "component",
+  "description": "The DifferenceTabs component."
+}

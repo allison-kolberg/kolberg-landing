@@ -1,0 +1,15 @@
+{
+  "name": "Monogram - WatermarkNavy",
+  "id": "cc6ca82e-cecd-4acc-91ff-4848fec513d2",
+  "url": "/isolated-components/Monogram?s=WatermarkNavy",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Monogram",
+  "scenarioType": "component",
+  "description": "The Monogram component."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Eyebrow - MarqueeLabel",
+  "id": "337dfbdd-69ef-4f38-830f-617021a35144",
+  "url": "/isolated-components/Eyebrow?s=MarqueeLabel",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Eyebrow",
+  "scenarioType": "component",
+  "description": "The Eyebrow component."
+}

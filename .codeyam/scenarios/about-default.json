@@ -1,0 +1,16 @@
+{
+  "name": "About - Default",
+  "id": "fa74fe7b-67ae-4dd0-8121-aa4c8957c584",
+  "url": "/isolated-components/About?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "About",
+  "scenarioType": "component",
+  "description": "The About component."
+}

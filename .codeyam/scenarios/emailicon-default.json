@@ -1,0 +1,15 @@
+{
+  "name": "EmailIcon - Default",
+  "id": "6d4bb2fa-e198-46c2-b3c6-d39fbc549000",
+  "url": "/isolated-components/EmailIcon?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "EmailIcon",
+  "scenarioType": "component",
+  "description": "The EmailIcon component."
+}

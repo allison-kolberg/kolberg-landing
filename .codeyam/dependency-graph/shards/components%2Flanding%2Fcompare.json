@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "components/landing/compare/CompareCell.tsx::CompareCell": {
+      "filePath": "components/landing/compare/CompareCell.tsx",
+      "importedBy": [
+        "components/landing/compare/CompareRow.tsx::CompareRow"
+      ],
+      "imports": [],
+      "name": "CompareCell"
+    },
+    "components/landing/compare/CompareIntro.tsx::CompareIntro": {
+      "filePath": "components/landing/compare/CompareIntro.tsx",
+      "importedBy": [
+        "components/landing/Compare.tsx::Compare"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "components/landing/ui/SectionTitle.tsx::SectionTitle"
+      ],
+      "name": "CompareIntro"
+    },
+    "components/landing/compare/CompareRow.tsx::CompareRow": {
+      "filePath": "components/landing/compare/CompareRow.tsx",
+      "importedBy": [
+        "components/landing/compare/CompareTable.tsx::CompareTable"
+      ],
+      "imports": [
+        "components/landing/compare/CompareCell.tsx::CompareCell"
+      ],
+      "name": "CompareRow"
+    },
+    "components/landing/compare/CompareRow.tsx::__file_root__": {
+      "filePath": "components/landing/compare/CompareRow.tsx",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "components/landing/compare/CompareTable.tsx::CompareTable": {
+      "filePath": "components/landing/compare/CompareTable.tsx",
+      "importedBy": [
+        "components/landing/Compare.tsx::Compare"
+      ],
+      "imports": [
+        "components/landing/compare/CompareRow.tsx::CompareRow"
+      ],
+      "name": "CompareTable"
+    },
+    "components/landing/compare/CompareTable.tsx::__file_root__": {
+      "filePath": "components/landing/compare/CompareTable.tsx",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    }
+  },
+  "files": {
+    "components/landing/compare/CompareCell.tsx": {
+      "importedBy": [
+        "components/landing/compare/CompareRow.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/compare/CompareIntro.tsx": {
+      "importedBy": [
+        "components/landing/Compare.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/ui/SectionTitle.tsx"
+      ]
+    },
+    "components/landing/compare/CompareRow.tsx": {
+      "importedBy": [
+        "components/landing/compare/CompareTable.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/compare/CompareCell.tsx"
+      ],
+      "typeOnlyImports": [
+        "lib/landing/content.ts"
+      ]
+    },
+    "components/landing/compare/CompareTable.tsx": {
+      "importedBy": [
+        "components/landing/Compare.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/compare/CompareRow.tsx"
+      ],
+      "typeOnlyImports": [
+        "lib/landing/content.ts"
+      ]
+    }
+  }
+}

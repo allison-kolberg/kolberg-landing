@@ -1,0 +1,15 @@
+{
+  "name": "ServiceItem - First",
+  "id": "6e6ef29f-bc6c-47a1-94c4-94eaf21b7215",
+  "url": "/isolated-components/ServiceItem?s=First",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "ServiceItem",
+  "scenarioType": "component",
+  "description": "The ServiceItem component."
+}

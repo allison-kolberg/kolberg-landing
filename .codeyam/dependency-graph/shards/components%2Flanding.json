@@ -1,0 +1,334 @@
+{
+  "entities": {
+    "components/landing/About.tsx::About": {
+      "filePath": "components/landing/About.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/about/AboutCloser.tsx::AboutCloser",
+        "components/landing/about/AboutIntro.tsx::AboutIntro",
+        "components/landing/about/ExperienceStep.tsx::ExperienceStep",
+        "components/landing/about/UsMap.tsx::UsMap",
+        "components/landing/ui/Monogram.tsx::Monogram"
+      ],
+      "name": "About"
+    },
+    "components/landing/Compare.tsx::Compare": {
+      "filePath": "components/landing/Compare.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/compare/CompareIntro.tsx::CompareIntro",
+        "components/landing/compare/CompareTable.tsx::CompareTable",
+        "lib/landing/content.ts::CompareRowData",
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "Compare"
+    },
+    "components/landing/Contact.tsx::Contact": {
+      "filePath": "components/landing/Contact.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/contact/ContactHeadline.tsx::ContactHeadline",
+        "components/landing/ui/Button.tsx::Button",
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "components/landing/ui/Monogram.tsx::Monogram"
+      ],
+      "name": "Contact"
+    },
+    "components/landing/Credentials.tsx::Credentials": {
+      "filePath": "components/landing/Credentials.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/credentials/MarqueeTrack.tsx::MarqueeTrack",
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "Credentials"
+    },
+    "components/landing/Difference.tsx::Difference": {
+      "filePath": "components/landing/Difference.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/difference/DifferenceHead.tsx::DifferenceHead",
+        "components/landing/difference/DifferencePanel.tsx::DifferencePanel",
+        "components/landing/difference/DifferenceTabs.tsx::DifferenceTabs",
+        "lib/landing/hooks/useScrollDrivenIndex.ts::useScrollDrivenIndex"
+      ],
+      "name": "Difference"
+    },
+    "components/landing/Difference.tsx::__file_root__": {
+      "filePath": "components/landing/Difference.tsx",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/differencePoints.tsx::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "components/landing/Hero.tsx::Hero": {
+      "filePath": "components/landing/Hero.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/hero/HeroMedia.tsx::HeroMedia",
+        "components/landing/hero/HeroText.tsx::HeroText",
+        "components/landing/ui/Monogram.tsx::Monogram"
+      ],
+      "name": "Hero"
+    },
+    "components/landing/LandingMain.tsx::LandingMain": {
+      "filePath": "components/landing/LandingMain.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [],
+      "name": "LandingMain"
+    },
+    "components/landing/Logo.tsx::Logo": {
+      "filePath": "components/landing/Logo.tsx",
+      "importedBy": [
+        "components/landing/ui/BrandLink.tsx::BrandLink"
+      ],
+      "imports": [],
+      "name": "Logo"
+    },
+    "components/landing/Position.tsx::Position": {
+      "filePath": "components/landing/Position.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/position/PositionColumns.tsx::PositionColumns",
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "components/landing/ui/SectionTitle.tsx::SectionTitle"
+      ],
+      "name": "Position"
+    },
+    "components/landing/Services.tsx::Services": {
+      "filePath": "components/landing/Services.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/services/ServiceItem.tsx::ServiceItem",
+        "components/landing/services/ServicesIntro.tsx::ServicesIntro",
+        "components/landing/services/WhoWeServe.tsx::WhoWeServe",
+        "lib/landing/content.ts::ServiceData",
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "Services"
+    },
+    "components/landing/SiteFooter.tsx::SiteFooter": {
+      "filePath": "components/landing/SiteFooter.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/footer/FooterBottom.tsx::FooterBottom",
+        "components/landing/footer/FooterLegal.tsx::FooterLegal",
+        "components/landing/footer/FooterTop.tsx::FooterTop",
+        "components/landing/footer/GiantWordmark.tsx::GiantWordmark",
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "SiteFooter"
+    },
+    "components/landing/SiteHeader.tsx::SiteHeader": {
+      "filePath": "components/landing/SiteHeader.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/header/BurgerButton.tsx::BurgerButton",
+        "components/landing/header/DesktopNav.tsx::DesktopNav",
+        "components/landing/header/MobileMenu.tsx::MobileMenu",
+        "components/landing/ui/BrandLink.tsx::BrandLink",
+        "components/landing/ui/Button.tsx::Button",
+        "lib/landing/content.ts::__file_root__",
+        "lib/landing/hooks/useActiveSection.ts::useActiveSection",
+        "lib/landing/hooks/useMobileMenu.ts::useMobileMenu",
+        "lib/landing/hooks/useScrolledPast.ts::useScrolledPast",
+        "lib/landing/nav.ts::headerClassName"
+      ],
+      "name": "SiteHeader"
+    },
+    "components/landing/SmoothAnchorScroll.tsx::SmoothAnchorScroll": {
+      "filePath": "components/landing/SmoothAnchorScroll.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "lib/landing/hooks/useSmoothAnchorScroll.ts::useSmoothAnchorScroll"
+      ],
+      "name": "SmoothAnchorScroll"
+    },
+    "components/landing/Testimonials.tsx::Testimonials": {
+      "filePath": "components/landing/Testimonials.tsx",
+      "importedBy": [
+        "app/page.tsx::Home"
+      ],
+      "imports": [
+        "components/landing/testimonials/TestimonialCard.tsx::TestimonialCard",
+        "components/landing/testimonials/TestimonialsHead.tsx::TestimonialsHead",
+        "lib/landing/content.ts::TestimonialData",
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "Testimonials"
+    }
+  },
+  "files": {
+    "components/landing/About.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Monogram.tsx",
+        "components/landing/about/AboutIntro.tsx",
+        "components/landing/about/UsMap.tsx",
+        "components/landing/about/ExperienceStep.tsx",
+        "components/landing/about/AboutCloser.tsx"
+      ]
+    },
+    "components/landing/Compare.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/compare/CompareIntro.tsx",
+        "components/landing/compare/CompareTable.tsx"
+      ]
+    },
+    "components/landing/Contact.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Monogram.tsx",
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/ui/Button.tsx",
+        "components/landing/contact/ContactHeadline.tsx"
+      ]
+    },
+    "components/landing/Credentials.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/credentials/MarqueeTrack.tsx"
+      ]
+    },
+    "components/landing/Difference.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "lib/landing/differencePoints.tsx",
+        "lib/landing/hooks/useScrollDrivenIndex.ts",
+        "components/landing/difference/DifferenceHead.tsx",
+        "components/landing/difference/DifferenceTabs.tsx",
+        "components/landing/difference/DifferencePanel.tsx"
+      ]
+    },
+    "components/landing/Hero.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Monogram.tsx",
+        "components/landing/hero/HeroText.tsx",
+        "components/landing/hero/HeroMedia.tsx"
+      ]
+    },
+    "components/landing/LandingMain.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/Logo.tsx": {
+      "importedBy": [
+        "components/landing/ui/BrandLink.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/Position.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/ui/SectionTitle.tsx",
+        "components/landing/position/PositionColumns.tsx"
+      ]
+    },
+    "components/landing/Services.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/services/ServicesIntro.tsx",
+        "components/landing/services/ServiceItem.tsx",
+        "components/landing/services/WhoWeServe.tsx"
+      ]
+    },
+    "components/landing/SiteFooter.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/footer/FooterTop.tsx",
+        "components/landing/footer/FooterBottom.tsx",
+        "components/landing/footer/FooterLegal.tsx",
+        "components/landing/footer/GiantWordmark.tsx"
+      ]
+    },
+    "components/landing/SiteHeader.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "lib/landing/nav.ts",
+        "lib/landing/hooks/useActiveSection.ts",
+        "lib/landing/hooks/useMobileMenu.ts",
+        "lib/landing/hooks/useScrolledPast.ts",
+        "components/landing/ui/BrandLink.tsx",
+        "components/landing/ui/Button.tsx",
+        "components/landing/header/DesktopNav.tsx",
+        "components/landing/header/BurgerButton.tsx",
+        "components/landing/header/MobileMenu.tsx"
+      ]
+    },
+    "components/landing/SmoothAnchorScroll.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "lib/landing/hooks/useSmoothAnchorScroll.ts"
+      ]
+    },
+    "components/landing/Testimonials.tsx": {
+      "importedBy": [
+        "app/page.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/testimonials/TestimonialsHead.tsx",
+        "components/landing/testimonials/TestimonialCard.tsx"
+      ]
+    }
+  }
+}

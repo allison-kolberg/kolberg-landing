@@ -1,0 +1,15 @@
+{
+  "name": "LegalNotice - FullWidth",
+  "id": "8eca03d0-c120-4e68-bd69-fa2aaae45ec8",
+  "url": "/isolated-components/LegalNotice?s=FullWidth",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "LegalNotice",
+  "scenarioType": "component",
+  "description": "The LegalNotice component."
+}

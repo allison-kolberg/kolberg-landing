@@ -1,0 +1,15 @@
+{
+  "name": "CodeYamWordmark - Default",
+  "id": "10fd8071-3bac-4c57-9c28-27f7330edfe7",
+  "url": "/isolated-components/CodeYamWordmark?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "CodeYamWordmark",
+  "scenarioType": "component",
+  "description": "The CodeYamWordmark component."
+}

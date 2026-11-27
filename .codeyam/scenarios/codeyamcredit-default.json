@@ -1,0 +1,15 @@
+{
+  "name": "CodeYamCredit - Default",
+  "id": "72e9eed5-9977-4ebd-981c-68fa31daab70",
+  "url": "/isolated-components/CodeYamCredit?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "CodeYamCredit",
+  "scenarioType": "component",
+  "description": "The CodeYamCredit component."
+}

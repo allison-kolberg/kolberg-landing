@@ -1,0 +1,15 @@
+{
+  "name": "WhoWeServe - OneIndustry",
+  "id": "f02c20e2-715b-4e99-96ca-31a9ff97f15a",
+  "url": "/isolated-components/WhoWeServe?s=OneIndustry",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "WhoWeServe",
+  "scenarioType": "component",
+  "description": "The WhoWeServe component."
+}

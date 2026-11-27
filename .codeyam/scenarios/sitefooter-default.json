@@ -1,0 +1,16 @@
+{
+  "name": "SiteFooter - Default",
+  "id": "dc37dfc6-497b-4c71-bbc9-ba808380974b",
+  "url": "/isolated-components/SiteFooter?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "SiteFooter",
+  "scenarioType": "component",
+  "description": "The SiteFooter component."
+}

@@ -1,0 +1,36 @@
+{
+  "views": {
+    "Home": {
+      "empty": {
+        "status": "n-a",
+        "reason": "Static marketing page: all copy is compiled in from lib/landing/content.ts, there is no data source that can be empty"
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "No runtime list on the page; section list sizes are fixed copy. Single-row boundaries are covered at component level (comparetable-singlerow, whoweserve-oneindustry)"
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "Content volume is fixed by the original HTML; no user-generated or fetched collections"
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Fully server-rendered static page with no client data fetching, so no loading state exists"
+      },
+      "edge": {
+        "status": "n-a",
+        "reason": "Copy is fixed and verified byte-identical to the source HTML; long-text edges are exercised at component level (testimonialcard-longquote, serviceitem-tenthlongtitle)"
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "No forms, API calls or data loads; the only CTA is a mailto link, so there is no failure path to render"
+      },
+      "key-interaction": {
+        "status": "covered"
+      }
+    }
+  }
+}

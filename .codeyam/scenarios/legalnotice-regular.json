@@ -1,0 +1,15 @@
+{
+  "name": "LegalNotice - Regular",
+  "id": "eddc6aec-d896-41ce-bcde-2c36bb1c8907",
+  "url": "/isolated-components/LegalNotice?s=Regular",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "LegalNotice",
+  "scenarioType": "component",
+  "description": "The LegalNotice component."
+}

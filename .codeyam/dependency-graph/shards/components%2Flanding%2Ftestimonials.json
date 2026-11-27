@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "components/landing/testimonials/TestimonialCard.tsx::TestimonialCard": {
+      "filePath": "components/landing/testimonials/TestimonialCard.tsx",
+      "importedBy": [
+        "components/landing/Testimonials.tsx::Testimonials"
+      ],
+      "imports": [],
+      "name": "TestimonialCard"
+    },
+    "components/landing/testimonials/TestimonialsHead.tsx::TestimonialsHead": {
+      "filePath": "components/landing/testimonials/TestimonialsHead.tsx",
+      "importedBy": [
+        "components/landing/Testimonials.tsx::Testimonials"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "components/landing/ui/SectionTitle.tsx::SectionTitle"
+      ],
+      "name": "TestimonialsHead"
+    }
+  },
+  "files": {
+    "components/landing/testimonials/TestimonialCard.tsx": {
+      "importedBy": [
+        "components/landing/Testimonials.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/testimonials/TestimonialsHead.tsx": {
+      "importedBy": [
+        "components/landing/Testimonials.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/ui/SectionTitle.tsx"
+      ]
+    }
+  }
+}

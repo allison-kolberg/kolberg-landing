@@ -1,0 +1,21 @@
+{
+  "name": "SiteHeader - BurgerTap",
+  "id": "30ff44c3-9b1d-473f-87b1-08a9bfe3ab16",
+  "url": "/isolated-components/SiteHeader?s=BurgerTap",
+  "dimensions": [
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "SiteHeader",
+  "scenarioType": "component",
+  "description": "The SiteHeader component.",
+  "interactions": [
+    {
+      "action": "click",
+      "selector": ".burger"
+    }
+  ]
+}

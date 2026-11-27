@@ -1,0 +1,15 @@
+{
+  "name": "Logo - Default",
+  "id": "7f243371-9d0a-4d25-a02f-9670c06eeaa6",
+  "url": "/isolated-components/Logo?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Logo",
+  "scenarioType": "component",
+  "description": "The Logo component."
+}

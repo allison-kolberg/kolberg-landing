@@ -1,0 +1,15 @@
+{
+  "name": "TestimonialCard - Regular",
+  "id": "be3da171-bbfd-4069-9d35-a8cf4e13e8c8",
+  "url": "/isolated-components/TestimonialCard?s=Regular",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "TestimonialCard",
+  "scenarioType": "component",
+  "description": "The TestimonialCard component."
+}

@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "components/landing/hero/HeroMedia.tsx::HeroMedia": {
+      "filePath": "components/landing/hero/HeroMedia.tsx",
+      "importedBy": [
+        "components/landing/Hero.tsx::Hero"
+      ],
+      "imports": [],
+      "name": "HeroMedia"
+    },
+    "components/landing/hero/HeroText.tsx::HeroText": {
+      "filePath": "components/landing/hero/HeroText.tsx",
+      "importedBy": [
+        "components/landing/Hero.tsx::Hero"
+      ],
+      "imports": [
+        "components/landing/ui/Button.tsx::Button"
+      ],
+      "name": "HeroText"
+    }
+  },
+  "files": {
+    "components/landing/hero/HeroMedia.tsx": {
+      "importedBy": [
+        "components/landing/Hero.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/hero/HeroText.tsx": {
+      "importedBy": [
+        "components/landing/Hero.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Button.tsx"
+      ]
+    }
+  }
+}

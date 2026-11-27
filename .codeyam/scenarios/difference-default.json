@@ -1,0 +1,15 @@
+{
+  "name": "Difference - Default",
+  "id": "b11e0ef7-c969-4d11-8500-463d4191ff18",
+  "url": "/isolated-components/Difference?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Difference",
+  "scenarioType": "component",
+  "description": "The Difference component."
+}

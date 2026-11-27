@@ -1,0 +1,15 @@
+{
+  "name": "DifferenceTab - Active",
+  "id": "d9c279db-22d0-4df3-89bd-9d10be145c11",
+  "url": "/isolated-components/DifferenceTab?s=Active",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "DifferenceTab",
+  "scenarioType": "component",
+  "description": "The DifferenceTab component."
+}

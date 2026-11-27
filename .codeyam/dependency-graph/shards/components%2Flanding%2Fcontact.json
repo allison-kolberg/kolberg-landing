@@ -1,0 +1,20 @@
+{
+  "entities": {
+    "components/landing/contact/ContactHeadline.tsx::ContactHeadline": {
+      "filePath": "components/landing/contact/ContactHeadline.tsx",
+      "importedBy": [
+        "components/landing/Contact.tsx::Contact"
+      ],
+      "imports": [],
+      "name": "ContactHeadline"
+    }
+  },
+  "files": {
+    "components/landing/contact/ContactHeadline.tsx": {
+      "importedBy": [
+        "components/landing/Contact.tsx"
+      ],
+      "imports": []
+    }
+  }
+}

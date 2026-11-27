@@ -1,0 +1,15 @@
+{
+  "name": "HeroMedia - Default",
+  "id": "5c99fc1e-3f3c-4239-9f7a-2d4ef4701df4",
+  "url": "/isolated-components/HeroMedia?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "HeroMedia",
+  "scenarioType": "component",
+  "description": "The HeroMedia component."
+}

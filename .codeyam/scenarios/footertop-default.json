@@ -1,0 +1,16 @@
+{
+  "name": "FooterTop - Default",
+  "id": "a907e70f-3df7-4ab7-8f9c-77fed6601b48",
+  "url": "/isolated-components/FooterTop?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "FooterTop",
+  "scenarioType": "component",
+  "description": "The FooterTop component."
+}

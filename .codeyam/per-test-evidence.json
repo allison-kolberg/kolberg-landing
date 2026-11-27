@@ -1,0 +1,335 @@
+{
+  "activeIndexFromScroll › assigns a boundary to the next slice": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeIndexFromScroll › clamps to 0 above the track": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeIndexFromScroll › clamps to the last index below the track": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeIndexFromScroll › picks the slice under the scroll position": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeIndexFromScroll › returns null when range is not positive": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeIndexFromScroll › returns null when there are no items": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeSectionKey › clears the highlight at a mark with an empty key": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeSectionKey › honors a custom threshold": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeSectionKey › returns empty string for no marks": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeSectionKey › returns empty string when no section crossed the threshold": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeSectionKey › returns the last section above the threshold": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "activeSectionKey › treats top equal to threshold as crossed": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "anchorScrollBehavior › is auto with reduced motion": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "anchorScrollBehavior › is smooth otherwise": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "headerClassName › combines solid and open": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "headerClassName › is open when the menu is open": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "headerClassName › is solid when scrolled": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "headerClassName › is undefined when neither solid nor open": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "isScrollableAnchor › accepts section anchors": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "isScrollableAnchor › rejects a bare hash": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "isScrollableAnchor › rejects non hash links": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "isScrollableAnchor › rejects null and undefined": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "jumpScrollTop › returns top when range is zero": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "jumpScrollTop › round trips through activeIndexFromScroll": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "jumpScrollTop › targets the middle of slice k": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "navLinkProps › highlights nothing when the key is empty": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "navLinkProps › leaves other links unmarked": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "navLinkProps › marks the matching link active": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "padIndex › does not truncate three digit ordinals": {
+    "file": "lib/landing/format.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "padIndex › labels index 0 as 01": {
+    "file": "lib/landing/format.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "padIndex › leaves two digit ordinals alone": {
+    "file": "lib/landing/format.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "padIndex › pads single digit ordinals": {
+    "file": "lib/landing/format.test.ts",
+    "lastRunAt": "2026-11-27T21:52:41.641Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:51:59.358Z"
+    ]
+  },
+  "sectionTops › feeds activeSectionKey": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T22:49:47.360Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:53:06.452Z"
+    ]
+  },
+  "sectionTops › keeps a zero top": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T22:49:47.360Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:53:06.452Z"
+    ]
+  },
+  "sectionTops › returns an empty list for no marks": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T22:49:47.360Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:53:06.452Z"
+    ]
+  },
+  "sectionTops › returns tops in mark order": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T22:49:47.360Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:53:06.452Z"
+    ]
+  },
+  "sectionTops › skips unresolved selectors": {
+    "file": "lib/landing/scrollMath.test.ts",
+    "lastRunAt": "2026-11-27T22:49:47.360Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-27T21:53:06.452Z"
+    ]
+  }
+}

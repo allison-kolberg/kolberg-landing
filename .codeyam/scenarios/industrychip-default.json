@@ -1,0 +1,15 @@
+{
+  "name": "IndustryChip - Default",
+  "id": "2b7055f2-823b-4d86-bafb-ac99b4d0d8e3",
+  "url": "/isolated-components/IndustryChip?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "IndustryChip",
+  "scenarioType": "component",
+  "description": "The IndustryChip component."
+}

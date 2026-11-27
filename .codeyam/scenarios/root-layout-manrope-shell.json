@@ -1,0 +1,16 @@
+{
+  "name": "Root Layout - Manrope Shell",
+  "id": "0e5b7692-7715-491b-8c92-85dcb14223a1",
+  "url": "/",
+  "dimensions": [
+    "Laptop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T22:05:30Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/layout.tsx",
+  "description": "The full landing at laptop width, showing the root layout shell: Manrope via Google Fonts (data-font=manrope) and the global stylesheet."
+}

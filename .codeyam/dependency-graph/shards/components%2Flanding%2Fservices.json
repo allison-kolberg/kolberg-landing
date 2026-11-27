@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "components/landing/services/IndustryChip.tsx::IndustryChip": {
+      "filePath": "components/landing/services/IndustryChip.tsx",
+      "importedBy": [
+        "components/landing/services/WhoWeServe.tsx::WhoWeServe"
+      ],
+      "imports": [
+        "lib/landing/format.ts::padIndex"
+      ],
+      "name": "IndustryChip"
+    },
+    "components/landing/services/ServiceItem.tsx::ServiceItem": {
+      "filePath": "components/landing/services/ServiceItem.tsx",
+      "importedBy": [
+        "components/landing/Services.tsx::Services"
+      ],
+      "imports": [
+        "lib/landing/format.ts::padIndex"
+      ],
+      "name": "ServiceItem"
+    },
+    "components/landing/services/ServicesIntro.tsx::ServicesIntro": {
+      "filePath": "components/landing/services/ServicesIntro.tsx",
+      "importedBy": [
+        "components/landing/Services.tsx::Services"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "components/landing/ui/SectionTitle.tsx::SectionTitle"
+      ],
+      "name": "ServicesIntro"
+    },
+    "components/landing/services/WhoWeServe.tsx::WhoWeServe": {
+      "filePath": "components/landing/services/WhoWeServe.tsx",
+      "importedBy": [
+        "components/landing/Services.tsx::Services"
+      ],
+      "imports": [
+        "components/landing/services/IndustryChip.tsx::IndustryChip"
+      ],
+      "name": "WhoWeServe"
+    }
+  },
+  "files": {
+    "components/landing/services/IndustryChip.tsx": {
+      "importedBy": [
+        "components/landing/services/WhoWeServe.tsx"
+      ],
+      "imports": [
+        "lib/landing/format.ts"
+      ]
+    },
+    "components/landing/services/ServiceItem.tsx": {
+      "importedBy": [
+        "components/landing/Services.tsx"
+      ],
+      "imports": [
+        "lib/landing/format.ts"
+      ]
+    },
+    "components/landing/services/ServicesIntro.tsx": {
+      "importedBy": [
+        "components/landing/Services.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/ui/SectionTitle.tsx"
+      ]
+    },
+    "components/landing/services/WhoWeServe.tsx": {
+      "importedBy": [
+        "components/landing/Services.tsx"
+      ],
+      "imports": [
+        "components/landing/services/IndustryChip.tsx"
+      ]
+    }
+  }
+}

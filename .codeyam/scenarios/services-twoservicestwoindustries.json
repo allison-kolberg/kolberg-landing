@@ -1,0 +1,15 @@
+{
+  "name": "Services - TwoServicesTwoIndustries",
+  "id": "b818b6ce-640f-4652-8d2e-9311c823999b",
+  "url": "/isolated-components/Services?s=TwoServicesTwoIndustries",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Services",
+  "scenarioType": "component",
+  "description": "The Services component."
+}

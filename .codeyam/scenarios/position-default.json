@@ -1,0 +1,16 @@
+{
+  "name": "Position - Default",
+  "id": "c7df2ed9-27b6-42aa-8b04-8b86490a5da5",
+  "url": "/isolated-components/Position?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Position",
+  "scenarioType": "component",
+  "description": "The Position component."
+}

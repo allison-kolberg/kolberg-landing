@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "components/landing/footer/CodeYamCredit.tsx::CodeYamCredit": {
+      "filePath": "components/landing/footer/CodeYamCredit.tsx",
+      "importedBy": [
+        "components/landing/footer/FooterBottom.tsx::FooterBottom"
+      ],
+      "imports": [
+        "components/landing/footer/CodeYamWordmark.tsx::CodeYamWordmark"
+      ],
+      "name": "CodeYamCredit"
+    },
+    "components/landing/footer/CodeYamWordmark.tsx::CodeYamWordmark": {
+      "filePath": "components/landing/footer/CodeYamWordmark.tsx",
+      "importedBy": [
+        "components/landing/footer/CodeYamCredit.tsx::CodeYamCredit"
+      ],
+      "imports": [],
+      "name": "CodeYamWordmark"
+    },
+    "components/landing/footer/EmailIcon.tsx::EmailIcon": {
+      "filePath": "components/landing/footer/EmailIcon.tsx",
+      "importedBy": [
+        "components/landing/footer/SocialLinks.tsx::SocialLinks"
+      ],
+      "imports": [],
+      "name": "EmailIcon"
+    },
+    "components/landing/footer/FooterBottom.tsx::FooterBottom": {
+      "filePath": "components/landing/footer/FooterBottom.tsx",
+      "importedBy": [
+        "components/landing/SiteFooter.tsx::SiteFooter"
+      ],
+      "imports": [
+        "components/landing/footer/CodeYamCredit.tsx::CodeYamCredit",
+        "components/landing/footer/SocialLinks.tsx::SocialLinks"
+      ],
+      "name": "FooterBottom"
+    },
+    "components/landing/footer/FooterContactColumn.tsx::FooterContactColumn": {
+      "filePath": "components/landing/footer/FooterContactColumn.tsx",
+      "importedBy": [
+        "components/landing/footer/FooterTop.tsx::FooterTop"
+      ],
+      "imports": [],
+      "name": "FooterContactColumn"
+    },
+    "components/landing/footer/FooterLegal.tsx::FooterLegal": {
+      "filePath": "components/landing/footer/FooterLegal.tsx",
+      "importedBy": [
+        "components/landing/SiteFooter.tsx::SiteFooter"
+      ],
+      "imports": [
+        "components/landing/footer/LegalNotice.tsx::LegalNotice"
+      ],
+      "name": "FooterLegal"
+    },
+    "components/landing/footer/FooterLegal.tsx::__file_root__": {
+      "filePath": "components/landing/footer/FooterLegal.tsx",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "components/landing/footer/FooterLinkColumn.tsx::FooterLinkColumn": {
+      "filePath": "components/landing/footer/FooterLinkColumn.tsx",
+      "importedBy": [
+        "components/landing/footer/FooterTop.tsx::FooterTop"
+      ],
+      "imports": [],
+      "name": "FooterLinkColumn"
+    },
+    "components/landing/footer/FooterLinkColumn.tsx::__file_root__": {
+      "filePath": "components/landing/footer/FooterLinkColumn.tsx",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "components/landing/footer/FooterTop.tsx::FooterTop": {
+      "filePath": "components/landing/footer/FooterTop.tsx",
+      "importedBy": [
+        "components/landing/SiteFooter.tsx::SiteFooter"
+      ],
+      "imports": [
+        "components/landing/footer/FooterContactColumn.tsx::FooterContactColumn",
+        "components/landing/footer/FooterLinkColumn.tsx::FooterLinkColumn",
+        "components/landing/ui/BrandLink.tsx::BrandLink",
+        "lib/landing/content.ts::FOOTER_SERVICE_LINKS",
+        "lib/landing/content.ts::__file_root__"
+      ],
+      "name": "FooterTop"
+    },
+    "components/landing/footer/GiantWordmark.tsx::GiantWordmark": {
+      "filePath": "components/landing/footer/GiantWordmark.tsx",
+      "importedBy": [
+        "components/landing/SiteFooter.tsx::SiteFooter"
+      ],
+      "imports": [],
+      "name": "GiantWordmark"
+    },
+    "components/landing/footer/LegalNotice.tsx::LegalNotice": {
+      "filePath": "components/landing/footer/LegalNotice.tsx",
+      "importedBy": [
+        "components/landing/footer/FooterLegal.tsx::FooterLegal"
+      ],
+      "imports": [],
+      "name": "LegalNotice"
+    },
+    "components/landing/footer/LinkedInIcon.tsx::LinkedInIcon": {
+      "filePath": "components/landing/footer/LinkedInIcon.tsx",
+      "importedBy": [
+        "components/landing/footer/SocialLinks.tsx::SocialLinks"
+      ],
+      "imports": [],
+      "name": "LinkedInIcon"
+    },
+    "components/landing/footer/SocialLinks.tsx::SocialLinks": {
+      "filePath": "components/landing/footer/SocialLinks.tsx",
+      "importedBy": [
+        "components/landing/footer/FooterBottom.tsx::FooterBottom"
+      ],
+      "imports": [
+        "components/landing/footer/EmailIcon.tsx::EmailIcon",
+        "components/landing/footer/LinkedInIcon.tsx::LinkedInIcon"
+      ],
+      "name": "SocialLinks"
+    }
+  },
+  "files": {
+    "components/landing/footer/CodeYamCredit.tsx": {
+      "importedBy": [
+        "components/landing/footer/FooterBottom.tsx"
+      ],
+      "imports": [
+        "components/landing/footer/CodeYamWordmark.tsx"
+      ]
+    },
+    "components/landing/footer/CodeYamWordmark.tsx": {
+      "importedBy": [
+        "components/landing/footer/CodeYamCredit.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/footer/EmailIcon.tsx": {
+      "importedBy": [
+        "components/landing/footer/SocialLinks.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/footer/FooterBottom.tsx": {
+      "importedBy": [
+        "components/landing/SiteFooter.tsx"
+      ],
+      "imports": [
+        "components/landing/footer/SocialLinks.tsx",
+        "components/landing/footer/CodeYamCredit.tsx"
+      ]
+    },
+    "components/landing/footer/FooterContactColumn.tsx": {
+      "importedBy": [
+        "components/landing/footer/FooterTop.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/footer/FooterLegal.tsx": {
+      "importedBy": [
+        "components/landing/SiteFooter.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/footer/LegalNotice.tsx"
+      ],
+      "typeOnlyImports": [
+        "lib/landing/content.ts"
+      ]
+    },
+    "components/landing/footer/FooterLinkColumn.tsx": {
+      "importedBy": [
+        "components/landing/footer/FooterTop.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts"
+      ],
+      "typeOnlyImports": [
+        "lib/landing/content.ts"
+      ]
+    },
+    "components/landing/footer/FooterTop.tsx": {
+      "importedBy": [
+        "components/landing/SiteFooter.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "components/landing/ui/BrandLink.tsx",
+        "components/landing/footer/FooterLinkColumn.tsx",
+        "components/landing/footer/FooterContactColumn.tsx"
+      ]
+    },
+    "components/landing/footer/GiantWordmark.tsx": {
+      "importedBy": [
+        "components/landing/SiteFooter.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/footer/LegalNotice.tsx": {
+      "importedBy": [
+        "components/landing/footer/FooterLegal.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/footer/LinkedInIcon.tsx": {
+      "importedBy": [
+        "components/landing/footer/SocialLinks.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/footer/SocialLinks.tsx": {
+      "importedBy": [
+        "components/landing/footer/FooterBottom.tsx"
+      ],
+      "imports": [
+        "components/landing/footer/LinkedInIcon.tsx",
+        "components/landing/footer/EmailIcon.tsx"
+      ]
+    }
+  }
+}

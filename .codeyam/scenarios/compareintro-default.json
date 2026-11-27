@@ -1,0 +1,15 @@
+{
+  "name": "CompareIntro - Default",
+  "id": "8f4d04ce-1adf-4d1d-b420-72391ba5140f",
+  "url": "/isolated-components/CompareIntro?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "CompareIntro",
+  "scenarioType": "component",
+  "description": "The CompareIntro component."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "AboutIntro - Default",
+  "id": "b34fd997-dfb9-41b6-9e71-cd1fc1aad7be",
+  "url": "/isolated-components/AboutIntro?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "AboutIntro",
+  "scenarioType": "component",
+  "description": "The AboutIntro component."
+}

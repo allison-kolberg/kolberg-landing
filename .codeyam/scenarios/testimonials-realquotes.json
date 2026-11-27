@@ -1,0 +1,15 @@
+{
+  "name": "Testimonials - RealQuotes",
+  "id": "ea365786-5a1a-4494-934e-72590753c890",
+  "url": "/isolated-components/Testimonials?s=RealQuotes",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Testimonials",
+  "scenarioType": "component",
+  "description": "The Testimonials component."
+}

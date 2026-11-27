@@ -1,0 +1,15 @@
+{
+  "name": "SectionTitle - LeadOnly",
+  "id": "95de9ce1-f004-4799-909d-366f352a01ae",
+  "url": "/isolated-components/SectionTitle?s=LeadOnly",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "SectionTitle",
+  "scenarioType": "component",
+  "description": "The SectionTitle component."
+}

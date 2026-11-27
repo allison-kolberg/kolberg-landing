@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "app/globals.css::__file_root__": {
+      "filePath": "app/globals.css",
+      "importedBy": [
+        "app/layout.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "app/layout.tsx::__file_root__": {
+      "filePath": "app/layout.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/globals.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/page.tsx::Home": {
+      "filePath": "app/page.tsx",
+      "importedBy": [],
+      "imports": [
+        "components/landing/About.tsx::About",
+        "components/landing/Compare.tsx::Compare",
+        "components/landing/Contact.tsx::Contact",
+        "components/landing/Credentials.tsx::Credentials",
+        "components/landing/Difference.tsx::Difference",
+        "components/landing/Hero.tsx::Hero",
+        "components/landing/LandingMain.tsx::LandingMain",
+        "components/landing/Position.tsx::Position",
+        "components/landing/Services.tsx::Services",
+        "components/landing/SiteFooter.tsx::SiteFooter",
+        "components/landing/SiteHeader.tsx::SiteHeader",
+        "components/landing/SmoothAnchorScroll.tsx::SmoothAnchorScroll",
+        "components/landing/Testimonials.tsx::Testimonials"
+      ],
+      "name": "Home"
+    }
+  },
+  "files": {
+    "app/globals.css": {
+      "importedBy": [
+        "app/layout.tsx"
+      ],
+      "imports": []
+    },
+    "app/layout.tsx": {
+      "importedBy": [],
+      "imports": [
+        "app/globals.css"
+      ]
+    },
+    "app/page.tsx": {
+      "importedBy": [],
+      "imports": [
+        "components/landing/SiteHeader.tsx",
+        "components/landing/Hero.tsx",
+        "components/landing/Credentials.tsx",
+        "components/landing/Position.tsx",
+        "components/landing/Difference.tsx",
+        "components/landing/Compare.tsx",
+        "components/landing/Services.tsx",
+        "components/landing/About.tsx",
+        "components/landing/Testimonials.tsx",
+        "components/landing/Contact.tsx",
+        "components/landing/SiteFooter.tsx",
+        "components/landing/SmoothAnchorScroll.tsx",
+        "components/landing/LandingMain.tsx"
+      ]
+    }
+  }
+}

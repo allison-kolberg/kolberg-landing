@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "lib/landing/hooks/useActiveSection.ts::useActiveSection": {
+      "filePath": "lib/landing/hooks/useActiveSection.ts",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader"
+      ],
+      "imports": [
+        "lib/landing/scrollMath.ts::activeSectionKey",
+        "lib/landing/scrollMath.ts::sectionTops"
+      ],
+      "name": "useActiveSection"
+    },
+    "lib/landing/hooks/useMobileMenu.ts::useMobileMenu": {
+      "filePath": "lib/landing/hooks/useMobileMenu.ts",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader"
+      ],
+      "imports": [],
+      "name": "useMobileMenu"
+    },
+    "lib/landing/hooks/useScrollDrivenIndex.ts::useScrollDrivenIndex": {
+      "filePath": "lib/landing/hooks/useScrollDrivenIndex.ts",
+      "importedBy": [
+        "components/landing/Difference.tsx::Difference"
+      ],
+      "imports": [
+        "lib/landing/scrollMath.ts::activeIndexFromScroll",
+        "lib/landing/scrollMath.ts::jumpScrollTop"
+      ],
+      "name": "useScrollDrivenIndex"
+    },
+    "lib/landing/hooks/useScrolledPast.ts::useScrolledPast": {
+      "filePath": "lib/landing/hooks/useScrolledPast.ts",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader"
+      ],
+      "imports": [],
+      "name": "useScrolledPast"
+    },
+    "lib/landing/hooks/useSmoothAnchorScroll.ts::useSmoothAnchorScroll": {
+      "filePath": "lib/landing/hooks/useSmoothAnchorScroll.ts",
+      "importedBy": [
+        "components/landing/SmoothAnchorScroll.tsx::SmoothAnchorScroll"
+      ],
+      "imports": [
+        "lib/landing/nav.ts::anchorScrollBehavior",
+        "lib/landing/nav.ts::isScrollableAnchor"
+      ],
+      "name": "useSmoothAnchorScroll"
+    }
+  },
+  "files": {
+    "lib/landing/hooks/useActiveSection.ts": {
+      "importedBy": [
+        "components/landing/SiteHeader.tsx"
+      ],
+      "imports": [
+        "lib/landing/scrollMath.ts"
+      ]
+    },
+    "lib/landing/hooks/useMobileMenu.ts": {
+      "importedBy": [
+        "components/landing/SiteHeader.tsx"
+      ],
+      "imports": []
+    },
+    "lib/landing/hooks/useScrollDrivenIndex.ts": {
+      "importedBy": [
+        "components/landing/Difference.tsx"
+      ],
+      "imports": [
+        "lib/landing/scrollMath.ts"
+      ]
+    },
+    "lib/landing/hooks/useScrolledPast.ts": {
+      "importedBy": [
+        "components/landing/SiteHeader.tsx"
+      ],
+      "imports": []
+    },
+    "lib/landing/hooks/useSmoothAnchorScroll.ts": {
+      "importedBy": [
+        "components/landing/SmoothAnchorScroll.tsx"
+      ],
+      "imports": [
+        "lib/landing/nav.ts"
+      ]
+    }
+  }
+}

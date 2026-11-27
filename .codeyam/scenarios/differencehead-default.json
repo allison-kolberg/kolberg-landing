@@ -1,0 +1,15 @@
+{
+  "name": "DifferenceHead - Default",
+  "id": "a1bab90e-f86e-4d81-a9fe-c37540d879dd",
+  "url": "/isolated-components/DifferenceHead?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "DifferenceHead",
+  "scenarioType": "component",
+  "description": "The DifferenceHead component."
+}

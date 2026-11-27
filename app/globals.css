@@ -1,0 +1,440 @@
+:root {
+  /* Brand palette (Kolberg brand board) */
+  --black: #050505;
+  --lavender: #a6acbc;
+  --lavender-soft: #dfe1e8;
+  --coral: #e74f3e;
+  --brown: #4a3838;
+  --brown-deep: #362828;
+  --sand: #d6cdc0;
+  --cream: #f4f0e8;
+  --white: #ffffff;
+  --navy: #0f1a2e;
+
+  --text: #1d1b1b;
+  --muted: #5e5856;
+  --gray: #8a8784;
+  --line: #ddd5c8;
+  --max: 1240px;
+  --gutter: 40px;
+  --display: "Fraunces", Georgia, serif;
+  /* Type sets, switched by the font picker (bottom left). Default: Fraunces for headings and
+     interface, Source Serif 4 for reading, Manrope for buttons. */
+  --heading: "Fraunces", Georgia, serif;
+  --sans: "Manrope", system-ui, -apple-system, sans-serif; /* buttons only */
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --logo: "Cormorant Garamond", Georgia, serif;
+  --wide: "Lexend Exa", system-ui, sans-serif;
+  /* Left edge of the content column, so full-bleed halves still align with the grid. */
+  --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  /* Tighter side margin for the header and hero, so the hero text sits close to the left edge. */
+  --hero-edge: clamp(var(--gutter), 4.5vw, 88px);
+}
+/* Manrope set: Manrope for headings and interface, Source Serif 4 for reading. */
+:root[data-font="manrope"] { --heading: "Manrope", system-ui, sans-serif; --display: "Manrope", system-ui, sans-serif; }
+/* Cinzel set: Cinzel titles (an inscriptional all-caps Roman), Manrope interface, Source Serif 4 reading. */
+:root[data-font="cinzel"] { --heading: "Cinzel", Georgia, serif; --display: "Manrope", system-ui, sans-serif; }
+:root[data-font="cinzel"] :is(h1, h2, h3, .diff-list .t, .ctable .rowh, .chips > div, .quote.feature blockquote, .mnav ul a) { letter-spacing: 0; }
+/* Cinzel's capitals run about a third wider, so the fixed-line titles get smaller sizes. */
+:root[data-font="cinzel"] .hero h1 { font-size: clamp(28px, 2.6vw, 44px); }
+:root[data-font="cinzel"] .closing h2 { font-size: clamp(20px, 3.5vw, 58px); }
+@media (max-width: 900px) { :root[data-font="cinzel"] .closing h2 { font-size: min(4.2vw, 38px); } }
+
+/* Font picker: a small review control, fixed bottom left. */
+.fontpick { position: fixed; z-index: 90; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 5px; background: rgba(15,26,46,.92); border: 1px solid rgba(244,240,232,.18); border-radius: 999px; box-shadow: 0 8px 28px rgba(0,0,0,.28); font-family: "Manrope", system-ui, sans-serif; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.fontpick span { color: rgba(244,240,232,.6); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; padding: 0 8px 0 10px; }
+.fontpick button { font: 500 13px "Manrope", system-ui, sans-serif; color: var(--cream); background: transparent; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.fontpick button:hover { background: rgba(244,240,232,.1); }
+.fontpick button[aria-pressed="true"] { background: var(--coral); color: var(--navy); }
+.fontpick button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.fontpick button[data-f="fraunces"] { font-family: "Fraunces", Georgia, serif; }
+.fontpick button[data-f="cinzel"] { font-family: "Cinzel", Georgia, serif; }
+@media (max-width: 600px) { .fontpick span { display: none; } .fontpick button { padding: 8px 12px; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* Keep section tops clear of the fixed header when jumping to them. */
+section[id] { scroll-margin-top: 76px; }
+body {
+  margin: 0; background: var(--cream); color: var(--text);
+  font: 400 18px/1.65 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--heading); font-weight: 400; line-height: 1.1; margin: 0; letter-spacing: -.03em; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.eyebrow { font-family: var(--display); font-weight: 500; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gray); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font-family: var(--sans); font-weight: 500; font-size: 16px; padding: 15px 26px; border-radius: 12px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.btn-coral { background: var(--coral); color: var(--navy); }
+.btn-coral:hover { background: #f06353; }
+.btn-line { border: 1px solid rgba(255,255,255,.55); color: var(--white); }
+.btn-line:hover { border-color: var(--white); }
+.arrow::after { content: "\2192"; }
+
+/* ---------- Monogram (embedded so the page is one self-contained file) ---------- */
+.mono { display: inline-block; aspect-ratio: 158 / 173; background: center / contain no-repeat; flex-shrink: 0; }
+.mono-cream { background-image: url("/images/monogram-cream.svg"); }
+.mono-navy { background-image: url("/images/monogram-navy.svg"); }
+
+/* ---------- Wordmark ---------- */
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--cream); }
+/* The final typographic logo (offwhite SVG), inlined so it takes the brand color. */
+.brand .logo { display: block; height: 34px; width: auto; }
+
+/* ---------- Header ---------- */
+/* Sticks to the top. Transparent over the hero, then a solid dark bar once you scroll,
+   so the light nav text stays readable over the cream and white sections. */
+header { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .3s ease, box-shadow .3s ease; }
+header.solid { background: rgba(5,5,5,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 104px; padding: 0 var(--hero-edge); gap: 24px; transition: height .3s ease; }
+header.solid .nav { height: 76px; }
+.nav-right { display: flex; align-items: center; gap: 36px; }
+.nav ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-family: var(--display); font-size: 15px; color: rgba(255,255,255,.82); }
+.nav ul a:hover { color: var(--white); }
+/* The section you are reading lights up in the nav (set by the scroll script). */
+.nav ul a.active, .mnav ul a.active { color: var(--coral); }
+.nav .btn { padding: 11px 20px; font-size: 15px; }
+header.open { background: var(--black); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+
+/* Burger (tablet and phone only) morphs into an X when the menu is open */
+.burger { display: none; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; cursor: pointer; position: relative; }
+.burger span { position: absolute; left: 11px; width: 22px; height: 1.5px; background: var(--cream); border-radius: 2px; transition: transform .3s ease, top .3s ease; }
+.burger span:first-child { top: 17px; }
+.burger span:last-child { top: 25px; }
+header.open .burger span:first-child { top: 21px; transform: rotate(45deg); }
+header.open .burger span:last-child { top: 21px; transform: rotate(-45deg); }
+.burger:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 8px; }
+
+.mnav { position: fixed; inset: 0; z-index: 19; background: var(--black); color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; padding: 120px var(--gutter) 40px; overflow-y: auto; opacity: 0; transform: translateY(-12px); transition: opacity .3s ease, transform .3s ease; }
+.mnav[hidden] { display: none; }
+.mnav.show { opacity: 1; transform: none; }
+.mnav ul { list-style: none; margin: 0; padding: 0; }
+.mnav li { border-top: 1px solid #222; }
+.mnav li:last-child { border-bottom: 1px solid #222; }
+.mnav ul a { display: flex; align-items: baseline; gap: 18px; padding: 20px 0; text-decoration: none; color: var(--cream); font-family: var(--heading); font-size: clamp(26px, 7vw, 40px); letter-spacing: -.025em; line-height: 1.1; }
+.mnav ul a:active, .mnav ul a:hover { color: var(--coral); }
+.mnav .i { font-family: var(--display); font-size: 12px; letter-spacing: .14em; color: var(--coral); }
+.mnav-foot { margin-top: 40px; display: grid; gap: 24px; }
+.mnav-foot .btn { justify-self: start; }
+.mnav-foot p { font-family: var(--display); font-size: 14px; line-height: 1.6; color: #8a8580; }
+body.menu-open { overflow: hidden; }
+
+/* ---------- Hero: two halves ---------- */
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; position: relative; background: var(--black); }
+.hero-text { display: flex; flex-direction: column; justify-content: center; padding: 160px 72px 120px var(--hero-edge); }
+.hero h1 { font-size: clamp(34px, 3.3vw, 56px); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; color: var(--white); }
+.hero h1 span { display: block; color: var(--gray); }
+.hero p.lead { margin-top: 36px; max-width: 520px; font-size: 20px; line-height: 1.55; color: #d9d6d1; }
+.hero .ctas { margin-top: 44px; }
+.hero-media { position: relative; overflow: hidden; }
+.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
+.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,5,.45) 0%, rgba(5,5,5,0) 22%); }
+.seam { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); height: 112px; z-index: 2; }
+
+/* ---------- Credentials strip ---------- */
+.marquee { background: var(--black); color: var(--sand); border-top: 1px solid #1c1c1c; overflow: hidden; padding: 28px 0; display: flex; align-items: center; gap: 40px; }
+.marquee .label { flex-shrink: 0; padding-left: var(--edge); }
+.marquee .viewport { overflow: hidden; flex: 1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+.track span { font-family: "Fraunces", Georgia, serif; font-weight: 300; font-size: 22px; letter-spacing: -.01em; white-space: nowrap; padding: 0 30px; display: flex; align-items: center; gap: 60px; }
+.track span::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+
+/* ---------- Positioning ---------- */
+.position { padding: clamp(200px, 17vw, 280px) 0; }
+/* Stacked: the title spans the width, then two text columns side by side, aligned at the top. */
+.position h2 { font-size: clamp(34px, 4.2vw, 58px); font-weight: 400; color: var(--black); margin-top: 22px; max-width: 22ch; text-wrap: balance; }
+.position .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.position p { color: var(--muted); font-size: 19px; }
+.position p strong { color: var(--black); font-weight: 500; }
+.position .btn { margin-top: 32px; }
+.btn-dark { background: var(--black); color: var(--cream); }
+.btn-dark:hover { background: #2a2a2a; }
+
+/* ---------- The KLA Difference ---------- */
+/* The intro sits on charcoal so it reads as its own block above the black list. */
+.diff { background: #1f1f22; }
+/* The intro fills a whole screen on its own, content centered vertically. */
+.diff-head { padding-top: 120px; padding-bottom: 120px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+/* Two lines: one sentence each. */
+.diff-head h2 { font-size: clamp(34px, 4.4vw, 64px); color: var(--white); margin-top: 20px; }
+.diff-head h2 span { display: block; color: var(--gray); }
+.diff-head p { margin-top: 28px; max-width: 560px; color: #b3afa9; font-size: 19px; }
+.diff-head .btn { align-self: flex-start; margin-top: 40px; }
+
+/* Scroll-driven: the stage sticks while the tall track scrolls past, and each quarter of
+   that scroll makes the next point active (its title lights up, its text fades in). */
+.diff-track { height: 380vh; position: relative; background: var(--black); }
+.diff-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
+.diff-list { list-style: none; margin: 0; padding: 0 64px 0 var(--edge); display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 40px; }
+.diff-list button { all: unset; cursor: pointer; display: block; text-align: right; }
+.diff-list button:focus-visible { outline: 2px solid var(--coral); outline-offset: 6px; }
+.diff-list .n { font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .12em; color: #5a5552; transition: color .4s ease; }
+.diff-list .t { display: block; margin-top: 6px; font-family: var(--heading); font-size: clamp(22px, 2.1vw, 32px); line-height: 1.2; letter-spacing: -.02em; color: #4a4542; max-width: 18ch; margin-left: auto; text-wrap: balance; transition: color .4s ease; }
+.diff-list button:hover .t { color: #8a8580; }
+.diff-list .active .n { color: var(--coral); }
+.diff-list .active .t { color: var(--white); }
+.diff-panels { background: #f4f4f3; position: relative; overflow: hidden; }
+.diff-panel { position: absolute; inset: 0; padding: 0 var(--edge) 0 72px; display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.diff-panel.active { opacity: 1; transform: none; pointer-events: auto; }
+.diff-panel .m-title { display: none; }
+.diff-panel .body { display: grid; gap: 28px; }
+.diff-panel p { max-width: 580px; color: #2b2927; font-size: 19px; line-height: 1.75; }
+.diff-panel mark { background: none; color: var(--coral); font-family: var(--display); font-weight: 600; font-size: .94em; letter-spacing: -.01em; }
+@media (prefers-reduced-motion: reduce) { .diff-panel { transition: none; transform: none; } }
+
+/* ---------- Comparison ---------- */
+.compare { padding: 140px 0; }
+/* Small heading on top, then the table across the full content width. */
+/* Stacked: eyebrow, then a two-line title with the second line in coral. */
+.compare .side { margin-bottom: 64px; }
+.compare h2 { font-size: clamp(30px, 3.4vw, 48px); color: var(--black); margin-top: 18px; }
+.compare h2 span { display: block; color: var(--coral); }
+/* Index-style table: a large row title, then small cells. Every cell has its own top rule
+   (columns separated by gaps, not one continuous line), a small bold label, then the value. */
+.ctable { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; column-gap: 28px; }
+.ctable > div { border-top: 1px solid #b9b1a4; padding: 12px 0 36px; }
+.ctable .rowh { font-family: var(--heading); font-weight: 500; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.2; letter-spacing: -.02em; color: var(--black); padding-top: 12px; }
+.ctable .dim { font-style: italic; font-size: 16.5px; line-height: 1.45; color: #3a3633; }
+.ctable .kla { font-family: var(--display); font-style: normal; font-size: 15px; line-height: 1.45; }
+.cell-label { display: block; font-family: var(--display); font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--black); margin-bottom: 4px; }
+.ctable .kla { border-top-color: var(--coral); color: var(--coral); }
+/* Column names appear once, in a header row above the first rule; the per-cell labels stay hidden. */
+.cell-label { display: none; }
+.ctable .colh { border-top: 0; padding: 0 0 14px; font-family: var(--display); font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--black); }
+/* KLA column: one solid coral strip from the header to the last row. */
+.ctable .kla { background: var(--lavender); color: var(--navy); border-top-color: rgba(15,26,46,.25); padding-left: 20px; padding-right: 20px; }
+.ctable .colh.kla { color: var(--navy); padding-top: 16px; border-radius: 14px 14px 0 0; }
+.ctable > .kla:last-child { border-radius: 0 0 14px 14px; }
+
+/* ---------- Coral band ---------- */
+/* Fills the whole screen height, content centered vertically. */
+.band { background: var(--coral); color: var(--navy); padding: 120px 0; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+.band > .wrap { width: 100%; }
+/* Stacked: two-line title, a smaller line of copy in the same display font, then the button. */
+.band h2 { font-size: clamp(36px, 5vw, 72px); font-weight: 400; line-height: 1.08; }
+.band h2 .dim { display: block; color: rgba(15,26,46,.55); }
+/* One sentence per line on wide screens. */
+.band p span { display: block; }
+.band p { margin-top: 32px; font-family: var(--display); font-weight: 300; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.35; letter-spacing: -.015em; }
+.band .btn { margin-top: 48px; background: var(--navy); color: var(--cream); }
+.band .btn:hover { background: #1c2a45; }
+
+/* ---------- Services ---------- */
+.services { padding: 140px 0; background: var(--white); }
+.services .grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+.services .sticky { position: sticky; top: 60px; }
+.services h2 { font-size: clamp(32px, 3.6vw, 48px); color: var(--black); margin: 20px 0 22px; }
+.services h2 span { display: block; color: rgba(5,5,5,.45); }
+.services .sticky p { color: var(--muted); }
+.svc { display: grid; grid-template-columns: 64px 1fr; gap: 6px 20px; padding: 32px 0; border-top: 1px solid var(--line); }
+.svc .n { font-family: var(--display); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--coral); padding-top: 8px; }
+.svc h3 { font-size: 26px; color: var(--black); }
+.svc p { grid-column: 2; color: var(--muted); }
+.serves { margin-top: 24px; padding: 32px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 64px 1fr; gap: 6px 20px; }
+.serves .n { font-family: var(--display); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--gray); padding-top: 8px; }
+.serves h3 { font-size: 26px; color: var(--black); }
+.serves > p, .serves .chips { grid-column: 2; }
+.serves > p { color: var(--muted); }
+/* Industries: four soft lavender tiles, numbered in coral. */
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+.chips > div { background: #e4e6ec; border-radius: 12px; padding: 18px 16px 20px; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; font-family: var(--heading); font-weight: 500; font-size: 18px; line-height: 1.2; letter-spacing: -.015em; color: var(--navy); }
+.chips span { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--coral); }
+@media (max-width: 720px) { .chips { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- About ---------- */
+.about { background: var(--lavender); color: var(--navy); padding: 140px 0; position: relative; overflow: hidden; }
+.about .watermark { position: absolute; right: -60px; top: 50%; width: 420px; opacity: .08; pointer-events: none; }
+.about .wrap { position: relative; }
+.about .eyebrow { color: rgba(15,26,46,.6); }
+/* Intro: title left, one-line idea right. */
+/* One reading path, top to bottom: title, intro, the two career steps, the closing line, credentials. */
+.about .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; }
+.about .intro { max-width: 620px; }
+/* US dot map with the Denver pin */
+.about .map { margin: 0; }
+.usmap { display: block; width: 100%; height: auto; overflow: visible; }
+.usmap .dots circle { fill: var(--navy); opacity: .22; }
+.usmap .arcs path { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-dasharray: 3 6; stroke-linecap: round; }
+.usmap .arcs .city { fill: var(--navy); }
+.usmap .pin path { fill: var(--coral); }
+.usmap .pulse { fill: var(--coral); opacity: 0; transform-box: fill-box; transform-origin: center; animation: pinpulse 2.8s ease-out infinite; }
+.usmap .pulse.p2 { animation-delay: 1.4s; }
+@keyframes pinpulse { 0% { transform: scale(.4); opacity: .55; } 100% { transform: scale(4.2); opacity: 0; } }
+.usmap .lbl { font-family: var(--display); font-size: 22px; font-weight: 600; fill: var(--navy); letter-spacing: -.01em; }
+@media (prefers-reduced-motion: reduce) { .usmap .pulse { animation: none; } }
+.about h2 { font-size: clamp(34px, 4.2vw, 58px); margin-top: 20px; }
+.about h2 span { color: rgba(15,26,46,.5); }
+.about .lead { margin-top: 28px; font-size: 20px; line-height: 1.6; color: #232a3a; }
+/* The doc's closing line, set as a statement after the two career cards. */
+/* Big pull quote; stops short of the monogram watermark on the right. */
+.about .closer { margin-top: 72px; max-width: none; margin-right: 360px; padding-left: 28px; border-left: 3px solid var(--coral); font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.3; letter-spacing: -.02em; position: relative; z-index: 1; }
+.about .closer strong { font-weight: 500; }
+/* Two career chapters as cream cards. */
+/* Career steps: light, ruled columns rather than heavy cards, so the title stays the loudest thing. */
+.about .path { display: grid; grid-template-columns: 1fr; gap: 48px; margin-top: 80px; max-width: 760px; }
+.about .step { border-top: 1px solid rgba(15,26,46,.3); padding-top: 20px; }
+.about .step .n { font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); font-weight: 600; }
+.about .step h3 { font-size: 22px; font-weight: 500; margin: 10px 0 12px; }
+.about .step p { color: #3d4250; font-size: 16.5px; line-height: 1.65; }
+/* Credentials: four short facts with their own top rule, same language as the comparison table. */
+.creds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 64px; }
+.creds div { border-top: 1px solid rgba(15,26,46,.3); padding-top: 14px; }
+.creds dt { font-family: var(--display); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.creds dd { margin: 0; font-size: 16px; line-height: 1.5; color: #2c3242; }
+
+/* ---------- Closing ---------- */
+/* Light, with rounded bottom corners that sit over the dark footer. */
+.closing { background: var(--coral); color: var(--navy); padding: 160px 0 180px; position: relative; z-index: 1; border-radius: 0 0 40px 40px; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+.closing > .wrap { width: 100%; }
+
+/* ---------- Testimonials ---------- */
+.quotes { background: var(--cream); color: var(--navy); padding: 140px 0; }
+.quotes .eyebrow { color: rgba(15,26,46,.6); }
+.quotes h2 { font-size: clamp(34px, 4.2vw, 58px); margin-top: 20px; }
+.quote-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-top: 64px; }
+.quote { margin: 0; background: var(--white); border-radius: 20px; padding: 36px 32px 32px; display: flex; flex-direction: column; min-height: 340px; }
+.quote .qmark { font-family: var(--heading); font-size: 72px; line-height: .8; color: var(--coral); height: 40px; }
+.quote blockquote { margin: 18px 0 32px; font-family: var(--serif); font-size: 19px; line-height: 1.55; color: #3d4250; flex: 1; }
+.quote.feature { background: var(--navy); color: var(--cream); }
+.quote.feature blockquote { font-family: var(--heading); font-size: clamp(22px, 2vw, 28px); line-height: 1.35; letter-spacing: -.015em; color: var(--cream); }
+.quote figcaption { border-top: 1px solid rgba(15,26,46,.15); padding-top: 16px; display: flex; flex-direction: column; gap: 2px; font-family: var(--display); }
+.quote.feature figcaption { border-top-color: rgba(244,240,232,.2); }
+.quote .who { font-weight: 600; font-size: 15px; }
+.quote .role { font-size: 14px; opacity: .65; }
+.closing .eyebrow { color: rgba(15,26,46,.65); }
+/* Sized so the longest line ("Sophisticated legal work.") always fits its column on one line. */
+.closing h2 { font-size: clamp(24px, 4.6vw, 76px); line-height: 1.06; color: var(--navy); margin-top: 20px; }
+.closing h2 .l { display: block; white-space: nowrap; }
+.closing h2 .dim { color: rgba(15,26,46,.55); }
+.closing p { margin-top: 36px; max-width: none; white-space: nowrap;font-family: var(--display); font-weight: 300; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.35; letter-spacing: -.015em; }
+.closing .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+.closing .btn { background: var(--navy); color: var(--cream); }
+.closing .btn:hover { background: #1c2a45; }
+/* Quiet navy monogram on the right of the closing band. */
+.closing .closing-mono { position: absolute; right: 4vw; top: 50%; transform: translateY(-50%); width: clamp(180px, 18vw, 300px); opacity: .1; pointer-events: none; }
+.closing > .wrap { position: relative; z-index: 1; }
+
+/* ---------- Footer ---------- */
+footer { background: #141414; box-shadow: 0 4px 0 #141414; color: #8d8984; margin-top: -40px; padding: 170px 0 0; overflow: hidden; font-family: var(--display); font-size: 15px; }
+.ftop { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 40px; }
+.ftop h4 { font-weight: 400; font-size: 15px; color: #8d8984; margin: 0 0 22px; }
+.ftop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ftop a { color: #f1eee9; font-size: 15px; text-decoration: none; transition: color .2s; }
+.ftop a:hover { color: var(--sand); }
+.ftop .loc { color: #f1eee9; font-size: 15px; line-height: 1.5; }
+.fbottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px 32px; margin-top: 130px; font-size: 14.5px; }
+.fbottom nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+.fbottom a { color: #8d8984; text-decoration: none; transition: color .2s; }
+.fbottom a:hover { color: #f1eee9; }
+.fbottom .sep { width: 1px; height: 22px; background: #333; }
+/* Copyright with the quiet designer credit beside it. */
+.fbottom .credit { color: #6f6b66; }
+.fbottom .credit:hover, .fbottom .credit:focus-visible { color: var(--cream); }
+.fbottom .social { display: flex; gap: 20px; }
+.fbottom .social svg { width: 22px; height: 22px; display: block; }
+.legal { margin-top: 56px; padding-top: 32px; border-top: 1px solid #262626; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 40px; font-family: var(--serif); font-size: 13px; line-height: 1.6; color: #6f6b66; }
+.legal p strong { font-family: var(--display); color: #a8a39c; font-weight: 500; }
+.legal .full { grid-column: 1 / -1; }
+footer a.talk, footer a.talk:hover { color: var(--coral); }
+/* Copyright on the left, a quiet designer credit on the right. */
+.legal .sign { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 8px; }
+.credit { display: inline-flex; align-items: center; gap: 10px; color: #6f6b66; text-decoration: none; font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; transition: color .25s ease; }
+.credit svg { height: 13px; width: auto; display: block; opacity: .9; }
+.credit:hover, .credit:focus-visible { color: var(--cream); }
+/* Oversized wordmark, cropped by the bottom edge of the page. */
+/* Giant wordmark: ink spans the full width, edge to edge, and sits on the page bottom.
+   Lexend Exa metrics for "KOLBERG" at .01em tracking: K left bearing .125em, ink width 5.572em,
+   baseline .125em above the line box bottom (line-height 1); -.132em pulls it a hair past the bottom so flat letters touch it after sub-pixel rounding;
+   the O/G overshoot (.016em) is clipped by the footer. */
+.giant { font-family: var(--wide); font-weight: 400; font-size: calc(100vw / 5.572); line-height: 1; letter-spacing: .01em; color: #1f1f1f; white-space: nowrap; text-align: left; margin: 80px 0 -.132em -.125em; user-select: none; }
+/* The page ends on the dark footer: no sub-pixel strip of the cream body below it
+   (the footer box-shadow covers the fractional last row on high-DPI screens). */
+html { background: #141414; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .nav ul { display: none; }
+  .nav-right { gap: 12px; }
+  .burger { display: block; }
+}
+@media (min-width: 1081px) { .mnav { display: none !important; } }
+@media (max-width: 900px) {
+  :root { --gutter: 28px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-text { padding: 150px var(--gutter) 80px; }
+  .hero-media { height: 420px; }
+  .seam { top: auto; bottom: 420px; transform: translate(-50%, 50%); height: 88px; }
+  .position .cols { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
+  .services .grid { grid-template-columns: 1fr; gap: 36px; }
+  .about .top { grid-template-columns: 1fr; gap: 48px; }
+  .quote-grid { grid-template-columns: 1fr; margin-top: 48px; }
+  .quote { min-height: 0; }
+  .about .path { grid-template-columns: 1fr; gap: 36px; margin-top: 56px; }
+  .creds { grid-template-columns: 1fr 1fr; margin-top: 48px; }
+  .closing h2 { font-size: min(5.6vw, 48px); }
+  .closing p { white-space: normal; max-width: 34ch; }
+  .closing .closing-mono { top: auto; bottom: 48px; transform: none; right: 32px; width: 150px; opacity: .08; }
+  .services .sticky { position: static; }
+  .ftop { grid-template-columns: 1fr 1fr 1fr; }
+  .ftop .fbrand { grid-column: 1 / -1; margin-bottom: 16px; }
+  .legal { grid-template-columns: 1fr 1fr; }
+
+  /* No sticky stage on small screens: every point shows, its title in a black block above its text. */
+  .diff-head { padding-top: 90px; padding-bottom: 48px; }
+  .diff-track { height: auto; }
+  .diff-stage { position: static; height: auto; display: block; }
+  .diff-list { display: none; }
+  .diff-panels { background: none; }
+  .diff-panel { position: static; opacity: 1; transform: none; pointer-events: auto; padding: 0; }
+  .diff-panel .m-title { display: block; padding: 40px var(--gutter) 24px; }
+  .diff-panel .m-title .n { font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .12em; color: var(--coral); }
+  .diff-panel .m-title h3 { color: var(--white); font-size: 26px; margin-top: 8px; }
+  .diff-panel .body { background: #f4f4f3; padding: 32px var(--gutter) 44px; gap: 20px; }
+  .diff-panel p { font-size: 18px; }
+
+  /* Each row: title across the width, then its three cells side by side. */
+  .ctable { grid-template-columns: repeat(3, 1fr); column-gap: 16px; }
+  .ctable .rowh { grid-column: 1 / -1; padding-bottom: 12px; }
+  .ctable .colh:first-child { display: none; }
+  .ctable > div:not(.rowh) { padding-bottom: 28px; }
+  /* Rows are not contiguous here, so each KLA cell is its own coral card. */
+  .ctable .kla { border-radius: 10px; border-top: 0; padding: 12px 12px 16px; margin-bottom: 20px; }
+  .ctable > div:not(.rowh).kla { padding-bottom: 16px; }
+}
+@media (max-width: 600px) {
+  :root { --gutter: 16px; }
+  .brand .logo { height: 28px; }
+  .fbottom .sep:has(+ .credit) { display: none; }
+  .fbottom .credit { flex-basis: 100%; }
+  .nav { height: 88px; }
+  header.solid .nav { height: 68px; }
+  .nav .btn { padding: 10px 14px; font-size: 14px; }
+  .hero-text { padding-top: 130px; }
+  .hero-media { height: 320px; }
+  .seam { bottom: 320px; height: 72px; }
+  .marquee { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .marquee .viewport { width: 100%; }
+  .compare, .services, .about, .closing, .band { padding: 90px 0; }
+  .position { padding: 130px 0; }
+  .svc, .serves { grid-template-columns: 1fr; }
+  .svc p, .serves > p, .serves .chips { grid-column: 1; }
+  .svc .n, .serves .n { padding-top: 0; }
+  .ftop { grid-template-columns: 1fr 1fr; }
+  .legal { grid-template-columns: 1fr; }
+  footer { padding-top: 130px; }
+  .fbottom { margin-top: 80px; }
+  .creds { grid-template-columns: 1fr; gap: 20px; }
+  .about .watermark { width: 300px; right: -90px; }
+  .about .closer { margin-right: 0; }
+  .ctable .dim { font-size: 15px; }
+  .ctable .kla { font-size: 14px; }
+}

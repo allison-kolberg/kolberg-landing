@@ -1,0 +1,15 @@
+{
+  "name": "CompareCell - Dim",
+  "id": "1ee5a05d-0f1b-41d2-bd28-178380857921",
+  "url": "/isolated-components/CompareCell?s=Dim",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "CompareCell",
+  "scenarioType": "component",
+  "description": "The CompareCell component."
+}

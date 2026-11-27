@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "derivedFromHash": "e79173bb28b3439f6eb3397a98277c8d340d2d9ad601d9acde311e147601bd48",
+  "derivedAt": "2026-11-27T21:29:20.781395462+00:00",
+  "deliverables": [
+    {
+      "id": "landing-rehecha-como-app-next-js-visualmente",
+      "text": "Landing rehecha como app Next.js, visualmente idéntica al HTML original (mismos textos, diseño, Manrope, menú móvil)",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null
+    },
+    {
+      "id": "un-componente-por-seccion-header-hero-position",
+      "text": "Un componente por sección: header, hero, position, difference, compare, services, about, testimonials, contact, footer",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null
+    },
+    {
+      "id": "imagenes-extraidas-a-archivos-aparte-en-lugar",
+      "text": "Imágenes extraídas a archivos aparte en lugar de data URIs",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null
+    },
+    {
+      "id": "lista-para-publicar-en-vercel-build-sin-errores",
+      "text": "Lista para publicar en Vercel: build sin errores y sin dependencias locales",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null
+    },
+    {
+      "id": "publicada-online-como-sitio-publico-en-vercel",
+      "text": "Publicada online como sitio público en Vercel; informar al usuario qué necesita (cuenta, dominio)",
+      "status": "deferred",
+      "resolvedAt": "2026-11-27T21:36:02.407342942+00:00",
+      "resolvedInFeature": "Kolberg landing en Next.js",
+      "planSlug": null,
+      "note": "Usuario: publicar después de aprobar que la landing es idéntica al original; requiere su cuenta/dominio de Vercel",
+      "decidedBy": "user",
+      "track": "assist"
+    }
+  ]
+}

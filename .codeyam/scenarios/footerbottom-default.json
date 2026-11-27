@@ -1,0 +1,16 @@
+{
+  "name": "FooterBottom - Default",
+  "id": "389835cd-e51a-48f2-ba8f-3ad95b9fd49e",
+  "url": "/isolated-components/FooterBottom?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "FooterBottom",
+  "scenarioType": "component",
+  "description": "The FooterBottom component."
+}

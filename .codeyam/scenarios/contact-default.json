@@ -1,0 +1,16 @@
+{
+  "name": "Contact - Default",
+  "id": "723d81bf-a385-4a48-ba6a-5e610c2a95bf",
+  "url": "/isolated-components/Contact?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Contact",
+  "scenarioType": "component",
+  "description": "The Contact component."
+}

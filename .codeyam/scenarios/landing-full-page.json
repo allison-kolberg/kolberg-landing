@@ -1,0 +1,17 @@
+{
+  "name": "Landing - Full Page",
+  "id": "b1ac4f56-53bb-4395-8b25-4b76fdae6379",
+  "url": "/",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T22:04:34Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/page.tsx",
+  "description": "The Kolberg landing as first seen on load: header with nav and the hero (headline, CTA, signing photo). Static content, no database; full-page parity with the original HTML is checked separately."
+}

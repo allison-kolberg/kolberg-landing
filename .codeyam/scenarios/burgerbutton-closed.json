@@ -1,0 +1,15 @@
+{
+  "name": "BurgerButton - Closed",
+  "id": "6d777fa3-998a-4b40-9837-b8e3d89ced42",
+  "url": "/isolated-components/BurgerButton?s=Closed",
+  "dimensions": [
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "BurgerButton",
+  "scenarioType": "component",
+  "description": "The BurgerButton component."
+}

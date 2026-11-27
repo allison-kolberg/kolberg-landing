@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "components/landing/about/AboutCloser.tsx::AboutCloser": {
+      "filePath": "components/landing/about/AboutCloser.tsx",
+      "importedBy": [
+        "components/landing/About.tsx::About"
+      ],
+      "imports": [],
+      "name": "AboutCloser"
+    },
+    "components/landing/about/AboutIntro.tsx::AboutIntro": {
+      "filePath": "components/landing/about/AboutIntro.tsx",
+      "importedBy": [
+        "components/landing/About.tsx::About"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "components/landing/ui/SectionTitle.tsx::SectionTitle"
+      ],
+      "name": "AboutIntro"
+    },
+    "components/landing/about/ExperienceStep.tsx::ExperienceStep": {
+      "filePath": "components/landing/about/ExperienceStep.tsx",
+      "importedBy": [
+        "components/landing/About.tsx::About"
+      ],
+      "imports": [],
+      "name": "ExperienceStep"
+    },
+    "components/landing/about/UsMap.tsx::UsMap": {
+      "filePath": "components/landing/about/UsMap.tsx",
+      "importedBy": [
+        "components/landing/About.tsx::About"
+      ],
+      "imports": [],
+      "name": "UsMap"
+    }
+  },
+  "files": {
+    "components/landing/about/AboutCloser.tsx": {
+      "importedBy": [
+        "components/landing/About.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/about/AboutIntro.tsx": {
+      "importedBy": [
+        "components/landing/About.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/ui/SectionTitle.tsx"
+      ]
+    },
+    "components/landing/about/ExperienceStep.tsx": {
+      "importedBy": [
+        "components/landing/About.tsx"
+      ],
+      "imports": []
+    },
+    "components/landing/about/UsMap.tsx": {
+      "importedBy": [
+        "components/landing/About.tsx"
+      ],
+      "imports": []
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "WhoWeServe - Default",
+  "id": "772549e5-fb04-43da-b1d3-a9874016be03",
+  "url": "/isolated-components/WhoWeServe?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "WhoWeServe",
+  "scenarioType": "component",
+  "description": "The WhoWeServe component."
+}

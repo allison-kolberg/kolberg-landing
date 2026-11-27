@@ -1,0 +1,15 @@
+{
+  "name": "DesktopNav - Default",
+  "id": "bf1942a1-904f-403f-bae7-c55dcbdb0eee",
+  "url": "/isolated-components/DesktopNav?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "DesktopNav",
+  "scenarioType": "component",
+  "description": "The DesktopNav component."
+}

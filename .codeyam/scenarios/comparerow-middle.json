@@ -1,0 +1,15 @@
+{
+  "name": "CompareRow - Middle",
+  "id": "b8b9769f-1672-4961-8a42-294bd54e6579",
+  "url": "/isolated-components/CompareRow?s=Middle",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "CompareRow",
+  "scenarioType": "component",
+  "description": "The CompareRow component."
+}

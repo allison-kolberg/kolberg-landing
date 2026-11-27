@@ -1,0 +1,15 @@
+{
+  "name": "GiantWordmark - Default",
+  "id": "9622b68b-7903-4048-b602-f51a26f14605",
+  "url": "/isolated-components/GiantWordmark?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "GiantWordmark",
+  "scenarioType": "component",
+  "description": "The GiantWordmark component."
+}

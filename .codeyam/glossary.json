@@ -1,0 +1,901 @@
+[
+  {
+    "description": "About KLA: Denver intro, US dot map, in-house experience.",
+    "filePath": "components/landing/About.tsx",
+    "name": "About",
+    "scenarios": [
+      "about-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Closing line of About.",
+    "filePath": "components/landing/about/AboutCloser.tsx",
+    "name": "AboutCloser",
+    "scenarios": [
+      "aboutcloser-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "About KLA kicker, title and lead.",
+    "filePath": "components/landing/about/AboutIntro.tsx",
+    "name": "AboutIntro",
+    "scenarios": [
+      "aboutintro-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Wordmark linking back to the top of the page.",
+    "filePath": "components/landing/ui/BrandLink.tsx",
+    "name": "BrandLink",
+    "scenarios": [
+      "brandlink-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Two-bar burger toggling the mobile menu (#mnav).",
+    "filePath": "components/landing/header/BurgerButton.tsx",
+    "name": "BurgerButton",
+    "scenarios": [
+      "burgerbutton-closed",
+      "burgerbutton-toggle"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Pill link button. `arrow` adds the trailing arrow drawn by CSS.",
+    "filePath": "components/landing/ui/Button.tsx",
+    "name": "Button",
+    "scenarios": [
+      "button-coralarrow",
+      "button-dark",
+      "button-plain"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "\"Web design by CodeYam\" credit link.",
+    "filePath": "components/landing/footer/CodeYamCredit.tsx",
+    "name": "CodeYamCredit",
+    "scenarios": [
+      "codeyamcredit-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Template dev-only layout for codeyam isolate routes; 404s in production and passes children through otherwise.",
+    "filePath": "app/codeyam-isolate/layout.tsx",
+    "name": "CodeYamIsolateLayout",
+    "tags": [
+      "template"
+    ],
+    "untestabilityReason": {
+      "justification": "codeyam template shell, production guard plus children passthrough",
+      "kind": "scaffold"
+    }
+  },
+  {
+    "description": "CodeYam wordmark used in the design credit.",
+    "filePath": "components/landing/footer/CodeYamWordmark.tsx",
+    "name": "CodeYamWordmark",
+    "scenarios": [
+      "codeyamwordmark-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "How KLA compares: large firm vs in-house hire vs KLA table.",
+    "filePath": "components/landing/Compare.tsx",
+    "name": "Compare",
+    "scenarios": [
+      "compare-default",
+      "compare-tworows"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "One comparison cell; `label` is the column name shown on narrow screens.",
+    "filePath": "components/landing/compare/CompareCell.tsx",
+    "name": "CompareCell",
+    "scenarios": [
+      "comparecell-dim",
+      "comparecell-kla",
+      "comparecell-klalast"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Left column of the comparison: kicker and title.",
+    "filePath": "components/landing/compare/CompareIntro.tsx",
+    "name": "CompareIntro",
+    "scenarios": [
+      "compareintro-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Row header plus the three option cells (grid children, no wrapper).",
+    "filePath": "components/landing/compare/CompareRow.tsx",
+    "name": "CompareRow",
+    "scenarios": [
+      "comparerow-middle",
+      "comparerow-last"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Large firm vs in-house hire vs KLA grid.",
+    "filePath": "components/landing/compare/CompareTable.tsx",
+    "name": "CompareTable",
+    "scenarios": [
+      "comparetable-threerows",
+      "comparetable-singlerow"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Closing call to action with the mailto link.",
+    "filePath": "components/landing/Contact.tsx",
+    "name": "Contact",
+    "scenarios": [
+      "contact-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Two fixed lines; neither wraps (font size is fitted to the content width).",
+    "filePath": "components/landing/contact/ContactHeadline.tsx",
+    "name": "ContactHeadline",
+    "scenarios": [
+      "contactheadline-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Scrolling 'Trained at' credentials strip.",
+    "filePath": "components/landing/Credentials.tsx",
+    "name": "Credentials",
+    "scenarios": [
+      "credentials-default",
+      "credentials-shortlist"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Desktop nav links; the one for the active section is highlighted.",
+    "filePath": "components/landing/header/DesktopNav.tsx",
+    "name": "DesktopNav",
+    "scenarios": [
+      "desktopnav-default",
+      "desktopnav-servicesactive"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "* The KLA Difference: heading, then a tall scroll track whose sticky stage shows a list of points (left) and the active point's text (right). Scroll position through the track picks the active point; clicking a title scrolls to its slice.",
+    "filePath": "components/landing/Difference.tsx",
+    "name": "Difference",
+    "scenarios": [
+      "difference-default",
+      "difference-clicklastpoint"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "KLA Difference intro: kicker, title, paragraph, CTA.",
+    "filePath": "components/landing/difference/DifferenceHead.tsx",
+    "name": "DifferenceHead",
+    "scenarios": [
+      "differencehead-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Body text for one Difference point; visible when `active` (always on small screens).",
+    "filePath": "components/landing/difference/DifferencePanel.tsx",
+    "name": "DifferencePanel",
+    "scenarios": [
+      "differencepanel-active"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "One numbered point title in the Difference tab list.",
+    "filePath": "components/landing/difference/DifferenceTab.tsx",
+    "name": "DifferenceTab",
+    "scenarios": [
+      "differencetab-inactive",
+      "differencetab-active",
+      "differencetab-clicktoactivate"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Left-hand list of point titles; selecting one calls `onSelect(index)`.",
+    "filePath": "components/landing/difference/DifferenceTabs.tsx",
+    "name": "DifferenceTabs",
+    "scenarios": [
+      "differencetabs-firstactive",
+      "differencetabs-selectthird"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Envelope glyph, inherits color.",
+    "filePath": "components/landing/footer/EmailIcon.tsx",
+    "name": "EmailIcon",
+    "scenarios": [
+      "emailicon-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "One step on the experience path: kicker, role, description.",
+    "filePath": "components/landing/about/ExperienceStep.tsx",
+    "name": "ExperienceStep",
+    "scenarios": [
+      "experiencestep-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Small uppercase kicker above a section title.",
+    "filePath": "components/landing/ui/Eyebrow.tsx",
+    "name": "Eyebrow",
+    "scenarios": [
+      "eyebrow-default",
+      "eyebrow-marqueelabel"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Copyright line plus Privacy, social and credit links.",
+    "filePath": "components/landing/footer/FooterBottom.tsx",
+    "name": "FooterBottom",
+    "scenarios": [
+      "footerbottom-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Footer Contact column: \"Let's talk\" link and office address.",
+    "filePath": "components/landing/footer/FooterContactColumn.tsx",
+    "name": "FooterContactColumn",
+    "scenarios": [
+      "footercontactcolumn-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Disclaimers block (#disclaimers) and the closing rights line.",
+    "filePath": "components/landing/footer/FooterLegal.tsx",
+    "name": "FooterLegal",
+    "scenarios": [
+      "footerlegal-threenotices"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Footer column: heading and a list of links.",
+    "filePath": "components/landing/footer/FooterLinkColumn.tsx",
+    "name": "FooterLinkColumn",
+    "scenarios": [
+      "footerlinkcolumn-firm"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Footer top row: brand plus Firm / Services / Contact columns.",
+    "filePath": "components/landing/footer/FooterTop.tsx",
+    "name": "FooterTop",
+    "scenarios": [
+      "footertop-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Oversized KOLBERG wordmark bleeding off the footer bottom.",
+    "filePath": "components/landing/footer/GiantWordmark.tsx",
+    "name": "GiantWordmark",
+    "scenarios": [
+      "giantwordmark-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Hero: headline and lead on the left, signing photo on the right.",
+    "filePath": "components/landing/Hero.tsx",
+    "name": "Hero",
+    "scenarios": [
+      "hero-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Hero photo column.",
+    "filePath": "components/landing/hero/HeroMedia.tsx",
+    "name": "HeroMedia",
+    "scenarios": [
+      "heromedia-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Hero headline, lead paragraph and primary CTA.",
+    "filePath": "components/landing/hero/HeroText.tsx",
+    "name": "HeroText",
+    "scenarios": [
+      "herotext-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Landing page route: composes SiteHeader, LandingMain with the nine sections, SiteFooter and SmoothAnchorScroll. Imports and composition only.",
+    "filePath": "app/page.tsx",
+    "name": "Home",
+    "scenarios": [
+      "landing-full-page",
+      "landing-mobile-menu-open"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Numbered industry chip.",
+    "filePath": "components/landing/services/IndustryChip.tsx",
+    "name": "IndustryChip",
+    "scenarios": [
+      "industrychip-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "The page's <main> landmark; its id is the \"#top\" anchor target.",
+    "filePath": "components/landing/LandingMain.tsx",
+    "name": "LandingMain",
+    "scenarios": [
+      "landingmain-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "One disclaimer paragraph with a bold lead-in; `full` spans both columns.",
+    "filePath": "components/landing/footer/LegalNotice.tsx",
+    "name": "LegalNotice",
+    "scenarios": [
+      "legalnotice-regular",
+      "legalnotice-fullwidth"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "LinkedIn glyph, inherits color.",
+    "filePath": "components/landing/footer/LinkedInIcon.tsx",
+    "name": "LinkedInIcon",
+    "scenarios": [
+      "linkedinicon-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Kolberg Law & Advisory wordmark, inherits color via currentColor.",
+    "filePath": "components/landing/Logo.tsx",
+    "name": "Logo",
+    "scenarios": [
+      "logo-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Infinite-scroll track: the items, then an aria-hidden copy for the seamless loop.",
+    "filePath": "components/landing/credentials/MarqueeTrack.tsx",
+    "name": "MarqueeTrack",
+    "scenarios": [
+      "marqueetrack-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "* Full-screen mobile menu under the header. `open` un-hides it, `shown` fades it in; clicking any link calls `onClose`.",
+    "filePath": "components/landing/header/MobileMenu.tsx",
+    "name": "MobileMenu",
+    "scenarios": [
+      "mobilemenu-open",
+      "mobilemenu-aboutactivehover"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Bottom of the mobile menu: CTA and location line.",
+    "filePath": "components/landing/header/MobileMenuFoot.tsx",
+    "name": "MobileMenuFoot",
+    "scenarios": [
+      "mobilemenufoot-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Decorative KLA monogram (background image set in CSS).",
+    "filePath": "components/landing/ui/Monogram.tsx",
+    "name": "Monogram",
+    "scenarios": [
+      "monogram-watermarknavy"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Positioning: the false choice growing companies face.",
+    "filePath": "components/landing/Position.tsx",
+    "name": "Position",
+    "scenarios": [
+      "position-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Two-column positioning copy with the \"Let's talk\" CTA.",
+    "filePath": "components/landing/position/PositionColumns.tsx",
+    "name": "PositionColumns",
+    "scenarios": [
+      "positioncolumns-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Root html shell: lang, data-font=manrope, Google Fonts preconnect and stylesheet links, global CSS, metadata and viewport.",
+    "filePath": "app/layout.tsx",
+    "name": "RootLayout",
+    "scenarios": [
+      "root-layout-manrope-shell"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Template dev-only route that reads .codeyam/scenarios/<slug>.json and redirects to its url; 404 in production or when missing.",
+    "filePath": "app/scenario/[slug]/page.tsx",
+    "name": "ScenarioRedirectPage",
+    "tags": [
+      "template"
+    ],
+    "untestabilityReason": {
+      "justification": "codeyam template shell for scenario deep links, not app UI",
+      "kind": "scaffold"
+    }
+  },
+  {
+    "description": "Section h2: a lead phrase and an optional muted accent phrase in a <span>.",
+    "filePath": "components/landing/ui/SectionTitle.tsx",
+    "name": "SectionTitle",
+    "scenarios": [
+      "sectiontitle-withaccent",
+      "sectiontitle-leadonly"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "One numbered service area.",
+    "filePath": "components/landing/services/ServiceItem.tsx",
+    "name": "ServiceItem",
+    "scenarios": [
+      "serviceitem-first",
+      "serviceitem-tenthlongtitle"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "What we do: five service areas plus who KLA serves.",
+    "filePath": "components/landing/Services.tsx",
+    "name": "Services",
+    "scenarios": [
+      "services-default",
+      "services-twoservicestwoindustries"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Sticky left column of What we do.",
+    "filePath": "components/landing/services/ServicesIntro.tsx",
+    "name": "ServicesIntro",
+    "scenarios": [
+      "servicesintro-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Footer: brand, link columns, legal disclaimers, giant wordmark.",
+    "filePath": "components/landing/SiteFooter.tsx",
+    "name": "SiteFooter",
+    "scenarios": [
+      "sitefooter-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "* Site header (brand, desktop nav, \"Let's talk\", burger) plus the full-screen mobile menu it opens. The header turns solid once the page leaves the top, and the nav link for the section under the header turns coral.",
+    "filePath": "components/landing/SiteHeader.tsx",
+    "name": "SiteHeader",
+    "scenarios": [
+      "siteheader-default",
+      "siteheader-burgertap"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Client component that mounts useSmoothAnchorScroll so in-page hash links scroll with JS. Renders nothing.",
+    "filePath": "components/landing/SmoothAnchorScroll.tsx",
+    "name": "SmoothAnchorScroll",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "untestabilityReason": {
+      "justification": "renders null; only calls useSmoothAnchorScroll, whose decisions are covered by isScrollableAnchor and anchorScrollBehavior tests",
+      "kind": "trivial-wrapper"
+    }
+  },
+  {
+    "description": "LinkedIn and email icon links.",
+    "filePath": "components/landing/footer/SocialLinks.tsx",
+    "name": "SocialLinks",
+    "scenarios": [
+      "sociallinks-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "One quote card; `feature` makes it the large lead card.",
+    "filePath": "components/landing/testimonials/TestimonialCard.tsx",
+    "name": "TestimonialCard",
+    "scenarios": [
+      "testimonialcard-feature",
+      "testimonialcard-regular",
+      "testimonialcard-longquote"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Client perspectives: placeholder testimonial slots.",
+    "filePath": "components/landing/Testimonials.tsx",
+    "name": "Testimonials",
+    "scenarios": [
+      "testimonials-default",
+      "testimonials-realquotes"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Client perspectives heading.",
+    "filePath": "components/landing/testimonials/TestimonialsHead.tsx",
+    "name": "TestimonialsHead",
+    "scenarios": [
+      "testimonialshead-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Dot-matrix map of the United States with arcs and a pin on Denver. Static SVG.",
+    "filePath": "components/landing/about/UsMap.tsx",
+    "name": "UsMap",
+    "scenarios": [
+      "usmap-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "\"Who KLA serves\" block with industry chips.",
+    "filePath": "components/landing/services/WhoWeServe.tsx",
+    "name": "WhoWeServe",
+    "scenarios": [
+      "whoweserve-default",
+      "whoweserve-oneindustry"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Active slice index for a tall scroll track split into n slices, clamped to 0..n-1; null when the track is not taller than the viewport.",
+    "filePath": "lib/landing/scrollMath.ts",
+    "name": "activeIndexFromScroll",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/scrollMath.test.ts"
+  },
+  {
+    "description": "Key of the last section whose top crossed the threshold under the header, or empty string; drives the nav highlight.",
+    "filePath": "lib/landing/scrollMath.ts",
+    "name": "activeSectionKey",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/scrollMath.test.ts"
+  },
+  {
+    "description": "scrollIntoView behavior honoring prefers-reduced-motion: auto when reduced, smooth otherwise.",
+    "filePath": "lib/landing/nav.ts",
+    "name": "anchorScrollBehavior",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/nav.test.ts"
+  },
+  {
+    "description": "Class attribute for the site header from solid and menu-open state; undefined when neither.",
+    "filePath": "lib/landing/nav.ts",
+    "name": "headerClassName",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/nav.test.ts"
+  },
+  {
+    "description": "True for in-page hash links that should scroll with JS; false for bare # placeholders, external links and missing hrefs.",
+    "filePath": "lib/landing/nav.ts",
+    "name": "isScrollableAnchor",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/nav.test.ts"
+  },
+  {
+    "description": "Template build helper listing isolation route directories to move aside during next build.",
+    "filePath": "scripts/build-app.mjs",
+    "name": "isolationDirs",
+    "tags": [
+      "template"
+    ],
+    "untestabilityReason": {
+      "justification": "codeyam template build script",
+      "kind": "scaffold"
+    }
+  },
+  {
+    "description": "Scroll offset landing in the middle of slice k of an n-slice track; used when clicking a Difference title.",
+    "filePath": "lib/landing/scrollMath.ts",
+    "name": "jumpScrollTop",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/scrollMath.test.ts"
+  },
+  {
+    "description": "Template Prisma seed entry point; unused by the landing, which has no database.",
+    "filePath": "prisma/seed.ts",
+    "name": "main",
+    "tags": [
+      "template"
+    ],
+    "untestabilityReason": {
+      "justification": "codeyam template seed script, not used by this static landing",
+      "kind": "scaffold"
+    }
+  },
+  {
+    "description": "Build helper: rename a directory, falling back to recursive copy plus delete when rename fails with EXDEV across filesystems.",
+    "filePath": "scripts/build-app.mjs",
+    "name": "moveDir",
+    "tags": [
+      "template"
+    ],
+    "untestabilityReason": {
+      "justification": "filesystem boundary call only; exercised by every npm run build on this machine where /tmp is a separate mount",
+      "kind": "platform-glue"
+    }
+  },
+  {
+    "description": "href, active class and aria-current=location for a nav link given the active section key.",
+    "filePath": "lib/landing/nav.ts",
+    "name": "navLinkProps",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/nav.test.ts"
+  },
+  {
+    "description": "Two-digit 1-based ordinal label for a zero-based index, 0 becomes 01. Used by Difference tabs/panels, mobile menu, services and industry chips.",
+    "filePath": "lib/landing/format.ts",
+    "name": "padIndex",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/format.test.ts"
+  },
+  {
+    "description": "Template build helper that runs next build with isolation routes excluded.",
+    "filePath": "scripts/build-app.mjs",
+    "name": "runBuild",
+    "tags": [
+      "template"
+    ],
+    "untestabilityReason": {
+      "justification": "codeyam template build script",
+      "kind": "scaffold"
+    }
+  },
+  {
+    "description": "Current top of each selector/key nav mark in order, skipping selectors the resolver cannot find; input for activeSectionKey.",
+    "filePath": "lib/landing/scrollMath.ts",
+    "name": "sectionTops",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/scrollMath.test.ts"
+  },
+  {
+    "description": "Client hook: measures section tops on scroll/resize and returns the active nav key via activeSectionKey.",
+    "filePath": "lib/landing/hooks/useActiveSection.ts",
+    "name": "useActiveSection",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "untestabilityReason": {
+      "justification": "DOM measurement and listener wiring; the decision logic lives in the tested activeSectionKey.",
+      "kind": "platform-glue"
+    }
+  },
+  {
+    "description": "Client hook for the mobile menu: open/shown state, body scroll lock, fade-in on next frame, Escape closes and refocuses the burger, desktop breakpoint closes.",
+    "filePath": "lib/landing/hooks/useMobileMenu.ts",
+    "name": "useMobileMenu",
+    "scenarios": [
+      "siteheader-burgertap"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Client hook for the Difference track: active index from scroll position and jumpTo k smooth scroll; returns trackRef to attach.",
+    "filePath": "lib/landing/hooks/useScrollDrivenIndex.ts",
+    "name": "useScrollDrivenIndex",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "untestabilityReason": {
+      "justification": "window scroll/resize and element geometry wiring; math lives in tested activeIndexFromScroll and jumpScrollTop.",
+      "kind": "platform-glue"
+    }
+  },
+  {
+    "description": "Client hook: true once window.scrollY exceeds the given pixels; makes the header solid.",
+    "filePath": "lib/landing/hooks/useScrolledPast.ts",
+    "name": "useScrolledPast",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "untestabilityReason": {
+      "justification": "window scroll listener wiring only; no DOM test environment in this project. Behavior verified by the Playwright parity scripts and header scenarios.",
+      "kind": "platform-glue"
+    }
+  },
+  {
+    "description": "Client hook: intercepts clicks on in-page hash links and scrolls the target into view with JS, respecting reduced motion.",
+    "filePath": "lib/landing/hooks/useSmoothAnchorScroll.ts",
+    "name": "useSmoothAnchorScroll",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "untestabilityReason": {
+      "justification": "document click listener and scrollIntoView; decisions live in tested isScrollableAnchor and anchorScrollBehavior.",
+      "kind": "platform-glue"
+    }
+  }
+]

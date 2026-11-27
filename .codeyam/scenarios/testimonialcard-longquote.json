@@ -1,0 +1,15 @@
+{
+  "name": "TestimonialCard - LongQuote",
+  "id": "76154cda-2864-4fe1-bbcc-ed1b1987217d",
+  "url": "/isolated-components/TestimonialCard?s=LongQuote",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T22:07:53Z"
+  },
+  "componentName": "TestimonialCard",
+  "scenarioType": "component",
+  "description": "The TestimonialCard component."
+}

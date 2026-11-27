@@ -1,0 +1,16 @@
+{
+  "name": "CompareTable - SingleRow",
+  "id": "339c1316-b4d5-4202-ae39-2fb369010799",
+  "url": "/isolated-components/CompareTable?s=SingleRow",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T22:07:53Z"
+  },
+  "componentName": "CompareTable",
+  "scenarioType": "component",
+  "description": "The CompareTable component."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Testimonials - Default",
+  "id": "14cf0bdb-73ef-4f85-82ad-a7f2097f5837",
+  "url": "/isolated-components/Testimonials?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-27T21:57:03Z"
+  },
+  "componentName": "Testimonials",
+  "scenarioType": "component",
+  "description": "The Testimonials component."
+}
