@@ -6,42 +6,42 @@
     {
       "id": "landing-rehecha-como-app-next-js-visualmente",
       "text": "Landing rehecha como app Next.js, visualmente idéntica al HTML original (mismos textos, diseño, Manrope, menú móvil)",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-11-27T23:07:47.855514341+00:00",
+      "resolvedInFeature": "Kolberg landing en Next.js",
       "planSlug": null,
       "note": null,
-      "decidedBy": null
+      "decidedBy": "user"
     },
     {
       "id": "un-componente-por-seccion-header-hero-position",
       "text": "Un componente por sección: header, hero, position, difference, compare, services, about, testimonials, contact, footer",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-11-27T23:07:47.885376999+00:00",
+      "resolvedInFeature": "Kolberg landing en Next.js",
       "planSlug": null,
       "note": null,
-      "decidedBy": null
+      "decidedBy": "user"
     },
     {
       "id": "imagenes-extraidas-a-archivos-aparte-en-lugar",
       "text": "Imágenes extraídas a archivos aparte en lugar de data URIs",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-11-27T23:07:47.913406025+00:00",
+      "resolvedInFeature": "Kolberg landing en Next.js",
       "planSlug": null,
       "note": null,
-      "decidedBy": null
+      "decidedBy": "user"
     },
     {
       "id": "lista-para-publicar-en-vercel-build-sin-errores",
       "text": "Lista para publicar en Vercel: build sin errores y sin dependencias locales",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-11-27T23:07:47.940559032+00:00",
+      "resolvedInFeature": "Kolberg landing en Next.js",
       "planSlug": null,
       "note": null,
-      "decidedBy": null
+      "decidedBy": "user"
     },
     {
       "id": "publicada-online-como-sitio-publico-en-vercel",

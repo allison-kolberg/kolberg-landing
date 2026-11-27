@@ -1,0 +1,15 @@
+{
+  "proposals": [],
+  "rounds": [
+    {
+      "at": "2026-11-27T23:07:37.191966070+00:00",
+      "feature": "Kolberg landing en Next.js",
+      "notes": "Ported the single-file HTML landing to Next.js with strict pixel parity checked by Playwright scripts in .codeyam/tmp/kolberg-tools (compare/menu/diff). User then changed map arcs to navy and made the giant footer wordmark edge to edge; th…"
+    },
+    {
+      "at": "2026-11-27T23:07:48.011374529+00:00",
+      "feature": "Kolberg landing en Next.js",
+      "notes": "Ported the single-file HTML landing to Next.js with strict pixel parity checked by Playwright scripts in .codeyam/tmp/kolberg-tools (compare/menu/diff). User then changed map arcs to navy and made the giant footer wordmark edge to edge; th…"
+    }
+  ]
+}
