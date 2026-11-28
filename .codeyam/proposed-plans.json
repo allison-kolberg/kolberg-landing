@@ -10,6 +10,29 @@
       "at": "2026-11-27T23:07:48.011374529+00:00",
       "feature": "Kolberg landing en Next.js",
       "notes": "Ported the single-file HTML landing to Next.js with strict pixel parity checked by Playwright scripts in .codeyam/tmp/kolberg-tools (compare/menu/diff). User then changed map arcs to navy and made the giant footer wordmark edge to edge; th…"
+    },
+    {
+      "at": "2026-11-28T02:56:16.336789363+00:00",
+      "feature": "Codespaces setup and an easy-to-follow README",
+      "notes": "Tooling and docs only (devcontainer + README). Fast Commit: session-finalize still owed before merging codespaces-setup into main; the user wants a direct merge to main, no pull request. package-lock.json had npm peer-flag-only drift and w…"
+    }
+  ],
+  "syntheses": [
+    {
+      "at": "2026-11-28T02:56:16.336789363+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-02261c07c09f",
+        "fnd-576dd0fdc878",
+        "fnd-d9d9ddc34981",
+        "fnd-a328120d492b",
+        "fnd-a89f6bf74f85",
+        "fnd-7dc9cf2c192f",
+        "fnd-1de65c7ecec2",
+        "fnd-29a420660e14"
+      ],
+      "notes": "Batch of 8 findings is 4 pairs of duplicates from one session. Only the cross-filesystem build rename was 'blocked', and its fix already landed in this repo at scripts/build-app.mjs:59 (EXDEV copy+delete fallback, verified at b1ee7e3); the remaining root cause is in the upstream template, not buildable here. The other three are time-lost from a single session, below the admission bar. Zero new themes.",
+      "cycle": "Codespaces setup and an easy-to-follow README"
     }
   ]
 }

@@ -1,2 +1,3 @@
 {"at":"2026-11-27T23:07:37.191966070+00:00","feature":"Kolberg landing en Next.js","text":"Not deployed to Vercel yet (publishing was deferred); the production build and the Vercel install guard were only tested on this machine."}
 {"at":"2026-11-27T23:07:48.011374529+00:00","feature":"Kolberg landing en Next.js","text":"Not deployed to Vercel yet (publishing was deferred); the production build and the Vercel install guard were only tested on this machine."}
+{"at":"2026-11-28T02:56:16.336789363+00:00","feature":"Codespaces setup and an easy-to-follow README","plan":"codespaces-setup-and-client-friendly-readme","text":"The Codespaces setup has not been tried in a real codespace yet: only the setup script was run here, twice, and the scripts passed a syntax check."}
