@@ -17,39 +17,18 @@
   --line: #ddd5c8;
   --max: 1240px;
   --gutter: 40px;
-  --display: "Fraunces", Georgia, serif;
-  /* Type sets, switched by the font picker (bottom left). Default: Fraunces for headings and
-     interface, Source Serif 4 for reading, Manrope for buttons. */
-  --heading: "Fraunces", Georgia, serif;
-  --sans: "Manrope", system-ui, -apple-system, sans-serif; /* buttons only */
+  /* Type: Manrope for headings and interface, Source Serif 4 for reading, Lexend Exa for the
+     giant footer wordmark. These are the only families app/layout.tsx loads. */
+  --display: "Manrope", system-ui, -apple-system, sans-serif;
+  --heading: "Manrope", system-ui, -apple-system, sans-serif;
+  --sans: "Manrope", system-ui, -apple-system, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --logo: "Cormorant Garamond", Georgia, serif;
   --wide: "Lexend Exa", system-ui, sans-serif;
   /* Left edge of the content column, so full-bleed halves still align with the grid. */
   --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
   /* Tighter side margin for the header and hero, so the hero text sits close to the left edge. */
   --hero-edge: clamp(var(--gutter), 4.5vw, 88px);
 }
-/* Manrope set: Manrope for headings and interface, Source Serif 4 for reading. */
-:root[data-font="manrope"] { --heading: "Manrope", system-ui, sans-serif; --display: "Manrope", system-ui, sans-serif; }
-/* Cinzel set: Cinzel titles (an inscriptional all-caps Roman), Manrope interface, Source Serif 4 reading. */
-:root[data-font="cinzel"] { --heading: "Cinzel", Georgia, serif; --display: "Manrope", system-ui, sans-serif; }
-:root[data-font="cinzel"] :is(h1, h2, h3, .diff-list .t, .ctable .rowh, .chips > div, .quote.feature blockquote, .mnav ul a) { letter-spacing: 0; }
-/* Cinzel's capitals run about a third wider, so the fixed-line titles get smaller sizes. */
-:root[data-font="cinzel"] .hero h1 { font-size: clamp(28px, 2.6vw, 44px); }
-:root[data-font="cinzel"] .closing h2 { font-size: clamp(20px, 3.5vw, 58px); }
-@media (max-width: 900px) { :root[data-font="cinzel"] .closing h2 { font-size: min(4.2vw, 38px); } }
-
-/* Font picker: a small review control, fixed bottom left. */
-.fontpick { position: fixed; z-index: 90; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 5px; background: rgba(15,26,46,.92); border: 1px solid rgba(244,240,232,.18); border-radius: 999px; box-shadow: 0 8px 28px rgba(0,0,0,.28); font-family: "Manrope", system-ui, sans-serif; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.fontpick span { color: rgba(244,240,232,.6); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; padding: 0 8px 0 10px; }
-.fontpick button { font: 500 13px "Manrope", system-ui, sans-serif; color: var(--cream); background: transparent; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
-.fontpick button:hover { background: rgba(244,240,232,.1); }
-.fontpick button[aria-pressed="true"] { background: var(--coral); color: var(--navy); }
-.fontpick button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
-.fontpick button[data-f="fraunces"] { font-family: "Fraunces", Georgia, serif; }
-.fontpick button[data-f="cinzel"] { font-family: "Cinzel", Georgia, serif; }
-@media (max-width: 600px) { .fontpick span { display: none; } .fontpick button { padding: 8px 12px; } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 /* Keep section tops clear of the fixed header when jumping to them. */
@@ -365,6 +344,13 @@ html { background: #141414; }
   .nav ul { display: none; }
   .nav-right { gap: 12px; }
   .burger { display: block; }
+
+  /* Touch screens: give footer links and icons a ~44px tap area without moving the visible text. */
+  .ftop ul { gap: 0; }
+  .ftop a { display: inline-block; padding: 8px 0; }
+  .fbottom .social { gap: 0; margin: 0 -11px; }
+  .fbottom .social a { display: grid; place-items: center; width: 44px; height: 44px; }
+  .fbottom .credit { padding: 12px 0; }
 }
 @media (min-width: 1081px) { .mnav { display: none !important; } }
 @media (max-width: 900px) {
@@ -437,4 +423,10 @@ html { background: #141414; }
   .about .closer { margin-right: 0; }
   .ctable .dim { font-size: 15px; }
   .ctable .kla { font-size: 14px; }
+}
+/* Small phones: the three comparison columns get a little more room for text. */
+@media (max-width: 420px) {
+  .ctable { column-gap: 10px; }
+  .ctable .kla { padding-left: 10px; padding-right: 10px; }
+  .ctable .dim { font-size: 14.5px; }
 }

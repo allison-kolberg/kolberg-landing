@@ -1,4 +1,5 @@
 /** Static copy for the Kolberg landing. Pure data, no rendering. */
+import { mobileNavLinks } from "./nav";
 
 export type NavLink = { href: string; label: string };
 
@@ -7,7 +8,14 @@ export const NAV: NavLink[] = [
   { href: "#services", label: "What We Do" },
   { href: "#about", label: "About" },
 ];
-export const MOBILE_NAV: NavLink[] = [...NAV, { href: "#testimonials", label: "Testimonials" }];
+/**
+ * The "In their words" testimonials section. Off until real client quotes
+ * replace the placeholders in TESTIMONIALS below; set to true to show the
+ * section and its mobile-menu link again.
+ */
+export const SHOW_TESTIMONIALS = false;
+
+export const MOBILE_NAV: NavLink[] = mobileNavLinks(NAV, SHOW_TESTIMONIALS);
 
 /**
  * Sections that drive the nav highlight: [selector, key]. "How KLA compares"

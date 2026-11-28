@@ -789,6 +789,15 @@
     }
   },
   {
+    "description": "Builds the mobile-menu links: the main nav, plus a Testimonials link only while the testimonials section is shown.",
+    "filePath": "lib/landing/nav.ts",
+    "name": "mobileNavLinks",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/nav.test.ts"
+  },
+  {
     "description": "Build helper: rename a directory, falling back to recursive copy plus delete when rename fails with EXDEV across filesystems.",
     "filePath": "scripts/build-app.mjs",
     "name": "moveDir",

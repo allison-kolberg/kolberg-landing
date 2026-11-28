@@ -152,6 +152,7 @@
         "components/landing/header/MobileMenu.tsx::MobileMenu",
         "components/landing/ui/BrandLink.tsx::BrandLink",
         "components/landing/ui/Button.tsx::Button",
+        "lib/landing/content.ts::MOBILE_NAV",
         "lib/landing/content.ts::__file_root__",
         "lib/landing/hooks/useActiveSection.ts::useActiveSection",
         "lib/landing/hooks/useMobileMenu.ts::useMobileMenu",

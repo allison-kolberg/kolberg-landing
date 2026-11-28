@@ -3,9 +3,15 @@
   "surface_kind": "component",
   "states": [
     {
-      "dimension": "default",
-      "value": "default",
-      "rationale": "source-derived state default=default",
+      "dimension": "SHOW_TESTIMONIALS",
+      "value": "true",
+      "rationale": "source-derived state SHOW_TESTIMONIALS=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "SHOW_TESTIMONIALS",
+      "value": "false",
+      "rationale": "source-derived state SHOW_TESTIMONIALS=false",
       "status": "covered"
     }
   ]

@@ -18,10 +18,23 @@
       ],
       "name": "FOOTER_SERVICE_LINKS"
     },
+    "lib/landing/content.ts::MOBILE_NAV": {
+      "filePath": "lib/landing/content.ts",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
+      "imports": [
+        "lib/landing/content.ts::NavLink",
+        "lib/landing/nav.ts::mobileNavLinks"
+      ],
+      "name": "MOBILE_NAV"
+    },
     "lib/landing/content.ts::NavLink": {
       "filePath": "lib/landing/content.ts",
       "importedBy": [
-        "lib/landing/content.ts::FOOTER_SERVICE_LINKS"
+        "lib/landing/content.ts::FOOTER_SERVICE_LINKS",
+        "lib/landing/content.ts::MOBILE_NAV"
       ],
       "imports": [],
       "name": "NavLink"
@@ -45,6 +58,7 @@
     "lib/landing/content.ts::__file_root__": {
       "filePath": "lib/landing/content.ts",
       "importedBy": [
+        "app/page.tsx::Home",
         "components/landing/Compare.tsx::Compare",
         "components/landing/Credentials.tsx::Credentials",
         "components/landing/Services.tsx::Services",
@@ -57,7 +71,9 @@
         "components/landing/footer/FooterLinkColumn.tsx::__file_root__",
         "components/landing/footer/FooterTop.tsx::FooterTop",
         "components/landing/header/DesktopNav.tsx::__file_root__",
-        "components/landing/header/MobileMenu.tsx::__file_root__"
+        "components/landing/header/MobileMenu.tsx::__file_root__",
+        "lib/landing/nav.test.ts::__file_root__",
+        "lib/landing/nav.ts::__file_root__"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -83,10 +99,10 @@
       "importedBy": [
         "components/landing/difference/DifferencePanel.tsx::DifferencePanel",
         "components/landing/difference/DifferenceTab.tsx::DifferenceTab",
-        "components/landing/header/MobileMenu.tsx::MobileMenu",
         "components/landing/services/IndustryChip.tsx::IndustryChip",
         "components/landing/services/ServiceItem.tsx::ServiceItem",
-        "lib/landing/format.test.ts::__file_root__"
+        "lib/landing/format.test.ts::__file_root__",
+        "components/landing/header/MobileMenu.tsx::MobileMenu"
       ],
       "imports": [],
       "name": "padIndex"
@@ -95,10 +111,21 @@
       "filePath": "lib/landing/nav.test.ts",
       "importedBy": [],
       "imports": [
+        "lib/landing/content.ts::MOBILE_NAV",
+        "lib/landing/content.ts::__file_root__",
         "lib/landing/nav.ts::anchorScrollBehavior",
         "lib/landing/nav.ts::headerClassName",
         "lib/landing/nav.ts::isScrollableAnchor",
+        "lib/landing/nav.ts::mobileNavLinks",
         "lib/landing/nav.ts::navLinkProps"
+      ],
+      "name": "__file_root__"
+    },
+    "lib/landing/nav.ts::__file_root__": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/content.ts::__file_root__"
       ],
       "name": "__file_root__"
     },
@@ -128,6 +155,15 @@
       ],
       "imports": [],
       "name": "isScrollableAnchor"
+    },
+    "lib/landing/nav.ts::mobileNavLinks": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [
+        "lib/landing/content.ts::MOBILE_NAV",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "mobileNavLinks"
     },
     "lib/landing/nav.ts::navLinkProps": {
       "filePath": "lib/landing/nav.ts",
@@ -190,6 +226,7 @@
   "files": {
     "lib/landing/content.ts": {
       "importedBy": [
+        "app/page.tsx",
         "components/landing/Compare.tsx",
         "components/landing/Credentials.tsx",
         "components/landing/Services.tsx",
@@ -202,9 +239,13 @@
         "components/landing/footer/FooterLinkColumn.tsx",
         "components/landing/footer/FooterTop.tsx",
         "components/landing/header/DesktopNav.tsx",
-        "components/landing/header/MobileMenu.tsx"
+        "components/landing/header/MobileMenu.tsx",
+        "lib/landing/nav.test.ts",
+        "lib/landing/nav.ts"
       ],
-      "imports": []
+      "imports": [
+        "lib/landing/nav.ts"
+      ]
     },
     "lib/landing/differencePoints.tsx": {
       "importedBy": [
@@ -222,17 +263,18 @@
       "importedBy": [
         "components/landing/difference/DifferencePanel.tsx",
         "components/landing/difference/DifferenceTab.tsx",
-        "components/landing/header/MobileMenu.tsx",
         "components/landing/services/IndustryChip.tsx",
         "components/landing/services/ServiceItem.tsx",
-        "lib/landing/format.test.ts"
+        "lib/landing/format.test.ts",
+        "components/landing/header/MobileMenu.tsx"
       ],
       "imports": []
     },
     "lib/landing/nav.test.ts": {
       "importedBy": [],
       "imports": [
-        "lib/landing/nav.ts"
+        "lib/landing/nav.ts",
+        "lib/landing/content.ts"
       ]
     },
     "lib/landing/nav.ts": {
@@ -240,10 +282,16 @@
         "components/landing/SiteHeader.tsx",
         "components/landing/header/DesktopNav.tsx",
         "components/landing/header/MobileMenu.tsx",
+        "lib/landing/content.ts",
         "lib/landing/hooks/useSmoothAnchorScroll.ts",
         "lib/landing/nav.test.ts"
       ],
-      "imports": []
+      "imports": [
+        "lib/landing/content.ts"
+      ],
+      "typeOnlyImports": [
+        "lib/landing/content.ts"
+      ]
     },
     "lib/landing/scrollMath.test.ts": {
       "importedBy": [],

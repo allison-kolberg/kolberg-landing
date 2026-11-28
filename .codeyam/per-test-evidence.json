@@ -224,6 +224,51 @@
       "pass|full|2026-11-27T21:51:59.358Z"
     ]
   },
+  "mobileNavLinks › appends the Testimonials link when testimonials are shown": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-28T03:29:15.797Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-28T03:18:49.372Z"
+    ]
+  },
+  "mobileNavLinks › does not mutate the input nav": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-28T03:29:15.797Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-28T03:18:49.372Z"
+    ]
+  },
+  "mobileNavLinks › handles an empty nav": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-28T03:29:15.797Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-28T03:18:49.372Z"
+    ]
+  },
+  "mobileNavLinks › keeps MOBILE_NAV in step with SHOW_TESTIMONIALS": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-28T03:29:15.797Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-28T03:18:49.372Z"
+    ]
+  },
+  "mobileNavLinks › returns the main nav when testimonials are hidden": {
+    "file": "lib/landing/nav.test.ts",
+    "lastRunAt": "2026-11-28T03:29:15.797Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-28T03:18:49.372Z"
+    ]
+  },
   "navLinkProps › highlights nothing when the key is empty": {
     "file": "lib/landing/nav.test.ts",
     "lastRunAt": "2026-11-27T21:52:41.641Z",

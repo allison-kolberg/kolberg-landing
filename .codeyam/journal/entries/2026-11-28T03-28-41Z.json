@@ -1,0 +1,459 @@
+{
+  "timestamp": "2026-11-28T03:28:41Z",
+  "title": "Responsive on every device and ready for client handoff",
+  "type": "feature",
+  "userRequest": "User request (2026-11-28): \"run the full codeyam check now; also make sure the site is mobile adaptive / responsive and fits on all different device sizes and is in good shape for a client handoff.\"\n\nGoals:\n- Run the full CodeYam check (whole-repo finalize) on the branch.\n- The Kolberg landing page fits and reads well at every common device width (small phones ~320-375px, large phones, tablets portrait/landscape, laptops, wide desktops): no horizontal scrolling, no clipped or overlapping text, tap-friendly navigation and buttons, images scale.\n- Client-handoff polish: remove leftover debug logs / stale docs flagged by the presentability scan, README current, build clean.\n\nKeep (user decisions from earlier sessions, do not \"fix\"): navy map arcs, giant edge-to-edge KOLBERG footer, dark html background.",
+  "description": "Tightened the landing page for every screen size (bigger tap areas, comparison table that fits narrow phones, mobile menu that only lists sections that are shown) and prepared it for client handoff: placeholder testimonials hidden until real quotes exist, dead Privacy link removed, favicon and link-preview image added, font loading trimmed, README updated. Scope verdict: no new deliverables in this cycle; the four earlier deliverables stay delivered, and publishing online stays deferred (user decision) because it needs the client hosting account/domain. Disclosures: link previews assume the address kolberglegal.com (guessed from the contact email, changeable via SITE_URL); README updated to explain hidden testimonials and the link-preview address.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/dependency-graph/index.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/app.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fui.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/lib%2Flanding.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/completed/responsive-on-every-device-and-ready-for-client-handoff.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/home.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-default--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-tworows--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/compare-tworows--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparerow-last--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparerow-last--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparerow-middle--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparerow-middle--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-singlerow--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-singlerow--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-threerows--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-threerows--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/comparetable-threerows--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/credentials-default--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/credentials-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/credentials-shortlist--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/credentials-shortlist--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/desktopnav-default--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/desktopnav-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/desktopnav-servicesactive--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerbottom-default--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerbottom-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerbottom-default--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerlegal-threenotices--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerlegal-threenotices--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerlinkcolumn-firm--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footerlinkcolumn-firm--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footertop-default--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footertop-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/footertop-default--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-full-page--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-full-page--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-full-page--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-mobile-menu-open--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/landing-mobile-menu-open--mobile.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenu-aboutactivehover--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenu-aboutactivehover--mobile.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/mobilemenu-open--mobile.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/root-layout-manrope-shell--laptop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/root-layout-manrope-shell--laptop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/services-default--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/services-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/services-twoservicestwoindustries--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/services-twoservicestwoindustries--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sitefooter-default--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sitefooter-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/sitefooter-default--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/siteheader-burgertap--mobile.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/siteheader-burgertap--mobile.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/siteheader-default--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/siteheader-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonials-default--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonials-default--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonials-realquotes--desktop.png",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/screenshots/testimonials-realquotes--desktop.png.hash",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache/all.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache/blobs/d4b6bd3b8e8c44c441a35cd46c9e7699d1032a3d49e6f77153b1a4bf0c73afbf.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/test-cache/blobs/f6252cadcec375af238d4d1c8f9ff8a449124339ddd0dad3b5aca56d9b0c8d2c.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/globals.css",
+      "status": "modified"
+    },
+    {
+      "path": "app/layout.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/footer/FooterBottom.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/content.ts",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/nav.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/nav.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/footerbottom.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/test-cache/blobs/294d802b98d7b7e5f599b4e8d5dd0c05cc4c660f22ddc913658fb6085484ef66.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/test-cache/blobs/545f286c867710679a6f387ccc1bd9ea8410776d119e6b54757061117b247060.json",
+      "status": "added"
+    },
+    {
+      "path": "app/icon.svg",
+      "status": "added"
+    }
+  ],
+  "scenarioScreenshots": [
+    {
+      "name": "Landing - Full Page",
+      "screenshotPath": "landing-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Mobile Menu Open",
+      "screenshotPath": "landing-mobile-menu-open--mobile.png"
+    },
+    {
+      "name": "Root Layout - Manrope Shell",
+      "screenshotPath": "root-layout-manrope-shell--laptop.png"
+    },
+    {
+      "name": "Compare - Default",
+      "screenshotPath": "compare-default--desktop.png"
+    },
+    {
+      "name": "Compare - TwoRows",
+      "screenshotPath": "compare-tworows--desktop.png"
+    },
+    {
+      "name": "CompareRow - Last",
+      "screenshotPath": "comparerow-last--desktop.png"
+    },
+    {
+      "name": "CompareRow - Middle",
+      "screenshotPath": "comparerow-middle--desktop.png"
+    },
+    {
+      "name": "CompareTable - SingleRow",
+      "screenshotPath": "comparetable-singlerow--desktop.png"
+    },
+    {
+      "name": "CompareTable - ThreeRows",
+      "screenshotPath": "comparetable-threerows--desktop.png"
+    },
+    {
+      "name": "Credentials - Default",
+      "screenshotPath": "credentials-default--desktop.png"
+    },
+    {
+      "name": "Credentials - ShortList",
+      "screenshotPath": "credentials-shortlist--desktop.png"
+    },
+    {
+      "name": "DesktopNav - Default",
+      "screenshotPath": "desktopnav-default--desktop.png"
+    },
+    {
+      "name": "DesktopNav - ServicesActive",
+      "screenshotPath": "desktopnav-servicesactive--desktop.png"
+    },
+    {
+      "name": "FooterBottom - Default",
+      "screenshotPath": "footerbottom-default--desktop.png"
+    },
+    {
+      "name": "FooterLegal - ThreeNotices",
+      "screenshotPath": "footerlegal-threenotices--desktop.png"
+    },
+    {
+      "name": "FooterLinkColumn - Firm",
+      "screenshotPath": "footerlinkcolumn-firm--desktop.png"
+    },
+    {
+      "name": "FooterTop - Default",
+      "screenshotPath": "footertop-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - AboutActiveHover",
+      "screenshotPath": "mobilemenu-aboutactivehover--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "Services - Default",
+      "screenshotPath": "services-default--desktop.png"
+    },
+    {
+      "name": "Services - TwoServicesTwoIndustries",
+      "screenshotPath": "services-twoservicestwoindustries--desktop.png"
+    },
+    {
+      "name": "SiteFooter - Default",
+      "screenshotPath": "sitefooter-default--desktop.png"
+    },
+    {
+      "name": "SiteHeader - BurgerTap",
+      "screenshotPath": "siteheader-burgertap--mobile.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "Testimonials - Default",
+      "screenshotPath": "testimonials-default--desktop.png"
+    },
+    {
+      "name": "Testimonials - RealQuotes",
+      "screenshotPath": "testimonials-realquotes--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 18,
+        "passed": 18
+      }
+    ]
+  }
+}

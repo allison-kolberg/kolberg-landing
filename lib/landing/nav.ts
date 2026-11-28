@@ -1,3 +1,10 @@
+import type { NavLink } from "./content";
+
+/** Mobile-menu links: the main nav, plus a Testimonials link only while that section is shown. */
+export function mobileNavLinks(nav: NavLink[], showTestimonials: boolean): NavLink[] {
+  return showTestimonials ? [...nav, { href: "#testimonials", label: "Testimonials" }] : nav;
+}
+
 /** class attribute for the site header: "solid", "open", both, or none. */
 export function headerClassName(solid: boolean, open: boolean): string | undefined {
   return [solid && "solid", open && "open"].filter(Boolean).join(" ") || undefined;
