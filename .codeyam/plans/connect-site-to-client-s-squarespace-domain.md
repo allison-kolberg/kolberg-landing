@@ -5,6 +5,40 @@ createdAt: "2026-11-28T02:55:46Z"
 source: manual
 ---
 
+## Status: on hold until Allison chooses a host
+
+**Don't run this plan yet.** The host is undecided. Vercel's free Hobby plan
+doesn't allow commercial sites, so as written the plan would cost Allison about
+$20/month for Vercel Pro. We sent her the free and low-cost alternatives in
+"Kolberg Law and Advisory: website hosting options compared"
+(https://docs.google.com/document/d/1K1ZDd2Vfwhr7zAa3Dx4O6-2VjJ1XS3UnBWMfpsn6HhE/edit):
+
+- **GitHub Pages (recommended):** free, but the repo has to be public. With a
+  private repo it needs GitHub Pro at about $4/month.
+- **Cloudflare Pages:** free, but the domain's DNS has to move to Cloudflare.
+- **Netlify free:** about 20 production deploys a month.
+- **Vercel Pro:** about $20/month.
+
+The doc also asks Allison for the exact domain name, www or bare domain, whether
+she has email on the domain, and a time for the call.
+
+**When she answers, revise this plan before running it:**
+
+- **GitHub Pages or Cloudflare Pages:** the build has to output a plain static
+  site (`output: 'export'` in `next.config.ts`). The dev-only routes
+  `app/api/codeyam-revalidate`, `app/scenario/[slug]` and `app/codeyam-isolate`
+  have to be left out of that build, extending what `scripts/build-app.mjs`
+  already does for the isolation route.
+- **GitHub Pages:** add a GitHub Actions workflow that publishes the site. The
+  DNS records become four A records plus a `www` CNAME to
+  `<username>.github.io`. Review the repo before it goes public.
+- **Cloudflare Pages:** the call script swaps "add records at Squarespace" for
+  "change the nameservers at Squarespace". Copy her email records across first.
+- **Swap host-specific wording:** replace the Vercel steps and names below with
+  the chosen host's.
+- **Unchanged whichever host she picks:** the ownership checklist, the
+  email-record caution, the repo transfer and the `metadataBase` change.
+
 ## Summary
 
 Put the Kolberg Law & Advisory site live on Allison's own domain, with Allison
