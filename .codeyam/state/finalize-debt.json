@@ -3,7 +3,14 @@
   "lastFinalizedSha": "3e24e7d3438ffd8dadd21dd899ec0af4aa1be665",
   "lastFullFinalizeSha": "3e24e7d3438ffd8dadd21dd899ec0af4aa1be665",
   "lastFullFinalizeTree": "e8d71e8d3b56e46eb0306490a744c43530669fb517020d02610c65638e7ae1bd",
-  "deferred": [],
+  "deferred": [
+    {
+      "sha": "1a4d58762cefdbf966c87704500fcba815effe28",
+      "shortSha": "1a4d587",
+      "subject": "feat: Codespaces setup and client-friendly README",
+      "deferredAt": "2026-11-28T02:54:25Z"
+    }
+  ],
   "finalizeIntent": "fast",
   "finalizeIntentBranch": "codespaces-setup"
 }
