@@ -933,6 +933,19 @@ and the branch is **not merge-ready** until the plan lands. That is the honest
 state. Carry on with every other fix in this pass, then end at step 7's ship
 question naming each open finding and the plan slug that owns it.
 
+**Never weaken a check to pass it, and never make an empty commit.** Do not
+lower a coverage floor, raise a size budget, relax a severity, widen a
+tolerance, or change any other number a gate reads so that this run passes,
+and do not commit a placeholder ("dummy commit", "empty commit") to give the
+run something to finalize. A threshold this run cannot meet ends it **not
+merge-ready**, and the report states the measured value, the threshold, and
+the gap (for example "line coverage 61.2%, floor 90%, short by 28.8 points").
+The commit path enforces both: a `locked` quality setting
+(`qualitySettingPolicy` in `.codeyam/editor.json`) that goes looser is refused
+without the user's recorded approval, any other loosened setting needs a
+recorded reason that lands in the commit message, and a commit that changes
+no files is refused.
+
 The rules:
 
 - **Unregistered-entity wall (`SOURCE_HAS_UNREGISTERED_ENTITY` and friends).**

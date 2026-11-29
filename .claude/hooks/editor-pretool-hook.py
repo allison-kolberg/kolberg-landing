@@ -6010,6 +6010,64 @@ def editor_config_edit_parse_error(project_dir, tool_name, tool_input):
     return rel, error, line_text
 
 
+# A plan's `## Acceptance Values` table is the numbers the cycle's tests must
+# pin, and the review gate checks the tests against it. On a client's
+# unattended physics build the tests drifted to match code that was 2.5% off;
+# the same drift is one Edit away on the table itself, which would turn the
+# gate into a rubber stamp. So while a cycle is building a plan, an agent edit
+# that changes that plan's table is refused. A human revises the plan.
+_ACCEPTANCE_HEADING = "## acceptance values"
+
+
+def acceptance_section(text):
+    """The `## Acceptance Values` section of a plan's text, heading through the
+    line before the next `#`/`##` heading, trailing whitespace dropped per line;
+    None when the plan has no such section. Pure."""
+    lines = text.splitlines()
+    for start, line in enumerate(lines):
+        if line.strip().lower() != _ACCEPTANCE_HEADING:
+            continue
+        end = next(
+            (j for j in range(start + 1, len(lines)) if lines[j].strip().startswith(("# ", "## "))),
+            len(lines),
+        )
+        return "\n".join(l.rstrip() for l in lines[start:end]).strip()
+    return None
+
+
+def acceptance_table_edit_target(project_dir, selected_plan, tool_name, tool_input):
+    """The project-relative path of the selected plan's file when this
+    Write/Edit/MultiEdit would change its `## Acceptance Values` section, else
+    None. Edits elsewhere in the plan pass; an edit whose result cannot be
+    computed (a missing anchor) is the tool's own refusal, not judged here."""
+    if tool_name not in ("Write", "Edit", "MultiEdit"):
+        return None
+    if not isinstance(selected_plan, str) or not selected_plan:
+        return None
+    file_path = tool_input.get("file_path")
+    if not isinstance(file_path, str) or not file_path:
+        return None
+    if not os.path.isabs(file_path):
+        file_path = os.path.join(project_dir, file_path)
+    rel = os.path.relpath(os.path.normpath(file_path), os.path.normpath(project_dir))
+    rel = rel.replace(os.sep, "/")
+    if rel not in (
+        f".codeyam/plans/completed/{selected_plan}.md",
+        f".codeyam/plans/{selected_plan}.md",
+    ):
+        return None
+    try:
+        with open(os.path.join(project_dir, rel), encoding="utf-8") as f:
+            current = f.read()
+    except (OSError, UnicodeDecodeError):
+        current = None
+    after = edited_text(current, tool_name, tool_input)
+    if after is None:
+        return None
+    before = acceptance_section(current) if current is not None else None
+    return None if before == acceptance_section(after) else rel
+
+
 def editor_config_parse_refusal(rel, error, line_text, tool_name, harness=None):
     """The `(reason, next_action, evidence)` for an edit that would leave the
     editor config `rel` unparseable. Names the editor's own writers first,
@@ -6124,6 +6182,46 @@ def preview_origin_hand_write_target(command):
         return None
     candidates = _path_tokens(command) if opaque else explicit
     return next((p for p in candidates if p.endswith(_PREVIEW_ORIGIN_FILES)), None)
+
+
+# ── quality-setting approval forgery guard ─────────────────────────────
+#
+# A `locked` quality setting (a coverage floor, a size cap) is loosened only
+# with the user's approval, and the question hook is the ONLY writer of one: it
+# hands a human-answered question to `quality-setting-approval --record-answer`.
+# That verb is hidden, not unreachable, and the log it appends to is a plain
+# file — so an agent that called the verb with a hand-written payload, or
+# appended to the log, would mint the approval the lock exists to require.
+_QUALITY_APPROVAL_VERB = re.compile(r"\beditor\s+quality-setting-approval\b")
+_QUALITY_APPROVALS_LOG = ".codeyam/logs/quality-setting-approvals.jsonl"
+
+
+def quality_approval_forgery(command):
+    """What in `command` would record a quality-setting approval without a
+    human answer — `"verb"` for a direct call of the recorder, the log path
+    for a write into the approvals log — or None. Reading the log is fine."""
+    if _QUALITY_APPROVAL_VERB.search(elide_heredoc_bodies(command, keep_programs=False)):
+        return "verb"
+    explicit, opaque, _append_only = write_targets(command)
+    candidates = _path_tokens(command) if opaque else explicit
+    return next((p for p in candidates if p.endswith(_QUALITY_APPROVALS_LOG)), None)
+
+
+def quality_approval_forgery_refusal(shape):
+    """The `(reason, next_action)` pair for a refused approval forgery."""
+    what = (
+        "calls the quality-setting approval recorder directly"
+        if shape == "verb"
+        else f"writes into `{shape}`"
+    )
+    return (
+        f"this command {what}. An approval to loosen a locked quality setting "
+        f"is recorded only from the user's own answer to the approval question; "
+        f"one written any other way is not an approval.",
+        "restore the setting's value and re-stage it, or ask the user the exact "
+        "question the refused commit printed (options \"Allow this change\" / "
+        "\"Keep the current value\") — their answer is recorded automatically.",
+    )
 
 
 def preview_origin_hand_write_refusal(path):
@@ -8736,6 +8834,27 @@ def main():
                 call=call,
             )
 
+    # Quality-setting approval forgery guard. Unscoped like the guard above: a
+    # forged approval unlocks a locked gate in any session. It must sit before
+    # the "always allow codeyam-editor editor" short-circuit further down.
+    forged = None
+    if tool_name == "Bash":
+        forged = quality_approval_forgery(tool_input.get("command", ""))
+    elif tool_name in ("Write", "Edit", "MultiEdit"):
+        target = str(tool_input.get("file_path", "") or "")
+        if target.endswith(_QUALITY_APPROVALS_LOG):
+            forged = _QUALITY_APPROVALS_LOG
+    if forged:
+        reason, next_action = quality_approval_forgery_refusal(forged)
+        block(
+            project_dir,
+            "quality-approval-forgery",
+            reason,
+            next_action,
+            detail=forged,
+            call=call,
+        )
+
     # Scripted state-read guard. Neither step-scoped nor editor-mode-scoped,
     # for the same reason as the guard above: a commit body carrying another
     # feature's description is just as wrong outside the editor workflow, and
@@ -9033,6 +9152,27 @@ def main():
 
     if not step:
         allow(f"step state at {state_path} carries no step number")
+
+    # The selected plan's acceptance table is fixed for the cycle building it.
+    selected_plan = state.get("selectedPlan") if isinstance(state, dict) else None
+    acceptance_target = acceptance_table_edit_target(
+        project_dir, selected_plan, tool_name, tool_input
+    )
+    if acceptance_target:
+        block(
+            project_dir,
+            "plan-acceptance-values-edit",
+            "this edit changes the `## Acceptance Values` table of the plan this cycle "
+            f"is building (`{acceptance_target}`). Those values are what the cycle's "
+            "tests must pin, and the review gate checks the tests against them; moving "
+            "the table to match the code is the drift that gate exists to catch.",
+            "fix the code (or the test) until it produces the plan's value. If the "
+            "plan's value itself is wrong, stop and tell the user: a human revises the "
+            "plan, not the agent building it.",
+            detail=acceptance_target,
+            evidence=f"{resolved_context(project_dir, state_path)}; workflow at step {step}",
+            call=call,
+        )
 
     if tool_name == "ScheduleWakeup":
         prompt = tool_input.get("prompt")
@@ -9380,7 +9520,7 @@ def main():
                     "If this commit genuinely belongs OUTSIDE the workflow (re-triggering a "
                     "stalled deploy, a release pass), advancing the whole workflow is not a "
                     "route to that goal — run `codeyam-editor editor commit --out-of-workflow "
-                    '-m "<msg>"` instead (add `--allow-empty` for an empty commit). It runs the '
+                    '-m "<msg>"` instead (it never makes an empty commit). It runs the '
                     "static-check and test-cache gates itself before committing, and is the "
                     "gated replacement for `git commit --no-verify`, which skips every gate. "
                     "Committing the fix for a test this session claimed with `test-fix-claim "

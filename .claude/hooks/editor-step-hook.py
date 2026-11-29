@@ -397,7 +397,43 @@ def _observe_question_answer(project_dir, event_data, in_cycle=True):
     _log_question_copy(project_dir, event_data, in_cycle=in_cycle, injected=injected)
     if not injected:
         _record_audience_answer(project_dir, event_data)
+        _record_quality_setting_approval(project_dir, event_data)
     return injected
+
+
+def _answer_payload(event_data):
+    """The `{tool_input, tool_response}` JSON bytes every `--record-answer`
+    recorder reads on stdin — one shape, so the recorders cannot drift."""
+    return json.dumps(
+        {
+            "tool_input": event_data.get("tool_input", {}) or {},
+            "tool_response": event_data.get("tool_response"),
+        }
+    ).encode("utf-8")
+
+
+def _record_quality_setting_approval(project_dir, event_data):
+    """Hand an answered question to `quality-setting-approval --record-answer`.
+
+    A locked quality setting (a coverage floor, a size cap) may be loosened
+    only with the user's approval, and this observer is the ONLY writer of
+    one: the recorder approves exactly the change its question named, and only
+    when the user — never an injected keystroke, which the caller excludes —
+    chose "Allow this change". Prints nothing and never raises.
+    """
+    try:
+        import subprocess
+
+        subprocess.run(
+            [cli_command(), "editor", "quality-setting-approval", "--record-answer", "-"],
+            cwd=project_dir,
+            input=_answer_payload(event_data),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=AUDIENCE_RECORD_TIMEOUT_S,
+        )
+    except Exception:
+        pass
 
 # Seconds to wait for the jargon check before giving up on it. The check
 # is a nicety; the record of what was asked is the point, so a slow or
@@ -506,16 +542,10 @@ def _record_audience_answer(project_dir, event_data):
     try:
         import subprocess
 
-        payload = json.dumps(
-            {
-                "tool_input": event_data.get("tool_input", {}) or {},
-                "tool_response": event_data.get("tool_response"),
-            }
-        )
         result = subprocess.run(
             [cli_command(), "editor", "audience", "--record-answer", "-"],
             cwd=project_dir,
-            input=payload.encode("utf-8"),
+            input=_answer_payload(event_data),
             stdout=subprocess.DEVNULL,
             stderr=subprocess.PIPE,
             timeout=AUDIENCE_RECORD_TIMEOUT_S,
