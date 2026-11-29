@@ -951,9 +951,11 @@ WAIVED_QUESTION_CHECK_TIMEOUT_S = 5
 
 
 def read_waived_question_verdict(project_dir, slug):
-    """`(questions_waived, exception_open)` for `slug`, or None when the
-    verdict could not be read. None fails OPEN: a waived run that asks is
-    today's behaviour, while a hook bug refusing every question would be worse."""
+    """`(questions_waived, exception_open, next_action)` for `slug`, or None
+    when the verdict could not be read. None fails OPEN: a waived run that asks
+    is today's behaviour, while a hook bug refusing every question would be
+    worse. `next_action` is the CLI's per-slug `waivedNextAction` (at `push`,
+    run the push rather than advance past it), or None from an older binary."""
     try:
         proc = subprocess.run(
             [cli_command(), "editor", "check-in-status", "--slug", slug, "--format", "json"],
@@ -973,7 +975,10 @@ def read_waived_question_verdict(project_dir, slug):
     exception_open = doc.get("testExpectationExceptionOpen")
     if not isinstance(waived, bool) or not isinstance(exception_open, bool):
         return None
-    return waived, exception_open
+    next_action = doc.get("waivedNextAction")
+    if not isinstance(next_action, str) or not next_action.strip():
+        next_action = None
+    return waived, exception_open, next_action
 
 
 def gate_waived_check_in_question(project_dir, slug, call):
@@ -984,7 +989,7 @@ def gate_waived_check_in_question(project_dir, slug, call):
     verdict = read_waived_question_verdict(project_dir, slug)
     if verdict is None:
         return
-    questions_waived, exception_open = verdict
+    questions_waived, exception_open, next_action = verdict
     if not questions_waived or exception_open:
         return
     cli = cli_command()
@@ -993,7 +998,8 @@ def gate_waived_check_in_question(project_dir, slug, call):
         "waived-check-in-question",
         f"this check-in ({slug}) is waived — the user turned approvals off for this "
         f"work, so nobody is there to answer a question and the run would stall on it.",
-        f"report the step's results to the user as a statement (no question), then run "
+        next_action
+        or f"report the step's results to the user as a statement (no question), then run "
         f"`{cli} editor advance` in this same turn.",
         reference=f"`{cli} editor check-in-status --slug {slug}` shows the waiver.",
         detail=slug,
@@ -5904,6 +5910,137 @@ def textual_json_rewrite_refusal(path, script="", harness=None):
     return reason, next_action
 
 
+# --- Edits that would leave the editor config unparseable --------------------
+#
+# The textual-rewrite guard above judges HOW a file is changed; this one judges
+# WHAT the change leaves behind. On VM-3 an Antigravity agent edited
+# `.codeyam/editor.json` ~89 times with its Replace tool and one of those edits
+# dropped the final `}`; every later CLI call and the broker failed on a file
+# nothing had checked. Edit/Write are the sanctioned tools, so the refusal is
+# not of the tool but of the result: the post-edit text is computed from the
+# current file and refused only when `json.loads` rejects it. The step hook's
+# PostToolUse backstop keeps its own copy of the file list: each hook is a
+# self-contained script, so a shared module would be one more file every
+# installer and copy-drift check must ship before either hook can import.
+_EDITOR_CONFIG_FILES = (".codeyam/editor.json", ".codeyam/editor.local.json")
+
+
+def editor_config_rel(project_dir, file_path):
+    """The project-relative editor config path `file_path` names, or None.
+    A relative `file_path` resolves against `project_dir`. Pure."""
+    if not isinstance(file_path, str) or not file_path:
+        return None
+    if not os.path.isabs(file_path):
+        file_path = os.path.join(project_dir, file_path)
+    rel = os.path.relpath(os.path.normpath(file_path), os.path.normpath(project_dir))
+    rel = rel.replace(os.sep, "/")
+    return rel if rel in _EDITOR_CONFIG_FILES else None
+
+
+def edited_text(current, tool_name, tool_input):
+    """The text a Write/Edit/MultiEdit call would leave, applied to `current`,
+    or None when it cannot be computed — an anchor missing from the file, or a
+    payload shape this does not know. None is never a refusal: the tool itself
+    rejects a missing anchor, and the PostToolUse backstop sees what it wrote.
+    Edit replaces the first occurrence unless `replace_all`, as the tool does
+    (a non-unique anchor is the tool's own refusal). Pure."""
+    if tool_name == "Write":
+        content = tool_input.get("content")
+        return content if isinstance(content, str) else None
+    if current is None:
+        return None
+    edits = tool_input.get("edits") if tool_name == "MultiEdit" else [tool_input]
+    if not isinstance(edits, list) or not edits:
+        return None
+    text = current
+    for edit in edits:
+        if not isinstance(edit, dict):
+            return None
+        old, new = edit.get("old_string"), edit.get("new_string")
+        if not isinstance(old, str) or not isinstance(new, str) or not old or old not in text:
+            return None
+        text = text.replace(old, new) if edit.get("replace_all") else text.replace(old, new, 1)
+    return text
+
+
+def json_parse_error(text):
+    """`(error, line_text)` when `json.loads(text)` fails, else None.
+    `line_text` is the line the parser stopped on, stripped — "" when the
+    position is past the last line (a truncated file). Pure."""
+    try:
+        json.loads(text)
+    except ValueError as error:
+        lines = text.splitlines()
+        lineno = getattr(error, "lineno", 0)
+        line_text = lines[lineno - 1].strip() if 0 < lineno <= len(lines) else ""
+        return error, line_text
+    return None
+
+
+def describe_json_error(error):
+    """`"<msg> at line L column C"` for a `json.JSONDecodeError`, or just the
+    message for any other error (a `UnicodeDecodeError` has no position). Pure."""
+    msg = getattr(error, "msg", None) or str(error)
+    if hasattr(error, "lineno") and hasattr(error, "colno"):
+        return f"{msg} at line {error.lineno} column {error.colno}"
+    return msg
+
+
+def editor_config_edit_parse_error(project_dir, tool_name, tool_input):
+    """`(rel_path, error, line_text)` when this Write/Edit/MultiEdit of an
+    editor config file would leave text `json.loads` rejects, else None.
+    Reads the current file for an Edit; an unreadable one is not judged."""
+    if tool_name not in ("Write", "Edit", "MultiEdit"):
+        return None
+    rel = editor_config_rel(project_dir, tool_input.get("file_path"))
+    if rel is None:
+        return None
+    current = None
+    if tool_name != "Write":
+        try:
+            with open(os.path.join(project_dir, rel), encoding="utf-8") as f:
+                current = f.read()
+        except (OSError, UnicodeDecodeError):
+            return None
+    text = edited_text(current, tool_name, tool_input)
+    found = json_parse_error(text) if text is not None else None
+    if found is None:
+        return None
+    error, line_text = found
+    return rel, error, line_text
+
+
+def editor_config_parse_refusal(rel, error, line_text, tool_name, harness=None):
+    """The `(reason, next_action, evidence)` for an edit that would leave the
+    editor config `rel` unparseable. Names the editor's own writers first,
+    because a config value is what such an edit is almost always changing;
+    `harness` picks the edit vocabulary (`edit_vocab`). Pure."""
+    vocab = edit_vocab(harness)
+    cli = cli_command()
+    reason = (
+        f"this {tool_name} would leave `{rel}` as text that is not valid JSON. "
+        f"Every editor command and the PTY broker parse this file on start, so a "
+        f"single dropped brace or comma stops the whole editor (the VM-3 "
+        f"incident). The edit itself is fine; its result is what is refused."
+    )
+    next_action = (
+        f"change the value through the editor's writers: `{cli} editor "
+        f"config-override <path> <value>` (per-machine, writes "
+        f"`editor.local.json`), `{cli} editor configure-test-runner '<json>'` "
+        f"for a `testRunners` entry, or `{cli} editor project-info '<json>'` for "
+        f"the project description. Otherwise re-issue {vocab['tool']} with the "
+        f"braces, brackets and commas balanced; `git checkout -- {rel}` restores "
+        f"the committed copy if it is already damaged."
+    )
+    evidence = (
+        f"applying this {tool_name} to `{rel}` gives text json.loads rejects: "
+        f"{describe_json_error(error)}"
+    )
+    if line_text:
+        evidence = f"{evidence}; that line reads `{line_text[:160]}`"
+    return reason, next_action, evidence
+
+
 def unparseable_command_refusal(command):
     """The `(reason, next_action, evidence)` for a command this hook's
     tokenizer cannot split, which is therefore refused unverified.
@@ -8565,6 +8702,24 @@ def main():
                     *after_refusal, harness=event.get("harness")
                 ),
             )
+
+    # An edit that would leave the editor config unparseable. Every session,
+    # every harness: a broken `editor.json` stops the editor whoever wrote it.
+    broken = editor_config_edit_parse_error(project_dir, tool_name, tool_input)
+    if broken:
+        rel, error, line_text = broken
+        reason, next_action, evidence = editor_config_parse_refusal(
+            rel, error, line_text, tool_name, event.get("harness")
+        )
+        block(
+            project_dir,
+            "editor-json-would-not-parse",
+            reason,
+            next_action,
+            detail=rel,
+            evidence=evidence,
+            call=call,
+        )
 
     # Preview-origin hand-write guard. Same scope as the guard above: a
     # half-applied origin switch breaks the preview in any session.
