@@ -36,7 +36,7 @@ Re-check these on the day against GitHub's doc "Managing a custom domain for you
 ## Call script (about 40 minutes)
 
 Before the call:
-- Merge this plan's code and confirm a manual workflow run produces the same site at the `github.io` address.
+- Merge this plan's code and confirm `npm run build:pages` output, served locally from `out/`, matches the current site. Don't judge the `github.io` preview: before the custom domain is set, a project site is served under `/kolberg-landing/`, so root-relative CSS and image paths look broken there. That's expected and fixes itself once `kolberglegal.com` is set.
 - Audit the repo and make it public (transferring it first if possible). Under Settings → Pages, set Source to **GitHub Actions**.
 
 On the call (Allison drives, we narrate):
@@ -103,5 +103,5 @@ Remove the superseded queued plan `.codeyam/plans/connect-site-to-client-s-squar
 
 - `npm run build:pages` produces `out/index.html` and `out/CNAME`, and serving `out/` locally matches the current page section by section at desktop and phone widths (same fonts, images, anchors, footer)
 - After a Pages build, `npm run dev` and the CodeYam editor still work, with scenario previews and isolation routes back in place
-- A manual workflow run deploys to the `github.io` address and nothing else changes
+- A manual workflow run succeeds and uploads the Pages artifact (the `github.io/kolberg-landing/` preview is expected to look unstyled until the custom domain is set; verify the look locally from `out/`)
 - The existing "Root Layout - Manrope Shell" scenario renders identically after the metadata change
