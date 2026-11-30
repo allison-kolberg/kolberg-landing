@@ -624,6 +624,22 @@ def _consume_question_bounce(project_dir, session_id):
         return False
 
 
+def _chosen_answer(event_data, question_text):
+    """The label the reader chose for `question_text`, or None.
+
+    The tool's response keys answers by question text. Recorded so the copy
+    check can see that the user already chose a direction and must not tell
+    the agent to decide it alone (`question_log::newest_user_answer`). Any
+    shape other than a string answer — no response, a typed note, a list —
+    reads as no answer rather than an error."""
+    response = event_data.get("tool_response")
+    answers = response.get("answers") if isinstance(response, dict) else None
+    if not isinstance(answers, dict):
+        return None
+    answer = answers.get(question_text)
+    return answer if isinstance(answer, str) else None
+
+
 def _log_question_copy(project_dir, event_data, in_cycle=True, injected=None):
     """Append one line per question asked, to .codeyam/logs/question-copy.jsonl.
 
@@ -700,6 +716,7 @@ def _log_question_copy(project_dir, event_data, in_cycle=True, injected=None):
                             # `_injected_answer_source`), else `user`.
                             "answerSource": "injected" if injected else "user",
                             "injectedBy": injected[0] if injected else None,
+                            "answer": _chosen_answer(event_data, text),
                         }
                     )
                     + "\n"
