@@ -91,7 +91,7 @@ Add `metadataBase: new URL('https://kolberglegal.com')` and `alternates: { canon
 - In step 5, say that saved changes appear at kolberglegal.com within a few minutes.
 - After the transfer, update the owner in the Codespaces badge.
 
-Remove the superseded queued plan `.codeyam/plans/connect-site-to-client-s-squarespace-domain.md` once this plan is selected, keeping its "what Allison owns" content, which this plan carries forward.
+The superseded Vercel plan (`connect-site-to-client-s-squarespace-domain`) was removed from the queue on Nov 30; its "what Allison owns" checklist is carried forward here.
 
 ## Reused existing code
 
