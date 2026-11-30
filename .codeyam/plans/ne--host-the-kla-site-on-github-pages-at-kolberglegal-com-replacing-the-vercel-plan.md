@@ -15,7 +15,7 @@ The site must look and behave exactly as it does today. The changes are build an
 ## Key Decisions
 
 - **GitHub Pages instead of Vercel.** Free for a public repository, no commercial-use restriction, and the landing page is fully static (it renders no database or server data).
-- **The repository must be public, or owned by a paid GitHub plan.** It is private today under `Dani-CodeYam`. Before making it public, audit what's in its history: `.env` is committed (expected to hold only local SQLite settings, so confirm there are no keys), while `.codeyam/secrets.json` and session files are already gitignored. Recommended order: transfer the repo to Allison's GitHub account (she owns the site), re-add `Dani-CodeYam` as a collaborator, then make it public. If the transfer isn't done in time, Pages can run from `Dani-CodeYam` first; the custom domain carries over with a re-save after a transfer.
+- **The repository must be public, or owned by a paid GitHub plan.** It is private today under `nseldeib` (Nadia moved it from `Dani-CodeYam` on Nov 30). Before making it public, audit what's in its history: `.env` is committed (expected to hold only local SQLite settings, so confirm there are no keys), while `.codeyam/secrets.json` and session files are already gitignored. Recommended order: transfer the repo to Allison's GitHub account (she owns the site), re-add `Dani-CodeYam` as a collaborator, then make it public. If the transfer isn't done in time, Pages can run from `Dani-CodeYam` first; the custom domain carries over with a re-save after a transfer.
 - **Static export only for the Pages build.** `output: 'export'` turns on only when `STATIC_EXPORT=1`, so `npm run dev`, `npm run build`, the CodeYam editor, Codespaces and scenario previews behave exactly as today. The export leaves out the dev-only routes (`app/api/codeyam-revalidate`, `app/scenario/[slug]`, `app/codeyam-isolate`), which a static export can't build and visitors never use. It reuses the park-and-restore logic `scripts/build-app.mjs` already has for isolation routes.
 - **Deploy with GitHub Actions, manual trigger first.** The workflow ships with `workflow_dispatch` only, so merging it publishes nothing. On launch day, add a `push` trigger on `main` so every saved change deploys automatically.
 - **The bare domain is the main address, and `www` redirects to it.** It's shorter for business cards and matches her email. GitHub Pages does the `www` → apex redirect itself once both are in DNS and `kolberglegal.com` is set as the custom domain.
@@ -28,7 +28,7 @@ The site must look and behave exactly as it does today. The changes are build an
 | --- | --- | --- |
 | A | @ | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (four records) |
 | AAAA | @ | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 (four records) |
-| CNAME | www | `<repo-owner>.github.io` in lowercase, e.g. `dani-codeyam.github.io` |
+| CNAME | www | `nseldeib.github.io` (the repo moved to `nseldeib/kolberg-landing` on Nov 30; use the current owner if it moves again) |
 | TXT | `_github-pages-challenge-<owner>` | the value GitHub shows when verifying |
 
 Re-check these on the day against GitHub's doc "Managing a custom domain for your GitHub Pages site".
