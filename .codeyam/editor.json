@@ -207,7 +207,7 @@
       "name": "tests",
       "outputFormat": "vitest-json",
       "sourceFilePatterns": [
-        "**/*.{ts,tsx,js,jsx}"
+        "**/*.{ts,tsx,js,jsx,mjs}"
       ],
       "targetedCommand": "npx vitest run --reporter=json --outputFile=.codeyam/state/vitest-report.json -t \"{test_names}\"",
       "testFilePatterns": [

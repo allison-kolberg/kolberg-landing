@@ -9,7 +9,7 @@ below opens the website in an editor that runs in your web browser. You describe
 the change you want in plain English, an AI assistant makes it, and you see the
 result straight away.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Dani-CodeYam/kolberg-landing?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nseldeib/kolberg-landing?quickstart=1)
 
 ---
 
