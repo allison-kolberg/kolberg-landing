@@ -60,6 +60,11 @@
       "at": "2026-12-01T21:25:18.063033714+00:00",
       "feature": "Inquiry page with Allison's live intake form",
       "notes": "Repo transferred to allison-kolberg and made public on Dec 1; local origin still names nseldeib (set-url was permission-denied) and pushes work through GitHub's redirect. Pages workflow is still manual-trigger; Allison must re-run 'Deploy …"
+    },
+    {
+      "at": "2026-12-01T22:26:32.198426296+00:00",
+      "feature": "Allison's copy edits are live",
+      "notes": "Copy-edit cycle shipped and deployed (Pages run green, live HTML verified over http). Local origin repointed to allison-kolberg/kolberg-landing. The HTTPS cert for kolberglegal.com was still pending at close."
     }
   ],
   "syntheses": [
