@@ -20,6 +20,16 @@
       "at": "2026-11-28T03:30:37.148522030+00:00",
       "feature": "Responsive on every device, ready for client handoff",
       "notes": "Resumed at Reconcile after a reset. Audit clean, full suite 42/42 green, push to codespaces-setup succeeded. The user previously merged to main themselves with a direct push; this push again went only to the feature branch. SITE_URL fallba…"
+    },
+    {
+      "at": "2026-12-01T02:34:18.581407373+00:00",
+      "feature": "Publish the KLA site on GitHub Pages",
+      "notes": "Pages hosting feature committed and pushed as nseldeib (Nadia) via a one-command credential-helper override; git's default cached credential on this machine is still Dani-CodeYam (no workflow scope), so future pushes touching .github/workf…"
+    },
+    {
+      "at": "2026-12-01T02:34:33.006377530+00:00",
+      "feature": "Publish the KLA site on GitHub Pages",
+      "notes": "Pages hosting feature committed and pushed as nseldeib (Nadia) via a one-command credential-helper override; git's default cached credential on this machine is still Dani-CodeYam (no workflow scope), so future pushes touching .github/workf…"
     }
   ],
   "syntheses": [
