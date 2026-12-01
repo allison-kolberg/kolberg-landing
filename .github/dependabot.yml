@@ -1,0 +1,7 @@
+# Weekly update proposals for the exact-commit pins in .github/workflows/.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

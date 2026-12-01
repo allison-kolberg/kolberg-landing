@@ -1,0 +1,28 @@
+{
+  "claimStartedAt": "2026-12-01T15:29:59Z",
+  "completedAt": "2026-12-01T15:38:19Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.7",
+    "currentStep": "backend-step15",
+    "machine": "codeyam-editor-codeyam-editor-10",
+    "originId": "15b08c07-3212-449e-98ee-1f0d0e6aba0d",
+    "pid": 529907,
+    "priority": 0,
+    "selectedPlan": "security--site-publisher-runs-only-exact-reviewed-github-actions",
+    "sessionId": "9aa2d943-8884-422a-ba90-7e786ac2fb05",
+    "startedAt": "2026-12-01T15:29:59Z"
+  },
+  "createdAt": "2026-12-01T02:39:58Z",
+  "deliverables": [
+    ".github/dependabot.yml",
+    ".github/workflows/pages.yml",
+    "package-lock.json",
+    "package.json"
+  ],
+  "journalTimestamp": "2026-12-01T15:38:19Z",
+  "mode": "backend",
+  "planFile": "completed/security--site-publisher-runs-only-exact-reviewed-github-actions.md",
+  "slug": "security--site-publisher-runs-only-exact-reviewed-github-actions",
+  "title": "security -- Site publisher runs only exact, reviewed GitHub Actions"
+}

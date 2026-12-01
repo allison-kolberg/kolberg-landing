@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-01T15:38:19Z",
+  "title": "security -- Site publisher runs only exact, reviewed GitHub Actions",
+  "type": "feature",
+  "userRequest": "## Summary\n\nPin every GitHub Action in the publishing workflow to an exact commit, so the job that puts kolberglegal.com online only ever runs reviewed code.\n\n**Severity: Low** (from the 2026-12-01 security review). `.github/workflows/pages.yml` uses `actions/checkout@v4`, `actions/setup-node@v4`, `actions/upload-pages-artifact@v3` and `actions/deploy-pages@v4`. These are GitHub's own actions, so the chance of a version tag being moved maliciously is low. But if one were, the moved code would run in the job that publishes the live site (supply chain; integrity of the published site).\n\n## Key Decisions\n\n- Pin each `uses:` to the full 40-character commit SHA of the current release, with the version as a trailing comment (`# v4.2.2`), so the file stays readable.\n- Add `.github/dependabot.yml` with a `github-actions` ecosystem entry (weekly), so the pinned SHAs get update PRs instead of going stale.\n- Keep the trigger (`workflow_dispatch` only until launch day) and the permissions block exactly as they are.\n\n## Implementation\n\n1. For each action, look up the commit SHA of its latest release tag (for example `gh api repos/actions/checkout/git/ref/tags/v4.2.2`; dereference annotated tags to the commit).\n2. Replace the four `uses:` lines with `owner/action@<sha> # vX.Y.Z`.\n3. Add `.github/dependabot.yml` covering `github-actions` (and optionally `npm`).\n4. Validate the workflow syntax (`actionlint` if installed; otherwise check the Actions tab after pushing) and run the workflow once by hand once Pages is switched on.\n\n## Reused existing code\n\n- `.github/workflows/pages.yml` from the GitHub Pages hosting feature. Only the `uses:` lines change.\n\n## Scenarios to Demonstrate\n\nNone visual. Evidence: the workflow file shows SHA pins, the next manual run of \"Deploy to GitHub Pages\" succeeds, and Dependabot shows the actions ecosystem in the repository's Insights → Dependency graph → Dependabot tab.",
+  "description": "The Deploy to GitHub Pages workflow now pins its four GitHub Actions (checkout v4.4.0, setup-node v4.4.0, upload-pages-artifact v3.0.1, deploy-pages v4.0.5) to full commit SHAs with the version noted beside each, so a moved tag cannot change what the publishing job runs. A new .github/dependabot.yml proposes weekly updates for the github-actions ecosystem so the pins stay current through reviewed pull requests. Trigger (manual only) and permissions unchanged; no app code touched, so no automated tests apply. Scope verdict: this security cycle maps to none of the project's listed deliverables; none newly delivered and none newly deferred. Existing deferral (publishing on Vercel) remains as the user decided. Agent-decided rows are all from the earlier GitHub Pages plan and are unchanged by this cycle. Minor deviations: the optional npm Dependabot ecosystem was not added; the workflow has not yet been run because it is manual-trigger and Pages is not yet enabled.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/plans/security--site-publisher-runs-only-exact-reviewed-github-actions.md\t.codeyam/plans/completed/security--site-publisher-runs-only-exact-reviewed-github-actions.md",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "status": "modified"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "status": "added"
+    }
+  ],
+  "testResults": {
+    "total": 53,
+    "passed": 53,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 53,
+        "passed": 53
+      }
+    ]
+  }
+}
