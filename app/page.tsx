@@ -11,6 +11,7 @@ import Contact from '@/components/landing/Contact';
 import SiteFooter from '@/components/landing/SiteFooter';
 import SmoothAnchorScroll from '@/components/landing/SmoothAnchorScroll';
 import LandingMain from '@/components/landing/LandingMain';
+import { SHOW_TESTIMONIALS } from '@/lib/landing/content';
 
 export default function Home() {
   return (
@@ -24,7 +25,7 @@ export default function Home() {
         <Compare />
         <Services />
         <About />
-        <Testimonials />
+        {SHOW_TESTIMONIALS && <Testimonials />}
         <Contact />
       </LandingMain>
       <SiteFooter />

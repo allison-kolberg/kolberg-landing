@@ -1,5 +1,37 @@
 import { describe, it, expect } from "vitest";
-import { headerClassName, navLinkProps, isScrollableAnchor, anchorScrollBehavior } from "./nav";
+import { headerClassName, navLinkProps, isScrollableAnchor, anchorScrollBehavior, mobileNavLinks } from "./nav";
+import { NAV, MOBILE_NAV, SHOW_TESTIMONIALS } from "./content";
+
+describe("mobileNavLinks", () => {
+  const nav = [
+    { href: "#a", label: "A" },
+    { href: "#b", label: "B" },
+  ];
+  // Hidden testimonials leave the main nav untouched
+  it("returns the main nav when testimonials are hidden", () => {
+    expect(mobileNavLinks(nav, false)).toEqual(nav);
+  });
+  // Shown testimonials add their link last
+  it("appends the Testimonials link when testimonials are shown", () => {
+    expect(mobileNavLinks(nav, true)).toEqual([...nav, { href: "#testimonials", label: "Testimonials" }]);
+  });
+  // The caller's nav array is never mutated
+  it("does not mutate the input nav", () => {
+    mobileNavLinks(nav, true);
+    expect(nav).toHaveLength(2);
+  });
+  // An empty nav still gets the testimonials link
+  it("handles an empty nav", () => {
+    expect(mobileNavLinks([], true)).toEqual([{ href: "#testimonials", label: "Testimonials" }]);
+    expect(mobileNavLinks([], false)).toEqual([]);
+  });
+  // The live mobile menu matches the testimonials switch
+  it("keeps MOBILE_NAV in step with SHOW_TESTIMONIALS", () => {
+    const hasLink = MOBILE_NAV.some((l) => l.href === "#testimonials");
+    expect(hasLink).toBe(SHOW_TESTIMONIALS);
+    expect(MOBILE_NAV.slice(0, NAV.length)).toEqual(NAV);
+  });
+});
 
 describe("headerClassName", () => {
   // At rest the header has no class attribute

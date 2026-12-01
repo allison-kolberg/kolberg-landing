@@ -113,7 +113,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "anchorScrollBehavior › is auto with reduced motion",
-      "line": 61,
+      "line": 93,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -122,7 +122,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "anchorScrollBehavior › is smooth otherwise",
-      "line": 65,
+      "line": 97,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -131,7 +131,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "headerClassName › combines solid and open",
-      "line": 18,
+      "line": 50,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -140,7 +140,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "headerClassName › is open when the menu is open",
-      "line": 14,
+      "line": 46,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -149,7 +149,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "headerClassName › is solid when scrolled",
-      "line": 10,
+      "line": 42,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -158,7 +158,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "headerClassName › is undefined when neither solid nor open",
-      "line": 6,
+      "line": 38,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -167,7 +167,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "isScrollableAnchor › accepts section anchors",
-      "line": 40,
+      "line": 72,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -176,7 +176,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "isScrollableAnchor › rejects a bare hash",
-      "line": 44,
+      "line": 76,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -185,7 +185,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "isScrollableAnchor › rejects non hash links",
-      "line": 48,
+      "line": 80,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -194,7 +194,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "isScrollableAnchor › rejects null and undefined",
-      "line": 53,
+      "line": 85,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -226,11 +226,56 @@
       "runner": "tests"
     },
     {
+      "description": "Shown testimonials add their link last",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "mobileNavLinks › appends the Testimonials link when testimonials are shown",
+      "line": 15,
+      "registeredAt": "2026-11-28T03:18:48Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The caller's nav array is never mutated",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "mobileNavLinks › does not mutate the input nav",
+      "line": 19,
+      "registeredAt": "2026-11-28T03:18:48Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An empty nav still gets the testimonials link",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "mobileNavLinks › handles an empty nav",
+      "line": 24,
+      "registeredAt": "2026-11-28T03:18:48Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The live mobile menu matches the testimonials switch",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "mobileNavLinks › keeps MOBILE_NAV in step with SHOW_TESTIMONIALS",
+      "line": 29,
+      "registeredAt": "2026-11-28T03:18:48Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Hidden testimonials leave the main nav untouched",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "mobileNavLinks › returns the main nav when testimonials are hidden",
+      "line": 11,
+      "registeredAt": "2026-11-28T03:18:48Z",
+      "runner": "tests"
+    },
+    {
       "description": "An empty active key highlights nothing, even a bare hash link",
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "navLinkProps › highlights nothing when the key is empty",
-      "line": 33,
+      "line": 65,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -239,7 +284,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "navLinkProps › leaves other links unmarked",
-      "line": 29,
+      "line": 61,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -248,7 +293,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "navLinkProps › marks the matching link active",
-      "line": 25,
+      "line": 57,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },

@@ -32,7 +32,8 @@
         "components/landing/SiteFooter.tsx::SiteFooter",
         "components/landing/SiteHeader.tsx::SiteHeader",
         "components/landing/SmoothAnchorScroll.tsx::SmoothAnchorScroll",
-        "components/landing/Testimonials.tsx::Testimonials"
+        "components/landing/Testimonials.tsx::Testimonials",
+        "lib/landing/content.ts::__file_root__"
       ],
       "name": "Home"
     }
@@ -65,7 +66,8 @@
         "components/landing/Contact.tsx",
         "components/landing/SiteFooter.tsx",
         "components/landing/SmoothAnchorScroll.tsx",
-        "components/landing/LandingMain.tsx"
+        "components/landing/LandingMain.tsx",
+        "lib/landing/content.ts"
       ]
     }
   }

@@ -64,8 +64,7 @@ approve access, and paste the code it gives you back into the editor.
 
 Type what you want in plain English, the way you'd ask a colleague. For example:
 
-- *"Replace the first testimonial with this quote from Jane Smith, CEO of Acme:
-  '…'"*
+- *"Turn the Testimonials section back on with these three client quotes: …"*
 - *"Add 'Real estate' to the list of industries we serve."*
 - *"Change the email address in the Contact section to hello@example.com."*
 - *"Swap the photo at the top of the page for the one I've uploaded."*
@@ -99,9 +98,12 @@ to your codespace and choose **Stop codespace**.
   always ask the AI to undo a change before then.
 - **Who can see my editor?** Only you. Anyone else who tries the link is asked
   to sign in and then turned away.
-- **The page still has placeholders.** The three testimonials currently read
-  "[Client testimonial placeholder…]". Replacing them with real quotes is a good
-  first change to make.
+- **Testimonials are switched off for now.** The section (and its menu link) is
+  hidden until real client quotes are ready. To bring it back, ask the editor to
+  turn the Testimonials section back on and give it the quotes to use.
+- **Link previews use kolberglegal.com.** When the site is shared on LinkedIn,
+  in a text message or in email, the preview points at kolberglegal.com. If the
+  site lives at a different address, tell us (or set `SITE_URL` on the host).
 
 ## What's on the page
 
@@ -118,7 +120,7 @@ for a change, e.g. *"In the Services section, …"*.
 | **How KLA compares** | A table comparing KLA with a large firm and an in-house hire |
 | **What We Do (Services)** | The five practice areas, plus the industries served |
 | **About** | The team's background |
-| **Testimonials** | Client quotes |
+| **Testimonials** | Client quotes (hidden until real quotes are added) |
 | **Contact** | How to get in touch |
 | **Footer** | Links, logo and small print |
 
@@ -135,8 +137,10 @@ welcome page that opens with the codespace lists what to try.
 The rest of this file is technical reference for whoever maintains the site.
 
 **Stack:** Next.js 16 (App Router), React 19, plain CSS. Ported pixel-identically
-from a single-file HTML design (Manrope from Google Fonts,
-`data-font="manrope"` on `<html>`). The page is fully static, with no database
+from a single-file HTML design (Manrope, Source Serif 4, Fraunces and Lexend Exa
+from Google Fonts). `SHOW_TESTIMONIALS` in `lib/landing/content.ts` toggles the
+Testimonials section and its mobile-menu link; `SITE_URL` (default
+`https://kolberglegal.com`) sets the base URL for link-preview metadata. The page is fully static, with no database
 or API calls; Prisma/SQLite remain from the project template only.
 
 **Where things live**
@@ -175,12 +179,15 @@ and re-runs on every start, repairing a creation that stopped partway. The
 `codeyam-editor editor devcontainer-setup`, so don't edit them by hand. If the
 repository moves to another owner, update the owner/name in the badge link.
 
-<!-- codeyam:run-and-edit:start d=4c81b85f4849 -->
+<!-- codeyam:run-and-edit:start d=4ab0f9c77fc5 -->
 ## Develop this project with codeyam-editor
 
 This project is built with [codeyam-editor](https://codeyam.com) — code and runnable data scenarios are authored side by side against a live preview.
 
 ```bash
+# Clone the repo
+git clone https://github.com/Dani-CodeYam/kolberg-landing && cd kolberg-landing
+
 # Install codeyam-editor
 npm install -g @codeyam-editor/codeyam-editor@latest
 

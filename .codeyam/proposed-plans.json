@@ -15,6 +15,11 @@
       "at": "2026-11-28T02:56:16.336789363+00:00",
       "feature": "Codespaces setup and an easy-to-follow README",
       "notes": "Tooling and docs only (devcontainer + README). Fast Commit: session-finalize still owed before merging codespaces-setup into main; the user wants a direct merge to main, no pull request. package-lock.json had npm peer-flag-only drift and w…"
+    },
+    {
+      "at": "2026-11-28T03:30:37.148522030+00:00",
+      "feature": "Responsive on every device, ready for client handoff",
+      "notes": "Resumed at Reconcile after a reset. Audit clean, full suite 42/42 green, push to codespaces-setup succeeded. The user previously merged to main themselves with a direct push; this push again went only to the feature branch. SITE_URL fallba…"
     }
   ],
   "syntheses": [
@@ -33,6 +38,34 @@
       ],
       "notes": "Batch of 8 findings is 4 pairs of duplicates from one session. Only the cross-filesystem build rename was 'blocked', and its fix already landed in this repo at scripts/build-app.mjs:59 (EXDEV copy+delete fallback, verified at b1ee7e3); the remaining root cause is in the upstream template, not buildable here. The other three are time-lost from a single session, below the admission bar. Zero new themes.",
       "cycle": "Codespaces setup and an easy-to-follow README"
+    },
+    {
+      "at": "2026-11-28T03:30:37.148522030+00:00",
+      "consumedIds": [
+        "obs-a498941d07b0",
+        "obs-5f73dbd2ff9a",
+        "obs-ce1298bd968b",
+        "obs-767b3683310b",
+        "obs-00ea78b102db",
+        "obs-2580d6df2682",
+        "obs-6a14576a8ba6"
+      ],
+      "notes": "Observations cluster around publishing (Vercel/hosting: provider work, not buildable here) and non-technical editing (already addressed by the Codespaces setup). Nothing clears the bar."
+    },
+    {
+      "at": "2026-11-28T03:30:37.148522030+00:00",
+      "lane": "app",
+      "consumedIds": [
+        "fnd-a4caade2a8e2",
+        "fnd-87cd760c695d",
+        "fnd-dc09ac66800d",
+        "fnd-000e6363fb9f",
+        "fnd-ccd1ecd0d237",
+        "fnd-dc6697c5ec50",
+        "fnd-7c17ab88aa06"
+      ],
+      "notes": "All 7 findings come from 2 sessions but each group (split text nodes, broken lint preset, untested build move, merge-to-main) comes from a single session with time-lost or unrated impact, so none is admitted as a theme.",
+      "cycle": "Responsive on every device, ready for client handoff"
     }
   ]
 }
