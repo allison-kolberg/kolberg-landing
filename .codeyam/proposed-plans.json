@@ -45,6 +45,11 @@
       "at": "2026-12-01T15:39:36.409820834+00:00",
       "feature": "Site publisher locked to reviewed versions",
       "notes": "Config-only security cycle: pinned 4 actions in .github/workflows/pages.yml to SHAs and added .github/dependabot.yml (github-actions, weekly). Audit, finalize and push were all clean on first try. The workflow is manual-trigger and Pages i…"
+    },
+    {
+      "at": "2026-12-01T18:54:11.198204734+00:00",
+      "feature": "Unused database tooling removed",
+      "notes": "Last of the queued security plans. Resumed at Reconcile after a context reset; audit clean, finalize 53/53 green, 0 stale screenshots, pushed to main. Remaining known advisory: cross-spawn via eslint (Windows-only), recorded as a follow-up…"
     }
   ],
   "syntheses": [
