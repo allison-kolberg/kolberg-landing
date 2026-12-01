@@ -50,6 +50,16 @@
       "at": "2026-12-01T18:54:11.198204734+00:00",
       "feature": "Unused database tooling removed",
       "notes": "Last of the queued security plans. Resumed at Reconcile after a context reset; audit clean, finalize 53/53 green, 0 stale screenshots, pushed to main. Remaining known advisory: cross-spawn via eslint (Windows-only), recorded as a follow-up…"
+    },
+    {
+      "at": "2026-12-01T21:25:12.625804221+00:00",
+      "feature": "Inquiry page with Allison's live intake form",
+      "notes": "Repo transferred to allison-kolberg and made public on Dec 1; local origin still names nseldeib (set-url was permission-denied) and pushes work through GitHub's redirect. Pages workflow is still manual-trigger; Allison must re-run 'Deploy …"
+    },
+    {
+      "at": "2026-12-01T21:25:18.063033714+00:00",
+      "feature": "Inquiry page with Allison's live intake form",
+      "notes": "Repo transferred to allison-kolberg and made public on Dec 1; local origin still names nseldeib (set-url was permission-denied) and pushes work through GitHub's redirect. Pages workflow is still manual-trigger; Allison must re-run 'Deploy …"
     }
   ],
   "syntheses": [

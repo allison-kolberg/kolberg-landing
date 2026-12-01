@@ -209,6 +209,118 @@
       }
     },
     {
+      "id": "plan-1-form-links-and-email-link",
+      "text": "1. Form links and email link",
+      "status": "delivered",
+      "resolvedAt": "2026-12-01T21:25:17.874452253+00:00",
+      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "planSlug": null,
+      "note": null,
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
+      }
+    },
+    {
+      "id": "plan-2-the-embed",
+      "text": "2. The embed",
+      "status": "delivered",
+      "resolvedAt": "2026-12-01T21:25:17.910182598+00:00",
+      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "planSlug": null,
+      "note": null,
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
+      }
+    },
+    {
+      "id": "plan-3-the-page",
+      "text": "3. The page",
+      "status": "delivered",
+      "resolvedAt": "2026-12-01T21:22:30.889232554+00:00",
+      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "planSlug": null,
+      "note": null,
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
+      }
+    },
+    {
+      "id": "plan-4-calls-to-action-and-email-links",
+      "text": "4. Calls to action and email links",
+      "status": "delivered",
+      "resolvedAt": "2026-12-01T21:25:17.944885439+00:00",
+      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "planSlug": null,
+      "note": null,
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
+      }
+    },
+    {
+      "id": "plan-file-lib-landing-inquiry-ts",
+      "text": "New file `lib/landing/inquiry.ts` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-01T21:22:30.954820614+00:00",
+      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "planSlug": null,
+      "note": null,
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
+      }
+    },
+    {
+      "id": "plan-file-components-landing-inquiry",
+      "text": "New file `components/landing/inquiry/InquiryEmbed.tsx` exists",
+      "status": "dropped",
+      "resolvedAt": "2026-12-01T21:22:34.960744406+00:00",
+      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "planSlug": null,
+      "note": "Superseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
+      }
+    },
+    {
+      "id": "plan-file-app-globals-css",
+      "text": "New file `app/globals.css` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-01T21:25:17.980882261+00:00",
+      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "planSlug": null,
+      "note": null,
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
+      }
+    },
+    {
+      "id": "plan-file-app-inquiry-page-tsx",
+      "text": "New file `app/inquiry/page.tsx` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-01T21:22:31.053151059+00:00",
+      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "planSlug": null,
+      "note": null,
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
+      }
+    },
+    {
       "id": "plan-1-question-model-and-submission-payload",
       "text": "1. Question model and submission payload",
       "status": "dropped",
@@ -237,38 +349,10 @@
       }
     },
     {
-      "id": "plan-3-the-page",
-      "text": "3. The page",
-      "status": "delivered",
-      "resolvedAt": "2026-12-01T21:22:30.889232554+00:00",
-      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
-      "planSlug": null,
-      "note": null,
-      "decidedBy": "agent",
-      "track": "build",
-      "fromPlan": {
-        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
-      }
-    },
-    {
       "id": "plan-4-calls-to-action",
       "text": "4. Calls to action",
       "status": "delivered",
       "resolvedAt": "2026-12-01T21:22:30.921222372+00:00",
-      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
-      "planSlug": null,
-      "note": null,
-      "decidedBy": "agent",
-      "track": "build",
-      "fromPlan": {
-        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
-      }
-    },
-    {
-      "id": "plan-file-lib-landing-inquiry-ts",
-      "text": "New file `lib/landing/inquiry.ts` exists",
-      "status": "delivered",
-      "resolvedAt": "2026-12-01T21:22:30.954820614+00:00",
       "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
       "planSlug": null,
       "note": null,
@@ -297,34 +381,6 @@
       "text": "New file `lib/landing/*.test.ts` exists",
       "status": "delivered",
       "resolvedAt": "2026-12-01T21:22:31.019831086+00:00",
-      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
-      "planSlug": null,
-      "note": null,
-      "decidedBy": "agent",
-      "track": "build",
-      "fromPlan": {
-        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
-      }
-    },
-    {
-      "id": "plan-file-components-landing-inquiry",
-      "text": "New file `components/landing/inquiry/InquiryForm.tsx` exists",
-      "status": "dropped",
-      "resolvedAt": "2026-12-01T21:22:34.960744406+00:00",
-      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
-      "planSlug": null,
-      "note": "Superseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.",
-      "decidedBy": "agent",
-      "track": "build",
-      "fromPlan": {
-        "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
-      }
-    },
-    {
-      "id": "plan-file-app-inquiry-page-tsx",
-      "text": "New file `app/inquiry/page.tsx` exists",
-      "status": "delivered",
-      "resolvedAt": "2026-12-01T21:22:31.053151059+00:00",
       "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
       "planSlug": null,
       "note": null,
