@@ -1,11 +1,8 @@
 # Publishes the site to GitHub Pages (kolberglegal.com).
 #
-# Manual trigger only until launch day: Actions → "Deploy to GitHub Pages" →
-# Run workflow. On launch day, add a `push` trigger on `main` below so every
-# saved change publishes automatically:
-#
-#   push:
-#     branches: [main]
+# Every push to `main` publishes automatically (live within a few minutes).
+# To republish without a change: Actions → "Deploy to GitHub Pages" →
+# Run workflow.
 #
 # Every action is pinned to an exact commit (version in the trailing comment),
 # so only reviewed code runs in the job that publishes the live site.
@@ -13,6 +10,8 @@
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
