@@ -122,13 +122,17 @@ for a change, e.g. *"In the Services section, …"*.
 | **Hero** | The main headline, a "Let's talk" button and the signing photo |
 | **Credentials** | The firms and schools the team has worked with or attended |
 | **Position** | A short statement of what makes KLA different |
-| **The KLA Difference** | The key points that set KLA apart |
+| **The KLA Difference** | The three points that set KLA apart |
 | **How KLA compares** | A table comparing KLA with a large firm and an in-house hire |
 | **What We Do (Services)** | The five practice areas, plus the industries served |
 | **About** | The team's background |
 | **Testimonials** | Client quotes (hidden until real quotes are added) |
 | **Contact** | How to get in touch |
 | **Footer** | Links, logo and small print |
+
+Every **Let's talk** button opens a separate **Inquiry page**
+([kolberglegal.com/inquiry](https://kolberglegal.com/inquiry)). It shows the
+firm's intake form (a Google Form) with an email fallback underneath.
 
 ## Getting help
 
@@ -152,6 +156,8 @@ or API calls.
 **Where things live**
 
 - `lib/landing/content.ts`, `lib/landing/differencePoints.tsx`: all page copy.
+- `lib/landing/inquiry.ts`: the intake-form links and fallback email for the
+  Inquiry page (`app/inquiry/page.tsx`, `components/landing/inquiry/`).
 - `public/images/`: the hero photo and monograms.
 - `components/landing/`: one component per section (`SiteHeader`, `Hero`,
   `Credentials`, `Position`, `Difference`, `Compare`, `Services`, `About`,
@@ -179,7 +185,8 @@ npm run build   # production build
 and the CodeYam editor are unaffected. `public/CNAME` carries the custom domain
 into every export; the domain itself is set under the repo's Settings → Pages,
 and DNS lives at Squarespace Domains (see [DOMAIN_SETUP.md](DOMAIN_SETUP.md)).
-The workflow runs on manual trigger until launch, then on every push to `main`.
+The workflow runs on every push to `main` (and can also be started by hand from
+the Actions tab), so a merged change is live within a few minutes.
 Settings → Pages → Source must be **GitHub Actions**. `postinstall` skips the
 Playwright browser download when `CI` (or `VERCEL`) is set. Check a Pages build
 by serving `out/` locally: before the custom domain is set, the `github.io`
@@ -195,7 +202,37 @@ and re-runs on every start, repairing a creation that stopped partway. The
 `codeyam-editor editor devcontainer-setup`, so don't edit them by hand. If the
 repository moves to another owner, update the owner/name in the badge link.
 
-<!-- codeyam:run-and-edit:start d=f9dd50f62acb -->
+<!-- codeyam:scenario-gallery:start d=b1085b809167 -->
+## Scenario gallery
+
+States captured as runnable scenarios with codeyam-editor:
+
+### Inquiry - Full Page
+
+<img src=".codeyam/scenarios/screenshots/inquiry-full-page--desktop.png" alt="Inquiry - Full Page" width="280">
+
+The inquiry page every Let's talk button opens: header linking back home, the heading, Allison's live Google intake form shown whole, and the fallback line.
+
+### Landing - Mobile Menu Open
+
+<img src=".codeyam/scenarios/screenshots/landing-mobile-menu-open--mobile.png" alt="Landing - Mobile Menu Open" width="280">
+
+Mobile landing after tapping the burger: full-screen menu with numbered links and the Let's talk CTA.
+
+### Root Layout - Manrope Shell
+
+<img src=".codeyam/scenarios/screenshots/root-layout-manrope-shell--laptop.png" alt="Root Layout - Manrope Shell" width="280">
+
+The full landing at laptop width, showing the root layout shell: Manrope via Google Fonts (data-font=manrope) and the global stylesheet.
+
+### Landing - Full Page
+
+<img src=".codeyam/scenarios/screenshots/landing-full-page--desktop.png" alt="Landing - Full Page" width="280">
+
+The Kolberg landing as first seen on load: header with nav and the hero (headline, CTA, signing photo). Static content, no database; full-page parity with the original HTML is checked separately.
+<!-- codeyam:scenario-gallery:end -->
+
+<!-- codeyam:run-and-edit:start d=6865e9de99e1 -->
 ## Develop this project with codeyam-editor
 
 This project is built with [codeyam-editor](https://codeyam.com) — code and runnable data scenarios are authored side by side against a live preview.
@@ -211,27 +248,3 @@ npm install -g @codeyam-editor/codeyam-editor@latest
 codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
-
-<!-- codeyam:scenario-gallery:start d=75cc369ac664 -->
-## Scenario gallery
-
-States captured as runnable scenarios with codeyam-editor:
-
-### Landing - Full Page
-
-<img src=".codeyam/scenarios/screenshots/landing-full-page--desktop.png" alt="Landing - Full Page" width="280">
-
-The Kolberg landing as first seen on load: header with nav and the hero (headline, CTA, signing photo). Static content, no database; full-page parity with the original HTML is checked separately.
-
-### Landing - Mobile Menu Open
-
-<img src=".codeyam/scenarios/screenshots/landing-mobile-menu-open--mobile.png" alt="Landing - Mobile Menu Open" width="280">
-
-Mobile landing after tapping the burger: full-screen menu with numbered links and the Let's talk CTA.
-
-### Root Layout - Manrope Shell
-
-<img src=".codeyam/scenarios/screenshots/root-layout-manrope-shell--laptop.png" alt="Root Layout - Manrope Shell" width="280">
-
-The full landing at laptop width, showing the root layout shell: Manrope via Google Fonts (data-font=manrope) and the global stylesheet.
-<!-- codeyam:scenario-gallery:end -->

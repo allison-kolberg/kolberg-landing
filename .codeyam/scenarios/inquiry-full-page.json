@@ -12,5 +12,5 @@
   },
   "scenarioType": "application",
   "pageFilePath": "app/inquiry/page.tsx",
-  "description": "The inquiry page every Lets talk button opens: header linking back home, the heading, Allisons live Google intake form shown whole, and the fallback line."
+  "description": "The inquiry page every Let's talk button opens: header linking back home, the heading, Allison's live Google intake form shown whole, and the fallback line."
 }

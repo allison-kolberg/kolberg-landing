@@ -457,7 +457,7 @@
     ]
   },
   {
-    "description": "The /inquiry route every Lets talk button opens: header and footer linking back home, with InquirySection between them.",
+    "description": "The /inquiry route every Let's talk button opens: header and footer linking back home, with InquirySection between them.",
     "filePath": "app/inquiry/page.tsx",
     "name": "InquiryPage",
     "scenarios": [
