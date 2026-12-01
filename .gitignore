@@ -12,6 +12,7 @@
 .codeyam/secrets.json
 .codeyam/setup-connections.json
 .codeyam/session-token
+.codeyam/session-token.retired
 .codeyam/agent-home/
 core
 !core/
@@ -90,6 +91,8 @@ blob-report/
 .codeyam/state/last-advance.txt
 .codeyam/state/last-step-show.txt
 .codeyam/state/vitest-report.json
+.codeyam/state/editor-config-parse.json
+.codeyam/state/antigravity-pending-notices.json
 .codeyam/state/handoff-sections/
 .codeyam/state/gitignore-drift-rebuild.json
 .codeyam/state/handoff-said-once.json
@@ -120,6 +123,8 @@ blob-report/
 .codeyam/state/session-results-snapshot.json
 .codeyam/state/pre-commit-sync-rebase-gate.json
 .codeyam/state/hand-resolved-conflicts.json
+.codeyam/state/test-key-marks.json
+.codeyam/state/test-key-credit.jsonl
 .codeyam/state/baselines-owed.json
 .codeyam/state/plan-claim-conflict.json
 .codeyam/state/plan-conflict-acks.json
@@ -143,6 +148,7 @@ blob-report/
 .codeyam/state/gitignore-sync-version
 .codeyam/state/command-output/
 .codeyam/state/test-runs/
+.codeyam/state/test-results/
 .codeyam/state/relaunch-progress/
 .codeyam/state/needs-login.json
 .codeyam/state/check-in-grant.json
@@ -212,6 +218,7 @@ blob-report/
 .codeyam/state/cargo-tests-flag-advisory-shown
 .codeyam/state/external-checkouts/
 .codeyam/state/finalize-reach-credit.json
+.codeyam/state/plan-review.json
 .codeyam/test-run-marker.json
 .claude/settings.local.json
 .claude/hooks/__pycache__/
