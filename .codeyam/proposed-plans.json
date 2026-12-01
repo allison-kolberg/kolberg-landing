@@ -30,6 +30,11 @@
       "at": "2026-12-01T02:34:33.006377530+00:00",
       "feature": "Publish the KLA site on GitHub Pages",
       "notes": "Pages hosting feature committed and pushed as nseldeib (Nadia) via a one-command credential-helper override; git's default cached credential on this machine is still Dani-CodeYam (no workflow scope), so future pushes touching .github/workf…"
+    },
+    {
+      "at": "2026-12-01T04:00:35.734536275+00:00",
+      "feature": "Go-live guide: hand the site to Allison first",
+      "notes": "Doc-only cycle: DOMAIN_SETUP.md rewritten handover-first for the 2026-12-02 go-live with Allison. Reconcile, finalize and push were clean. Pushing still requires the gh-credential override (see context notes). Open user decisions: GitHub P…"
     }
   ],
   "syntheses": [
@@ -76,6 +81,19 @@
       ],
       "notes": "All 7 findings come from 2 sessions but each group (split text nodes, broken lint preset, untested build move, merge-to-main) comes from a single session with time-lost or unrated impact, so none is admitted as a theme.",
       "cycle": "Responsive on every device, ready for client handoff"
+    },
+    {
+      "at": "2026-12-01T04:00:35.734536275+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-dd080b0fa682",
+        "fnd-bf7a63a8c135",
+        "fnd-2ed548bb33f9",
+        "fnd-10dc56b1767f",
+        "fnd-7046d64b55ba"
+      ],
+      "notes": "Batch has two mechanisms (push token-scope preflight x2 blocked + 1 this session; badge repoint overriding a recorded decision x2). Not admitted as themes this pass: both fixes live in codeyam-editor source, which this project's tree does not contain, so no Smallest-fix file path could be named or verified here. Revisit from the codeyam-editor repo.",
+      "cycle": "Go-live guide: hand the site to Allison first"
     }
   ]
 }
