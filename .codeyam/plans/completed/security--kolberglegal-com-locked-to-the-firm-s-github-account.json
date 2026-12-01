@@ -1,0 +1,36 @@
+{
+  "claimStartedAt": "2026-12-01T03:23:28Z",
+  "completedAt": "2026-12-01T03:58:54Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.7",
+    "currentStep": "backend-step15",
+    "machine": "codeyam-editor-codeyam-editor-10",
+    "originId": "15b08c07-3212-449e-98ee-1f0d0e6aba0d",
+    "pid": 367181,
+    "priority": 0,
+    "selectedPlan": "security--kolberglegal-com-locked-to-the-firm-s-github-account",
+    "sessionId": "567ace06-720a-4918-8824-aa7c4b0c51b7",
+    "startedAt": "2026-12-01T03:23:28Z"
+  },
+  "createdAt": "2026-12-01T03:15:27Z",
+  "deliverables": [
+    ".gitattributes",
+    ".github/workflows/pages.yml",
+    ".gitignore",
+    "DOMAIN_SETUP.md",
+    "README.md",
+    "app/layout.tsx",
+    "next.config.ts",
+    "package.json",
+    "public/CNAME",
+    "scripts/build-app.mjs",
+    "scripts/static-export.mjs",
+    "scripts/static-export.test.ts"
+  ],
+  "journalTimestamp": "2026-12-01T03:58:54Z",
+  "mode": "backend",
+  "planFile": "completed/security--kolberglegal-com-locked-to-the-firm-s-github-account.md",
+  "slug": "security--kolberglegal-com-locked-to-the-firm-s-github-account",
+  "title": "security -- kolberglegal.com locked to the firm's GitHub account"
+}
