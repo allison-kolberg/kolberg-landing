@@ -107,14 +107,38 @@
       "imports": [],
       "name": "padIndex"
     },
+    "lib/landing/inquiry.test.ts::__file_root__": {
+      "filePath": "lib/landing/inquiry.test.ts",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/inquiry.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "lib/landing/inquiry.ts::__file_root__": {
+      "filePath": "lib/landing/inquiry.ts",
+      "importedBy": [
+        "components/landing/contact/ContactEmailAlt.tsx::ContactEmailAlt",
+        "components/landing/footer/SocialLinks.tsx::SocialLinks",
+        "components/landing/inquiry/InquiryEmbed.tsx::InquiryEmbed",
+        "components/landing/inquiry/InquiryFallback.tsx::InquiryFallback",
+        "lib/landing/inquiry.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
     "lib/landing/nav.test.ts::__file_root__": {
       "filePath": "lib/landing/nav.test.ts",
       "importedBy": [],
       "imports": [
         "lib/landing/content.ts::MOBILE_NAV",
         "lib/landing/content.ts::__file_root__",
+        "lib/landing/nav.ts::__file_root__",
         "lib/landing/nav.ts::anchorScrollBehavior",
+        "lib/landing/nav.ts::brandHref",
         "lib/landing/nav.ts::headerClassName",
+        "lib/landing/nav.ts::homeHref",
+        "lib/landing/nav.ts::homeLinks",
         "lib/landing/nav.ts::isScrollableAnchor",
         "lib/landing/nav.ts::mobileNavLinks",
         "lib/landing/nav.ts::navLinkProps"
@@ -123,7 +147,16 @@
     },
     "lib/landing/nav.ts::__file_root__": {
       "filePath": "lib/landing/nav.ts",
-      "importedBy": [],
+      "importedBy": [
+        "components/landing/Contact.tsx::Contact",
+        "components/landing/SiteHeader.tsx::SiteHeader",
+        "components/landing/difference/DifferenceHead.tsx::DifferenceHead",
+        "components/landing/footer/FooterContactColumn.tsx::FooterContactColumn",
+        "components/landing/header/MobileMenuFoot.tsx::MobileMenuFoot",
+        "components/landing/hero/HeroText.tsx::HeroText",
+        "components/landing/position/PositionColumns.tsx::PositionColumns",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
       "imports": [
         "lib/landing/content.ts::__file_root__"
       ],
@@ -138,6 +171,16 @@
       "imports": [],
       "name": "anchorScrollBehavior"
     },
+    "lib/landing/nav.ts::brandHref": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader",
+        "components/landing/footer/FooterTop.tsx::FooterTop",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "brandHref"
+    },
     "lib/landing/nav.ts::headerClassName": {
       "filePath": "lib/landing/nav.ts",
       "importedBy": [
@@ -146,6 +189,27 @@
       ],
       "imports": [],
       "name": "headerClassName"
+    },
+    "lib/landing/nav.ts::homeHref": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [
+        "lib/landing/nav.test.ts::__file_root__",
+        "lib/landing/nav.ts::homeLinks"
+      ],
+      "imports": [],
+      "name": "homeHref"
+    },
+    "lib/landing/nav.ts::homeLinks": {
+      "filePath": "lib/landing/nav.ts",
+      "importedBy": [
+        "components/landing/SiteHeader.tsx::SiteHeader",
+        "components/landing/footer/FooterTop.tsx::FooterTop",
+        "lib/landing/nav.test.ts::__file_root__"
+      ],
+      "imports": [
+        "lib/landing/nav.ts::homeHref"
+      ],
+      "name": "homeLinks"
     },
     "lib/landing/nav.ts::isScrollableAnchor": {
       "filePath": "lib/landing/nav.ts",
@@ -270,6 +334,22 @@
       ],
       "imports": []
     },
+    "lib/landing/inquiry.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "lib/landing/inquiry.ts"
+      ]
+    },
+    "lib/landing/inquiry.ts": {
+      "importedBy": [
+        "components/landing/contact/ContactEmailAlt.tsx",
+        "components/landing/footer/SocialLinks.tsx",
+        "components/landing/inquiry/InquiryEmbed.tsx",
+        "components/landing/inquiry/InquiryFallback.tsx",
+        "lib/landing/inquiry.test.ts"
+      ],
+      "imports": []
+    },
     "lib/landing/nav.test.ts": {
       "importedBy": [],
       "imports": [
@@ -279,9 +359,16 @@
     },
     "lib/landing/nav.ts": {
       "importedBy": [
+        "components/landing/Contact.tsx",
         "components/landing/SiteHeader.tsx",
+        "components/landing/difference/DifferenceHead.tsx",
+        "components/landing/footer/FooterContactColumn.tsx",
+        "components/landing/footer/FooterTop.tsx",
         "components/landing/header/DesktopNav.tsx",
         "components/landing/header/MobileMenu.tsx",
+        "components/landing/header/MobileMenuFoot.tsx",
+        "components/landing/hero/HeroText.tsx",
+        "components/landing/position/PositionColumns.tsx",
         "lib/landing/content.ts",
         "lib/landing/hooks/useSmoothAnchorScroll.ts",
         "lib/landing/nav.test.ts"

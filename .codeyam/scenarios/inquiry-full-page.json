@@ -1,0 +1,16 @@
+{
+  "name": "Inquiry - Full Page",
+  "id": "af5d9b7a-a6f6-4745-a544-ab439ca5ea3d",
+  "url": "/inquiry",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T21:15:41Z"
+  },
+  "scenarioType": "application",
+  "pageFilePath": "app/inquiry/page.tsx",
+  "description": "The inquiry page every Lets talk button opens: header linking back home, the heading, Allisons live Google intake form shown whole, and the fallback line."
+}

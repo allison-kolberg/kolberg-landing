@@ -1,0 +1,15 @@
+{
+  "name": "InquiryEmbed - Default",
+  "id": "bab57f2c-6a6c-4a5d-a6c1-f0d458cd3cc8",
+  "url": "/isolated-components/InquiryEmbed?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T21:13:53Z"
+  },
+  "componentName": "InquiryEmbed",
+  "scenarioType": "component",
+  "description": "White card holding the live embedded Google intake form, with the fallback line under it."
+}

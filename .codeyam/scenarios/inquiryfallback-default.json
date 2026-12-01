@@ -1,0 +1,15 @@
+{
+  "name": "InquiryFallback - Default",
+  "id": "272de255-3cf1-4a6f-a263-da16c90920e9",
+  "url": "/isolated-components/InquiryFallback?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T21:13:58Z"
+  },
+  "componentName": "InquiryFallback",
+  "scenarioType": "component",
+  "description": "Fallback line under the form: open it in a new tab, or email info@kolberglegal.com."
+}

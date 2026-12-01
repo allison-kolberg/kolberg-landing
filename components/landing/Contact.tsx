@@ -2,8 +2,10 @@ import Monogram from "./ui/Monogram";
 import Eyebrow from "./ui/Eyebrow";
 import Button from "./ui/Button";
 import ContactHeadline from "./contact/ContactHeadline";
+import ContactEmailAlt from "./contact/ContactEmailAlt";
+import { INQUIRY_HREF } from "@/lib/landing/nav";
 
-/** Closing call to action with the mailto link. */
+/** Closing call to action: start an inquiry, or email the firm. */
 export default function Contact() {
   return (
     <section id="contact" className="closing">
@@ -13,8 +15,9 @@ export default function Contact() {
         <ContactHeadline />
         <p>Tell us about your company and what&apos;s ahead. We&apos;ll take it from there.</p>
         <div className="ctas">
-          <Button href="mailto:info@kolberglegal.com" arrow>Schedule an introductory conversation</Button>
+          <Button href={INQUIRY_HREF} arrow>Start an inquiry</Button>
         </div>
+        <ContactEmailAlt />
       </div>
     </section>
   );

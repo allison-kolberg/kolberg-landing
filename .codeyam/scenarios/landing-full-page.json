@@ -10,7 +10,6 @@
   "clock": {
     "now": "2026-11-27T22:04:34Z"
   },
-  "seed": {},
   "scenarioType": "application",
   "pageFilePath": "app/page.tsx",
   "description": "The Kolberg landing as first seen on load: header with nav and the hero (headline, CTA, signing photo). Static content, no database; full-page parity with the original HTML is checked separately."

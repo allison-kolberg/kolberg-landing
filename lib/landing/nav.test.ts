@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { headerClassName, navLinkProps, isScrollableAnchor, anchorScrollBehavior, mobileNavLinks } from "./nav";
+import { headerClassName, navLinkProps, isScrollableAnchor, anchorScrollBehavior, mobileNavLinks, INQUIRY_HREF, homeHref, homeLinks, brandHref } from "./nav";
 import { NAV, MOBILE_NAV, SHOW_TESTIMONIALS } from "./content";
 
 describe("mobileNavLinks", () => {
@@ -85,6 +85,82 @@ describe("isScrollableAnchor", () => {
   it("rejects null and undefined", () => {
     expect(isScrollableAnchor(null)).toBe(false);
     expect(isScrollableAnchor(undefined)).toBe(false);
+  });
+});
+
+describe("INQUIRY_HREF", () => {
+  // Every Let's talk call to action opens the inquiry page
+  it("points at the inquiry page", () => {
+    expect(INQUIRY_HREF).toBe("/inquiry");
+  });
+});
+
+describe("homeHref", () => {
+  // On the home page, section anchors stay in-page
+  it("keeps anchors as-is on the home page", () => {
+    expect(homeHref("#about", true)).toBe("#about");
+  });
+  // Off the home page, section anchors point back at the home page
+  it("prefixes anchors with the root off the home page", () => {
+    expect(homeHref("#about", false)).toBe("/#about");
+  });
+  // Page paths are never rewritten
+  it("leaves page paths alone", () => {
+    expect(homeHref("/inquiry", false)).toBe("/inquiry");
+    expect(homeHref("/inquiry", true)).toBe("/inquiry");
+  });
+  // External and mailto links are never rewritten
+  it("leaves external and mailto links alone", () => {
+    expect(homeHref("https://codeyam.com", false)).toBe("https://codeyam.com");
+    expect(homeHref("mailto:info@kolberglegal.com", false)).toBe("mailto:info@kolberglegal.com");
+  });
+  // A bare hash off the home page goes to the home page top
+  it("turns a bare hash into the home page off home", () => {
+    expect(homeHref("#", false)).toBe("/#");
+  });
+});
+
+describe("homeLinks", () => {
+  const links = [
+    { href: "#about", label: "About" },
+    { href: "/inquiry", label: "Inquiry" },
+  ];
+  // On the home page the list is unchanged
+  it("returns equal links on the home page", () => {
+    expect(homeLinks(links, true)).toEqual(links);
+  });
+  // Off the home page only anchors are rewritten, labels kept
+  it("rewrites anchors and keeps labels off the home page", () => {
+    expect(homeLinks(links, false)).toEqual([
+      { href: "/#about", label: "About" },
+      { href: "/inquiry", label: "Inquiry" },
+    ]);
+  });
+  // The input list is not mutated
+  it("does not mutate the input", () => {
+    homeLinks(links, false);
+    expect(links[0].href).toBe("#about");
+  });
+  // An empty list stays empty
+  it("handles an empty list", () => {
+    expect(homeLinks([], false)).toEqual([]);
+  });
+  // The real nav keeps its length and labels off the home page
+  it("maps the real nav off the home page", () => {
+    const out = homeLinks(NAV, false);
+    expect(out.map((l) => l.label)).toEqual(NAV.map((l) => l.label));
+    expect(out.every((l) => !l.href.startsWith("#"))).toBe(true);
+  });
+});
+
+describe("brandHref", () => {
+  // On the home page the wordmark scrolls back to the top
+  it("is the top anchor on the home page", () => {
+    expect(brandHref(true)).toBe("#top");
+  });
+  // Elsewhere the wordmark goes to the home page
+  it("is the root off the home page", () => {
+    expect(brandHref(false)).toBe("/");
   });
 });
 

@@ -33,10 +33,12 @@
         "app/page.tsx::Home"
       ],
       "imports": [
+        "components/landing/contact/ContactEmailAlt.tsx::ContactEmailAlt",
         "components/landing/contact/ContactHeadline.tsx::ContactHeadline",
         "components/landing/ui/Button.tsx::Button",
         "components/landing/ui/Eyebrow.tsx::Eyebrow",
-        "components/landing/ui/Monogram.tsx::Monogram"
+        "components/landing/ui/Monogram.tsx::Monogram",
+        "lib/landing/nav.ts::__file_root__"
       ],
       "name": "Contact"
     },
@@ -88,6 +90,7 @@
     "components/landing/LandingMain.tsx::LandingMain": {
       "filePath": "components/landing/LandingMain.tsx",
       "importedBy": [
+        "app/inquiry/page.tsx::InquiryPage",
         "app/page.tsx::Home"
       ],
       "imports": [],
@@ -130,6 +133,7 @@
     "components/landing/SiteFooter.tsx::SiteFooter": {
       "filePath": "components/landing/SiteFooter.tsx",
       "importedBy": [
+        "app/inquiry/page.tsx::InquiryPage",
         "app/page.tsx::Home"
       ],
       "imports": [
@@ -144,6 +148,7 @@
     "components/landing/SiteHeader.tsx::SiteHeader": {
       "filePath": "components/landing/SiteHeader.tsx",
       "importedBy": [
+        "app/inquiry/page.tsx::InquiryPage",
         "app/page.tsx::Home"
       ],
       "imports": [
@@ -157,7 +162,10 @@
         "lib/landing/hooks/useActiveSection.ts::useActiveSection",
         "lib/landing/hooks/useMobileMenu.ts::useMobileMenu",
         "lib/landing/hooks/useScrolledPast.ts::useScrolledPast",
-        "lib/landing/nav.ts::headerClassName"
+        "lib/landing/nav.ts::__file_root__",
+        "lib/landing/nav.ts::brandHref",
+        "lib/landing/nav.ts::headerClassName",
+        "lib/landing/nav.ts::homeLinks"
       ],
       "name": "SiteHeader"
     },
@@ -216,7 +224,9 @@
         "components/landing/ui/Monogram.tsx",
         "components/landing/ui/Eyebrow.tsx",
         "components/landing/ui/Button.tsx",
-        "components/landing/contact/ContactHeadline.tsx"
+        "components/landing/contact/ContactHeadline.tsx",
+        "components/landing/contact/ContactEmailAlt.tsx",
+        "lib/landing/nav.ts"
       ]
     },
     "components/landing/Credentials.tsx": {
@@ -253,6 +263,7 @@
     },
     "components/landing/LandingMain.tsx": {
       "importedBy": [
+        "app/inquiry/page.tsx",
         "app/page.tsx"
       ],
       "imports": []
@@ -286,6 +297,7 @@
     },
     "components/landing/SiteFooter.tsx": {
       "importedBy": [
+        "app/inquiry/page.tsx",
         "app/page.tsx"
       ],
       "imports": [
@@ -298,6 +310,7 @@
     },
     "components/landing/SiteHeader.tsx": {
       "importedBy": [
+        "app/inquiry/page.tsx",
         "app/page.tsx"
       ],
       "imports": [

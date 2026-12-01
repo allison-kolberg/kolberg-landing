@@ -1,6 +1,51 @@
 {
   "tests": [
     {
+      "description": "The embed uses Google's embeddable view",
+      "file": "lib/landing/inquiry.test.ts",
+      "format": "vitest",
+      "key": "INQUIRY_FORM_EMBED › is the embedded Google Forms view",
+      "line": 23,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every Let's talk call to action opens the inquiry page",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "INQUIRY_HREF › points at the inquiry page",
+      "line": 93,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The email link addresses the firm's inbox",
+      "file": "lib/landing/inquiry.test.ts",
+      "format": "vitest",
+      "key": "INQUIRY_MAILTO › addresses the firm email",
+      "line": 6,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The subject line is pre-filled and URL-encoded",
+      "file": "lib/landing/inquiry.test.ts",
+      "format": "vitest",
+      "key": "INQUIRY_MAILTO › pre-fills the encoded subject",
+      "line": 10,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The encoded subject decodes back to the original",
+      "file": "lib/landing/inquiry.test.ts",
+      "format": "vitest",
+      "key": "INQUIRY_MAILTO › round-trips the subject",
+      "line": 15,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
       "description": "A slice boundary belongs to the following slice",
       "file": "lib/landing/scrollMath.test.ts",
       "format": "vitest",
@@ -113,7 +158,7 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "anchorScrollBehavior › is auto with reduced motion",
-      "line": 93,
+      "line": 169,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
       "runner": "tests"
     },
@@ -122,8 +167,26 @@
       "file": "lib/landing/nav.test.ts",
       "format": "vitest",
       "key": "anchorScrollBehavior › is smooth otherwise",
-      "line": 97,
+      "line": 173,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Elsewhere the wordmark goes to the home page",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "brandHref › is the root off the home page",
+      "line": 162,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "On the home page the wordmark scrolls back to the top",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "brandHref › is the top anchor on the home page",
+      "line": 158,
+      "registeredAt": "2026-12-01T21:11:54Z",
       "runner": "tests"
     },
     {
@@ -160,6 +223,96 @@
       "key": "headerClassName › is undefined when neither solid nor open",
       "line": 38,
       "registeredAt": "2026-11-27T21:51:59.358692912+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "On the home page, section anchors stay in-page",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeHref › keeps anchors as-is on the home page",
+      "line": 100,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "External and mailto links are never rewritten",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeHref › leaves external and mailto links alone",
+      "line": 113,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Page paths are never rewritten",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeHref › leaves page paths alone",
+      "line": 108,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Off the home page, section anchors point back at the home page",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeHref › prefixes anchors with the root off the home page",
+      "line": 104,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A bare hash off the home page goes to the home page top",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeHref › turns a bare hash into the home page off home",
+      "line": 118,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The input list is not mutated",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeLinks › does not mutate the input",
+      "line": 140,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An empty list stays empty",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeLinks › handles an empty list",
+      "line": 145,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The real nav keeps its length and labels off the home page",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeLinks › maps the real nav off the home page",
+      "line": 149,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "On the home page the list is unchanged",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeLinks › returns equal links on the home page",
+      "line": 129,
+      "registeredAt": "2026-12-01T21:11:54Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Off the home page only anchors are rewritten, labels kept",
+      "file": "lib/landing/nav.test.ts",
+      "format": "vitest",
+      "key": "homeLinks › rewrites anchors and keeps labels off the home page",
+      "line": 133,
+      "registeredAt": "2026-12-01T21:11:54Z",
       "runner": "tests"
     },
     {

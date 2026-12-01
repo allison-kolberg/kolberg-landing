@@ -4,12 +4,12 @@ import FooterBottom from "./footer/FooterBottom";
 import FooterLegal from "./footer/FooterLegal";
 import GiantWordmark from "./footer/GiantWordmark";
 
-/** Footer: brand, link columns, legal disclaimers, giant wordmark. */
-export default function SiteFooter() {
+/** Footer: brand, link columns, legal disclaimers, giant wordmark. Off the home page, links point back at it. */
+export default function SiteFooter({ onHome = true }: { onHome?: boolean }) {
   return (
     <footer>
       <div className="wrap">
-        <FooterTop />
+        <FooterTop onHome={onHome} />
         <FooterBottom />
         <FooterLegal notices={LEGAL_NOTICES} />
       </div>

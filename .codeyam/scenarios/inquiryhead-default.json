@@ -1,0 +1,16 @@
+{
+  "name": "InquiryHead - Default",
+  "id": "7176c585-00eb-402d-8a8d-f76f5345ff60",
+  "url": "/isolated-components/InquiryHead?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T21:13:44Z"
+  },
+  "componentName": "InquiryHead",
+  "scenarioType": "component",
+  "description": "Inquiry page intro: Let us talk kicker and the heading Tell us a little about what you are looking for."
+}

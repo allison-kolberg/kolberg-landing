@@ -9,7 +9,6 @@
   "clock": {
     "now": "2026-11-27T22:05:30Z"
   },
-  "seed": {},
   "scenarioType": "application",
   "pageFilePath": "app/layout.tsx",
   "description": "The full landing at laptop width, showing the root layout shell: Manrope via Google Fonts (data-font=manrope) and the global stylesheet."

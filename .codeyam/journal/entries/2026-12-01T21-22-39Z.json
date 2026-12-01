@@ -1,0 +1,483 @@
+{
+  "timestamp": "2026-12-01T21:22:39Z",
+  "title": "Inquiry page with Allison's live intake form, and every Let's talk button pointed at it",
+  "type": "feature",
+  "userRequest": "## Summary\n\nAdd an `/inquiry` page that embeds Allison's live Google Form, \"Informational Intake Form for KLA\", inside the site's design, and point every \"Let's talk\" call to action on the site at it. Inquiries land in her Google Forms responses and linked Sheet with no change to her workflow, and any edit she makes to the form shows up on the page automatically. Every email link on the site pre-fills the subject \"Request for information about KLA\".\n\nAllison published the Google Form on Dec 1: responder link `https://forms.gle/ktt6DmYh7vxgn1nc6`, which resolves to published id `1FAIpQLSd-PgTjUBFI4ysSl5wHkK2wFf_Cc6W2Qtm7Zx2wdAmwYy3N-A`. The form needs no Google sign-in. The page embeds `https://docs.google.com/forms/d/e/1FAIpQLSd-PgTjUBFI4ysSl5wHkK2wFf_Cc6W2Qtm7Zx2wdAmwYy3N-A/viewform?embedded=true`.\n\n**Revised during the build (Dec 1, at the user's request):** the plan first called for a native multi-step form that posted to the Google Form. A prototype of it was built, then replaced with an embed of the live form, because the user wants the page to show her actual form. The plan's title keeps its original wording.\n\n## Key Decisions\n\n- **Embed the live Google Form (user's choice, Dec 1).** The page shows Allison's actual form in an iframe inside a white card on the site's dark-to-cream page band. Google's styling comes with it and all questions show at once (Google Forms applies its own section rules). In exchange, any edit she makes to the form appears with no site change, and responses stay in her Google account. The site stays fully static, which GitHub Pages requires.\n- **A fixed frame height sized to the form.** Google's embed can't report its height to the page, so the frame is sized to show the whole form without an inner scrollbar: 3600px on desktop, 4900px on phones. If Allison adds or removes questions, adjust these in `app/globals.css`.\n- **A fallback under the form.** \"Trouble seeing the form? Open it in a new tab\" (the `forms.gle` link) \"or email info@kolberglegal.com\".\n- **On `/inquiry`, the header and footer link back to the home page.** They use in-page anchors (`#about`), which only work on the home page, so off the home page they become `/#about` and the logo links to `/`.\n- **Every \"Let's talk\" goes to `/inquiry`:** the header and mobile-menu buttons, the hero, \"Let's start a conversation\", the middle \"Let's talk\", the closing section (now \"Start an inquiry\", with \"or email info@kolberglegal.com\" below it) and the footer's Let's talk link.\n- **Email links pre-fill a subject.** Every `mailto:` on the site uses `?subject=Request for information about KLA`, from one shared constant.\n\n## The live form's questions (read Dec 1 from the published form, for reference)\n\nThe embed shows these as Google renders them; the site doesn't need the entry ids any more. In form order. Since Nov 30 Allison removed Phone Number and three entity questions (officers/directors, 10% owners, predecessor entities), made the matter description required and moved it up, and shortened the organization question to \"your role\". No acknowledgment checkbox was added; the notice is text only.\n\n| Question | Entry | Type |\n| --- | --- | --- |\n| Name (required) | 663091075 | short |\n| Email Address (required) | 1403665312 | short |\n| Please provide a brief description of your matter. (required) | 727120687 | paragraph |\n| Company Legal Name | 828134714 | short |\n| Entities Affiliated with the Company (if any). Help text: \"Please list all affiliated entities to ensure a complete conflicts screening.\" | 508675649 | paragraph |\n| How did you find us? | 1550683004 | choice: Website, Networking event, LinkedIn, Referral, Other (`__other_option__` + `entry.1550683004.other_option_response`) |\n| If referred, who referred you? | 1243921405 | short |\n| Are you a current, prospective, or past client? | 229473780 | choice: Current client, Prospective client, Past client |\n| *Section: For Prospective Clients* | | |\n| Full legal name and all former, maiden, alias, and DBA names | 1682553505 | paragraph |\n| Mailing address | 2031147734 | paragraph |\n| Is the client an individual, entity, or fiduciary? | 946566813 | choice: Individual, Entity, Fiduciary: estate, Fiduciary: trust, Fiduciary: guardian |\n| If the client is a trust, please state the beneficiary. | 1773433645 | short |\n| If the client is an organization, please provide your role. | 970096033 | short |\n| *Section: For Prospective Clients who are Entities* | | |\n| List any parent companies, subsidiaries, and affiliates | 833232695 | paragraph |\n\n## Implementation\n\n### 1. Form links and email link\n\n**New file**: `lib/landing/inquiry.ts` (new). Constants only: the live form's share link and embed URL, the firm's email, the subject line, and the `mailto:` link built from them.\n\n**File**: `lib/landing/nav.ts`. Adds `INQUIRY_HREF` (`/inquiry`) and `homeHref(href, onHome)`, which turns `#about` into `/#about` off the home page. Tests go in the existing `lib/landing/nav.test.ts` (`homeHref`), plus a test for the `mailto:` link (subject encoded, address right).\n\n### 2. The embed\n\n**New file**: `components/landing/inquiry/InquiryEmbed.tsx` (new). The iframe (titled for screen readers, lazy-loaded) in a white card, with the new-tab and email fallback line under it. Styles in `app/globals.css`.\n\n### 3. The page\n\n**New file**: `app/inquiry/page.tsx` (new). The page title and metadata (\"Start an inquiry | Kolberg Law & Advisory\"), the header and footer in their home-linking form (`onHome={false}`), an intro with `Eyebrow` (\"Let's talk\") and `SectionTitle` (\"Tell us a little about what you're looking for.\"), then `InquiryEmbed`. Fully static, so it's compatible with `output: 'export'`.\n\n### 4. Calls to action and email links\n\n- `SiteHeader`, `SiteFooter` / `FooterTop`, `BrandLink`: an `onHome` prop (default true) or `href` prop for the home-linking form.\n- `/inquiry` for \"Let's talk\" everywhere: `SiteHeader`, `MobileMenuFoot`, `HeroText`, `DifferenceHead`, `PositionColumns`, `Contact` (\"Start an inquiry\", plus \"or email …\"), `FooterContactColumn`.\n- `INQUIRY_MAILTO` in `Contact`, `InquiryEmbed` and `SocialLinks`.\n\n## Reused existing code\n\n- `Button` from `components/landing/ui/Button.tsx` (glossary entry: `Button`), `Eyebrow` (`components/landing/ui/Eyebrow.tsx`), `SectionTitle` (`components/landing/ui/SectionTitle.tsx`), `Monogram` (`components/landing/ui/Monogram.tsx`)\n- `SiteHeader` (`components/landing/SiteHeader.tsx`) and `SiteFooter` (`components/landing/SiteFooter.tsx`) for page chrome; `Contact` (`components/landing/Contact.tsx`) for the CTA change\n- `lib/landing/nav.ts`, the existing home for link helpers, extended with `INQUIRY_HREF` and `homeHref`\n- `LandingMain` for the page's `<main>`; design tokens and `.btn` styles in `app/globals.css`\n- Existing-implementation survey: no form, inquiry route or embed exists in the repo today (the only contact path was the mailto link), so nothing equivalent is being duplicated.\n\n## Scenarios to Demonstrate\n\n- The `/inquiry` page: the heading, then Allison's live form shown whole, with the fallback line under it (Desktop and Mobile)\n- Clicking \"Start an inquiry\" on the home page lands on `/inquiry`\n- The home page closing section shows \"Start an inquiry\" plus the email link with its pre-filled subject",
+  "description": "Added a /inquiry page that embeds Allison's live Google intake form (with an open-in-new-tab and email fallback), and pointed every Let's talk / Start an inquiry call to action on the site at it; every email link now pre-fills the subject Request for information about KLA. Header and footer links work from the new page via homeLinks/brandHref. Scope verdict: delivered the page, the calls to action, lib/landing/inquiry.ts and its tests; dropped the question model, the custom multi-step form component and InquiryForm.tsx because the user chose to embed the live Google Form instead (agent-recorded on the user's stated choice). Not yet checked: the full length of the embedded form on phones. Follow-up: point the README Codespaces and clone links at allison-kolberg now that the repo moved.\n\nHollow-work findings open at review (1):\n  - app/inquiry/page.tsx:13 — new public function `InquiryPage` is called by no test\n    → write a test that calls the function",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/dependency-graph/index.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/.claude%2Fskills%2Freview-session%2Fscripts.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fcontact.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fdifference.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Ffooter.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fheader.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fhero.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fposition.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fui.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/lib%2Flanding.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/scripts.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterTop.render.tsx",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/FooterTop.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/SiteHeader.render.tsx",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/SiteHeader.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/completed/ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/plans/ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form.md",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/project-deliverables.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/landing-full-page.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/landing-mobile-menu-open.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/root-layout-manrope-shell.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "app/globals.css",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/Contact.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/SiteFooter.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/SiteHeader.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/difference/DifferenceHead.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/footer/FooterContactColumn.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/footer/FooterTop.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/footer/SocialLinks.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/header/MobileMenuFoot.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/hero/HeroText.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/position/PositionColumns.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/ui/BrandLink.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/nav.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/nav.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/app%2Finquiry.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Finquiry.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ContactEmailAlt.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ContactEmailAlt.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InquiryEmbed.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InquiryEmbed.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InquiryFallback.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InquiryFallback.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InquiryHead.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InquiryHead.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InquirySection.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InquirySection.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/contactemailalt-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/app-inquiry-page-tsx.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/contact.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/inquiry-full-page.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/inquiryembed-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/inquiryfallback-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/inquiryhead-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/inquirysection-default.json",
+      "status": "added"
+    },
+    {
+      "path": "app/inquiry/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/contact/ContactEmailAlt.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/inquiry/InquiryEmbed.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/inquiry/InquiryFallback.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/inquiry/InquiryHead.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/landing/inquiry/InquirySection.tsx",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/inquiry.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/inquiry.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 88,
+    "testCache": 5
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Inquiry - Full Page",
+      "screenshotPath": "inquiry-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Full Page",
+      "screenshotPath": "landing-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Mobile Menu Open",
+      "screenshotPath": "landing-mobile-menu-open--mobile.png"
+    },
+    {
+      "name": "Root Layout - Manrope Shell",
+      "screenshotPath": "root-layout-manrope-shell--laptop.png"
+    },
+    {
+      "name": "BrandLink - Default",
+      "screenshotPath": "brandlink-default--desktop.png"
+    },
+    {
+      "name": "Compare - Default",
+      "screenshotPath": "compare-default--desktop.png"
+    },
+    {
+      "name": "Compare - TwoRows",
+      "screenshotPath": "compare-tworows--desktop.png"
+    },
+    {
+      "name": "CompareRow - Last",
+      "screenshotPath": "comparerow-last--desktop.png"
+    },
+    {
+      "name": "CompareRow - Middle",
+      "screenshotPath": "comparerow-middle--desktop.png"
+    },
+    {
+      "name": "CompareTable - SingleRow",
+      "screenshotPath": "comparetable-singlerow--desktop.png"
+    },
+    {
+      "name": "CompareTable - ThreeRows",
+      "screenshotPath": "comparetable-threerows--desktop.png"
+    },
+    {
+      "name": "Contact - Default",
+      "screenshotPath": "contact-default--desktop.png"
+    },
+    {
+      "name": "ContactEmailAlt - Default",
+      "screenshotPath": "contactemailalt-default--desktop.png"
+    },
+    {
+      "name": "Credentials - Default",
+      "screenshotPath": "credentials-default--desktop.png"
+    },
+    {
+      "name": "Credentials - ShortList",
+      "screenshotPath": "credentials-shortlist--desktop.png"
+    },
+    {
+      "name": "DesktopNav - Default",
+      "screenshotPath": "desktopnav-default--desktop.png"
+    },
+    {
+      "name": "DesktopNav - ServicesActive",
+      "screenshotPath": "desktopnav-servicesactive--desktop.png"
+    },
+    {
+      "name": "Difference - ClickLastPoint",
+      "screenshotPath": "difference-clicklastpoint--desktop.png"
+    },
+    {
+      "name": "Difference - Default",
+      "screenshotPath": "difference-default--desktop.png"
+    },
+    {
+      "name": "DifferenceHead - Default",
+      "screenshotPath": "differencehead-default--desktop.png"
+    },
+    {
+      "name": "FooterBottom - Default",
+      "screenshotPath": "footerbottom-default--desktop.png"
+    },
+    {
+      "name": "FooterContactColumn - Default",
+      "screenshotPath": "footercontactcolumn-default--desktop.png"
+    },
+    {
+      "name": "FooterLegal - ThreeNotices",
+      "screenshotPath": "footerlegal-threenotices--desktop.png"
+    },
+    {
+      "name": "FooterLinkColumn - Firm",
+      "screenshotPath": "footerlinkcolumn-firm--desktop.png"
+    },
+    {
+      "name": "FooterTop - Default",
+      "screenshotPath": "footertop-default--desktop.png"
+    },
+    {
+      "name": "Hero - Default",
+      "screenshotPath": "hero-default--desktop.png"
+    },
+    {
+      "name": "HeroText - Default",
+      "screenshotPath": "herotext-default--desktop.png"
+    },
+    {
+      "name": "InquiryEmbed - Default",
+      "screenshotPath": "inquiryembed-default--desktop.png"
+    },
+    {
+      "name": "InquiryFallback - Default",
+      "screenshotPath": "inquiryfallback-default--desktop.png"
+    },
+    {
+      "name": "InquiryHead - Default",
+      "screenshotPath": "inquiryhead-default--desktop.png"
+    },
+    {
+      "name": "InquirySection - Default",
+      "screenshotPath": "inquirysection-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - AboutActiveHover",
+      "screenshotPath": "mobilemenu-aboutactivehover--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "MobileMenuFoot - Default",
+      "screenshotPath": "mobilemenufoot-default--mobile.png"
+    },
+    {
+      "name": "Position - Default",
+      "screenshotPath": "position-default--desktop.png"
+    },
+    {
+      "name": "PositionColumns - Default",
+      "screenshotPath": "positioncolumns-default--desktop.png"
+    },
+    {
+      "name": "Services - Default",
+      "screenshotPath": "services-default--desktop.png"
+    },
+    {
+      "name": "Services - TwoServicesTwoIndustries",
+      "screenshotPath": "services-twoservicestwoindustries--desktop.png"
+    },
+    {
+      "name": "SiteFooter - Default",
+      "screenshotPath": "sitefooter-default--desktop.png"
+    },
+    {
+      "name": "SiteHeader - BurgerTap",
+      "screenshotPath": "siteheader-burgertap--mobile.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "SocialLinks - Default",
+      "screenshotPath": "sociallinks-default--desktop.png"
+    },
+    {
+      "name": "Testimonials - Default",
+      "screenshotPath": "testimonials-default--desktop.png"
+    },
+    {
+      "name": "Testimonials - RealQuotes",
+      "screenshotPath": "testimonials-realquotes--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 70,
+    "passed": 70,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 70,
+        "passed": 70
+      }
+    ]
+  }
+}

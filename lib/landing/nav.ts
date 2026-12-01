@@ -21,6 +21,24 @@ export function isScrollableAnchor(href: string | null | undefined): href is str
   return typeof href === "string" && href.startsWith("#") && href !== "#";
 }
 
+/** The inquiry page every "Let's talk" call to action opens. */
+export const INQUIRY_HREF = "/inquiry";
+
+/** An in-page anchor ("#about") as-is on the home page, or pointed back at it ("/#about") from other pages. */
+export function homeHref(href: string, onHome: boolean): string {
+  return onHome || !href.startsWith("#") ? href : `/${href}`;
+}
+
+/** A link list with every in-page anchor pointed back at the home page when off it (see `homeHref`). */
+export function homeLinks(links: NavLink[], onHome: boolean): NavLink[] {
+  return links.map((l) => ({ ...l, href: homeHref(l.href, onHome) }));
+}
+
+/** Where the wordmark links: the top of the home page, or the home page from elsewhere. */
+export function brandHref(onHome: boolean): string {
+  return onHome ? "#top" : "/";
+}
+
 /** scrollIntoView behavior honoring prefers-reduced-motion. */
 export function anchorScrollBehavior(reduceMotion: boolean): ScrollBehavior {
   return reduceMotion ? "auto" : "smooth";

@@ -8,7 +8,8 @@
       "imports": [
         "components/landing/ui/Button.tsx::Button",
         "components/landing/ui/Eyebrow.tsx::Eyebrow",
-        "components/landing/ui/SectionTitle.tsx::SectionTitle"
+        "components/landing/ui/SectionTitle.tsx::SectionTitle",
+        "lib/landing/nav.ts::__file_root__"
       ],
       "name": "DifferenceHead"
     },
@@ -51,7 +52,8 @@
       "imports": [
         "components/landing/ui/Eyebrow.tsx",
         "components/landing/ui/SectionTitle.tsx",
-        "components/landing/ui/Button.tsx"
+        "components/landing/ui/Button.tsx",
+        "lib/landing/nav.ts"
       ]
     },
     "components/landing/difference/DifferencePanel.tsx": {

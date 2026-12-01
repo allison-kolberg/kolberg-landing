@@ -52,7 +52,8 @@
         "components/landing/header/MobileMenu.tsx::MobileMenu"
       ],
       "imports": [
-        "components/landing/ui/Button.tsx::Button"
+        "components/landing/ui/Button.tsx::Button",
+        "lib/landing/nav.ts::__file_root__"
       ],
       "name": "MobileMenuFoot"
     }
@@ -95,6 +96,7 @@
         "components/landing/header/MobileMenu.tsx"
       ],
       "imports": [
+        "lib/landing/nav.ts",
         "components/landing/ui/Button.tsx"
       ]
     }

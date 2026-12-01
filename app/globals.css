@@ -301,6 +301,28 @@ body.menu-open { overflow: hidden; }
 /* Quiet navy monogram on the right of the closing band. */
 .closing .closing-mono { position: absolute; right: 4vw; top: 50%; transform: translateY(-50%); width: clamp(180px, 18vw, 300px); opacity: .1; pointer-events: none; }
 .closing > .wrap { position: relative; z-index: 1; }
+/* The email alternative under "Start an inquiry": quieter than the main line. */
+.closing p.closing-alt { margin-top: 20px; font-size: 17px; font-weight: 400; letter-spacing: 0; white-space: normal; }
+.closing-alt a { color: var(--navy); text-underline-offset: 3px; }
+
+/* ---------- Inquiry page ---------- */
+/* Dark band behind the fixed header and the title, then the form card on cream. */
+.inquiry { background: linear-gradient(var(--black) 0, var(--black) 440px, var(--cream) 440px); padding: 170px 0 220px; position: relative; z-index: 1; }
+.inquiry-head { max-width: 820px; }
+.inquiry-head .eyebrow { color: var(--coral); }
+.inquiry-head h2 { color: var(--cream); font-size: clamp(34px, 4.2vw, 58px); margin-top: 20px; }
+.inquiry-head h2 span { color: rgba(244,240,232,.55); }
+.inquiry-card { background: var(--white); border-radius: 20px; padding: 24px 24px 28px; margin-top: 56px; max-width: 860px; box-shadow: 0 1px 0 var(--line), 0 24px 60px rgba(5,5,5,.08); }
+/* Google's embedded form sets its own height, so the frame is sized to show it whole without an inner scrollbar. */
+.inquiry-embed { display: block; width: 100%; height: 3600px; border: 0; }
+.inquiry-fallback { margin-top: 16px; padding: 0 8px; font-family: var(--display); font-size: 15px; line-height: 1.5; color: var(--muted); }
+.inquiry-fallback a { color: var(--navy); text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .inquiry { padding: 130px 0 160px; background: linear-gradient(var(--black) 0, var(--black) 360px, var(--cream) 360px); }
+  .inquiry-card { padding: 8px 0 20px; margin-top: 36px; border-radius: 16px; }
+  .inquiry-embed { height: 4900px; }
+  .inquiry-fallback { padding: 0 16px; }
+}
 
 /* ---------- Footer ---------- */
 footer { background: #141414; box-shadow: 0 4px 0 #141414; color: #8d8984; margin-top: -40px; padding: 170px 0 0; overflow: hidden; font-family: var(--display); font-size: 15px; }

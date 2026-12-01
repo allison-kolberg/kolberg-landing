@@ -174,6 +174,17 @@
     ]
   },
   {
+    "description": "or email line under the closing call to action, with the subject pre-filled.",
+    "filePath": "components/landing/contact/ContactEmailAlt.tsx",
+    "name": "ContactEmailAlt",
+    "scenarios": [
+      "contactemailalt-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
     "description": "Two fixed lines; neither wraps (font size is fitted to the content width).",
     "filePath": "components/landing/contact/ContactHeadline.tsx",
     "name": "ContactHeadline",
@@ -418,6 +429,61 @@
     "name": "IndustryChip",
     "scenarios": [
       "industrychip-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Allison's live Google intake form in an iframe inside a white card, with the fallback line below.",
+    "filePath": "components/landing/inquiry/InquiryEmbed.tsx",
+    "name": "InquiryEmbed",
+    "scenarios": [
+      "inquiryembed-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Line under the embedded form: open it in a new tab, or email the firm instead.",
+    "filePath": "components/landing/inquiry/InquiryFallback.tsx",
+    "name": "InquiryFallback",
+    "scenarios": [
+      "inquiryfallback-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "Inquiry page intro: Let's talk kicker and the page heading.",
+    "filePath": "components/landing/inquiry/InquiryHead.tsx",
+    "name": "InquiryHead",
+    "scenarios": [
+      "inquiryhead-default"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "The /inquiry route every Lets talk button opens: header and footer linking back home, with InquirySection between them.",
+    "filePath": "app/inquiry/page.tsx",
+    "name": "InquiryPage",
+    "scenarios": [
+      "inquiry-full-page"
+    ],
+    "tags": [
+      "kolberg-landing"
+    ]
+  },
+  {
+    "description": "The inquiry page body: intro heading, then Allison's embedded Google intake form.",
+    "filePath": "components/landing/inquiry/InquirySection.tsx",
+    "name": "InquirySection",
+    "scenarios": [
+      "inquirysection-default"
     ],
     "tags": [
       "kolberg-landing"
@@ -738,9 +804,36 @@
     "testFile": "lib/landing/nav.test.ts"
   },
   {
+    "description": "Where the wordmark links: #top on the home page, / everywhere else.",
+    "filePath": "lib/landing/nav.ts",
+    "name": "brandHref",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/nav.test.ts"
+  },
+  {
     "description": "Class attribute for the site header from solid and menu-open state; undefined when neither.",
     "filePath": "lib/landing/nav.ts",
     "name": "headerClassName",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/nav.test.ts"
+  },
+  {
+    "description": "Keeps an in-page anchor like #about as-is on the home page, or points it back at the home page as /#about from other pages; non-anchor links are untouched.",
+    "filePath": "lib/landing/nav.ts",
+    "name": "homeHref",
+    "tags": [
+      "kolberg-landing"
+    ],
+    "testFile": "lib/landing/nav.test.ts"
+  },
+  {
+    "description": "Maps a nav link list through homeHref so header and footer links work from pages other than the home page.",
+    "filePath": "lib/landing/nav.ts",
+    "name": "homeLinks",
     "tags": [
       "kolberg-landing"
     ],

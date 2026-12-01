@@ -6,7 +6,8 @@
         "components/landing/Position.tsx::Position"
       ],
       "imports": [
-        "components/landing/ui/Button.tsx::Button"
+        "components/landing/ui/Button.tsx::Button",
+        "lib/landing/nav.ts::__file_root__"
       ],
       "name": "PositionColumns"
     }
@@ -17,6 +18,7 @@
         "components/landing/Position.tsx"
       ],
       "imports": [
+        "lib/landing/nav.ts",
         "components/landing/ui/Button.tsx"
       ]
     }

@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "components/landing/inquiry/InquiryEmbed.tsx::InquiryEmbed": {
+      "filePath": "components/landing/inquiry/InquiryEmbed.tsx",
+      "importedBy": [
+        "components/landing/inquiry/InquirySection.tsx::InquirySection"
+      ],
+      "imports": [
+        "components/landing/inquiry/InquiryFallback.tsx::InquiryFallback",
+        "lib/landing/inquiry.ts::__file_root__"
+      ],
+      "name": "InquiryEmbed"
+    },
+    "components/landing/inquiry/InquiryFallback.tsx::InquiryFallback": {
+      "filePath": "components/landing/inquiry/InquiryFallback.tsx",
+      "importedBy": [
+        "components/landing/inquiry/InquiryEmbed.tsx::InquiryEmbed"
+      ],
+      "imports": [
+        "lib/landing/inquiry.ts::__file_root__"
+      ],
+      "name": "InquiryFallback"
+    },
+    "components/landing/inquiry/InquiryHead.tsx::InquiryHead": {
+      "filePath": "components/landing/inquiry/InquiryHead.tsx",
+      "importedBy": [
+        "components/landing/inquiry/InquirySection.tsx::InquirySection"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx::Eyebrow",
+        "components/landing/ui/SectionTitle.tsx::SectionTitle"
+      ],
+      "name": "InquiryHead"
+    },
+    "components/landing/inquiry/InquirySection.tsx::InquirySection": {
+      "filePath": "components/landing/inquiry/InquirySection.tsx",
+      "importedBy": [
+        "app/inquiry/page.tsx::InquiryPage"
+      ],
+      "imports": [
+        "components/landing/inquiry/InquiryEmbed.tsx::InquiryEmbed",
+        "components/landing/inquiry/InquiryHead.tsx::InquiryHead"
+      ],
+      "name": "InquirySection"
+    }
+  },
+  "files": {
+    "components/landing/inquiry/InquiryEmbed.tsx": {
+      "importedBy": [
+        "components/landing/inquiry/InquirySection.tsx"
+      ],
+      "imports": [
+        "lib/landing/inquiry.ts",
+        "components/landing/inquiry/InquiryFallback.tsx"
+      ]
+    },
+    "components/landing/inquiry/InquiryFallback.tsx": {
+      "importedBy": [
+        "components/landing/inquiry/InquiryEmbed.tsx"
+      ],
+      "imports": [
+        "lib/landing/inquiry.ts"
+      ]
+    },
+    "components/landing/inquiry/InquiryHead.tsx": {
+      "importedBy": [
+        "components/landing/inquiry/InquirySection.tsx"
+      ],
+      "imports": [
+        "components/landing/ui/Eyebrow.tsx",
+        "components/landing/ui/SectionTitle.tsx"
+      ]
+    },
+    "components/landing/inquiry/InquirySection.tsx": {
+      "importedBy": [
+        "app/inquiry/page.tsx"
+      ],
+      "imports": [
+        "components/landing/inquiry/InquiryHead.tsx",
+        "components/landing/inquiry/InquiryEmbed.tsx"
+      ]
+    }
+  }
+}

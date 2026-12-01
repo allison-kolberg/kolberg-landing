@@ -1,0 +1,15 @@
+{
+  "name": "ContactEmailAlt - Default",
+  "id": "257f0bb6-4bdd-4e61-b30f-b0c8df5c073b",
+  "url": "/isolated-components/ContactEmailAlt?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T21:14:04Z"
+  },
+  "componentName": "ContactEmailAlt",
+  "scenarioType": "component",
+  "description": "or email info@kolberglegal.com line under the closing Start an inquiry button."
+}

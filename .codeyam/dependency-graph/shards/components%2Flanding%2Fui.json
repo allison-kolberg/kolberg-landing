@@ -43,6 +43,7 @@
         "components/landing/about/AboutIntro.tsx::AboutIntro",
         "components/landing/compare/CompareIntro.tsx::CompareIntro",
         "components/landing/difference/DifferenceHead.tsx::DifferenceHead",
+        "components/landing/inquiry/InquiryHead.tsx::InquiryHead",
         "components/landing/services/ServicesIntro.tsx::ServicesIntro",
         "components/landing/testimonials/TestimonialsHead.tsx::TestimonialsHead"
       ],
@@ -66,6 +67,7 @@
         "components/landing/about/AboutIntro.tsx::AboutIntro",
         "components/landing/compare/CompareIntro.tsx::CompareIntro",
         "components/landing/difference/DifferenceHead.tsx::DifferenceHead",
+        "components/landing/inquiry/InquiryHead.tsx::InquiryHead",
         "components/landing/services/ServicesIntro.tsx::ServicesIntro",
         "components/landing/testimonials/TestimonialsHead.tsx::TestimonialsHead"
       ],
@@ -102,6 +104,7 @@
         "components/landing/about/AboutIntro.tsx",
         "components/landing/compare/CompareIntro.tsx",
         "components/landing/difference/DifferenceHead.tsx",
+        "components/landing/inquiry/InquiryHead.tsx",
         "components/landing/services/ServicesIntro.tsx",
         "components/landing/testimonials/TestimonialsHead.tsx"
       ],
@@ -121,6 +124,7 @@
         "components/landing/about/AboutIntro.tsx",
         "components/landing/compare/CompareIntro.tsx",
         "components/landing/difference/DifferenceHead.tsx",
+        "components/landing/inquiry/InquiryHead.tsx",
         "components/landing/services/ServicesIntro.tsx",
         "components/landing/testimonials/TestimonialsHead.tsx"
       ],

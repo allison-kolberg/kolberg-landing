@@ -42,7 +42,9 @@
       "importedBy": [
         "components/landing/footer/FooterTop.tsx::FooterTop"
       ],
-      "imports": [],
+      "imports": [
+        "lib/landing/nav.ts::__file_root__"
+      ],
       "name": "FooterContactColumn"
     },
     "components/landing/footer/FooterLegal.tsx::FooterLegal": {
@@ -89,7 +91,9 @@
         "components/landing/footer/FooterLinkColumn.tsx::FooterLinkColumn",
         "components/landing/ui/BrandLink.tsx::BrandLink",
         "lib/landing/content.ts::FOOTER_SERVICE_LINKS",
-        "lib/landing/content.ts::__file_root__"
+        "lib/landing/content.ts::__file_root__",
+        "lib/landing/nav.ts::brandHref",
+        "lib/landing/nav.ts::homeLinks"
       ],
       "name": "FooterTop"
     },
@@ -124,7 +128,8 @@
       ],
       "imports": [
         "components/landing/footer/EmailIcon.tsx::EmailIcon",
-        "components/landing/footer/LinkedInIcon.tsx::LinkedInIcon"
+        "components/landing/footer/LinkedInIcon.tsx::LinkedInIcon",
+        "lib/landing/inquiry.ts::__file_root__"
       ],
       "name": "SocialLinks"
     }
@@ -163,7 +168,9 @@
       "importedBy": [
         "components/landing/footer/FooterTop.tsx"
       ],
-      "imports": []
+      "imports": [
+        "lib/landing/nav.ts"
+      ]
     },
     "components/landing/footer/FooterLegal.tsx": {
       "importedBy": [
@@ -194,6 +201,7 @@
       ],
       "imports": [
         "lib/landing/content.ts",
+        "lib/landing/nav.ts",
         "components/landing/ui/BrandLink.tsx",
         "components/landing/footer/FooterLinkColumn.tsx",
         "components/landing/footer/FooterContactColumn.tsx"
@@ -223,7 +231,8 @@
       ],
       "imports": [
         "components/landing/footer/LinkedInIcon.tsx",
-        "components/landing/footer/EmailIcon.tsx"
+        "components/landing/footer/EmailIcon.tsx",
+        "lib/landing/inquiry.ts"
       ]
     }
   }

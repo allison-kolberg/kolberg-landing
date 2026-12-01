@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "app/inquiry/page.tsx::InquiryPage": {
+      "filePath": "app/inquiry/page.tsx",
+      "importedBy": [],
+      "imports": [
+        "components/landing/LandingMain.tsx::LandingMain",
+        "components/landing/SiteFooter.tsx::SiteFooter",
+        "components/landing/SiteHeader.tsx::SiteHeader",
+        "components/landing/inquiry/InquirySection.tsx::InquirySection"
+      ],
+      "name": "InquiryPage"
+    }
+  },
+  "files": {
+    "app/inquiry/page.tsx": {
+      "importedBy": [],
+      "imports": [
+        "components/landing/SiteHeader.tsx",
+        "components/landing/SiteFooter.tsx",
+        "components/landing/LandingMain.tsx",
+        "components/landing/inquiry/InquirySection.tsx"
+      ]
+    }
+  }
+}

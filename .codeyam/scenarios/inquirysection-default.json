@@ -1,0 +1,16 @@
+{
+  "name": "InquirySection - Default",
+  "id": "300174fa-194b-48a6-8d71-00f20f41a73c",
+  "url": "/isolated-components/InquirySection?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T21:13:34Z"
+  },
+  "componentName": "InquirySection",
+  "scenarioType": "component",
+  "description": "The inquiry page body: heading over the live embedded Google intake form and its fallback line."
+}

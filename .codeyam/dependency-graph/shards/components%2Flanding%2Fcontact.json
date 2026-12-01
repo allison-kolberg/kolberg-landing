@@ -1,5 +1,15 @@
 {
   "entities": {
+    "components/landing/contact/ContactEmailAlt.tsx::ContactEmailAlt": {
+      "filePath": "components/landing/contact/ContactEmailAlt.tsx",
+      "importedBy": [
+        "components/landing/Contact.tsx::Contact"
+      ],
+      "imports": [
+        "lib/landing/inquiry.ts::__file_root__"
+      ],
+      "name": "ContactEmailAlt"
+    },
     "components/landing/contact/ContactHeadline.tsx::ContactHeadline": {
       "filePath": "components/landing/contact/ContactHeadline.tsx",
       "importedBy": [
@@ -10,6 +20,14 @@
     }
   },
   "files": {
+    "components/landing/contact/ContactEmailAlt.tsx": {
+      "importedBy": [
+        "components/landing/Contact.tsx"
+      ],
+      "imports": [
+        "lib/landing/inquiry.ts"
+      ]
+    },
     "components/landing/contact/ContactHeadline.tsx": {
       "importedBy": [
         "components/landing/Contact.tsx"
