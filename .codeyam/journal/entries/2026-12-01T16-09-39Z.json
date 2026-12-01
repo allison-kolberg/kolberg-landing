@@ -1,0 +1,113 @@
+{
+  "timestamp": "2026-12-01T16:09:39Z",
+  "title": "security -- Unused database tooling removed from the project",
+  "type": "feature",
+  "userRequest": "## Summary\n\nRemove the unused database tooling (Prisma, better-sqlite3 and the SQLite scaffold) so the project stops carrying a vulnerable library it never uses.\n\n**Severity: Low** (from the 2026-12-01 security review). `prisma` / `@prisma/config` depend on a vulnerable version of `effect` (regular-expression denial of service). No page imports the database. `app/lib/prisma.ts` is referenced by nothing in `app/` or `components/`, and the site is published as static files. Exposure is limited to running the Prisma CLI on a developer machine, so the impact is availability only, locally.\n\n## Key Decisions\n\n- **Remove rather than upgrade.** `npm audit`'s suggested \"fix\" is a downgrade to Prisma 6.12, and the site has no data model. Removal leaves less to maintain.\n- **Guard the editor's capture pipeline first.** The project was scaffolded as \"Next.js + Prisma + SQLite\", and the CodeYam editor's capture sandbox (`.codeyam/tmp/db-sandbox/capture.db`) and stack config reference a database. Before deleting anything, confirm with `codeyam-editor editor config-show` / `stack.json` what the editor expects. If the editor needs a DB adapter, switch the stack declaration to a no-database static-site profile as part of this plan, or fall back to keeping Prisma and upgrading it once a release with a patched `effect` exists.\n- The queued inquiry-page plan submits to a Google Form and needs no database, so it does not block this.\n\n## Implementation\n\n1. Confirm nothing imports `app/lib/prisma.ts`, `app/lib/loadEnv.ts` or `@prisma/client` (grep `app/`, `components/`, `lib/`, `scripts/`).\n2. Remove the dependencies `prisma`, `@prisma/client`, `@prisma/adapter-better-sqlite3`, `better-sqlite3` and `@types/better-sqlite3`.\n3. Remove the `db:*` scripts and change `build` from `prisma generate && node scripts/build-app.mjs` to `node scripts/build-app.mjs`.\n4. Delete `prisma/`, `prisma.config.ts` and `app/lib/prisma.ts` (plus `app/lib/loadEnv.ts` if it is only used by Prisma), and drop `serverExternalPackages: ['better-sqlite3']` from `next.config.ts`.\n5. Update `.env` (drop `DATABASE_URL` or the whole file) and the docs that describe the database (`DATABASE.md`, the README's database section). Mark `AUTH_PATTERNS.md` / `AUTH_UPGRADE.md` as not applicable, or remove them if they only cover the database scaffold.\n6. Update the CodeYam stack declaration if step 0 showed it depends on the database.\n7. Run `npm run build`, `npm run build:pages`, the full test suite and a scenario recapture. Every screenshot must be unchanged.\n\n## Reused existing code\n\n- `scripts/build-app.mjs` and `scripts/static-export.mjs` stay as they are. Only the `prisma generate` prefix goes.\n\n## Scenarios to Demonstrate\n\nNo visual change. Every existing scenario recaptures pixel-identical, and `npm audit` no longer lists `prisma`, `@prisma/config` or `effect`.",
+  "description": "Removed the unused database tooling (prisma, @prisma/client, @prisma/adapter-better-sqlite3, better-sqlite3, @types/better-sqlite3) plus the Prisma schema, seed script, prisma.config.ts, app/lib/prisma.ts and the template-only DATABASE.md, AUTH_PATTERNS.md, AUTH_UPGRADE.md and FEATURE_PATTERNS.md, so their known vulnerabilities no longer ship. setup/build scripts no longer call prisma; db:* scripts removed; DATABASE_URL dropped from .env; codespace setup no longer rebuilds better-sqlite3 or seeds a database; README and config comments updated. dotenv kept (test config loads .env). No app logic changed; the site builds and renders as before. Scope verdict: this cycle adds no project deliverables and defers none -- it is a security hardening change outside the deliverables list. The existing Vercel publish deliverable remains deferred by the user (unchanged by this cycle). Follow-up noted: a pre-existing cross-spawn advisory via eslint (Windows-only) is out of scope here.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/dependency-graph/index.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/%root.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/app%2Flib.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/prisma.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/security--unused-database-tooling-removed-from-the-project.md\t.codeyam/plans/completed/security--unused-database-tooling-removed-from-the-project.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/stack.json",
+      "status": "modified"
+    },
+    {
+      "path": ".devcontainer/project-setup.sh",
+      "status": "modified"
+    },
+    {
+      "path": ".env",
+      "status": "modified"
+    },
+    {
+      "path": "AUTH_PATTERNS.md",
+      "status": "deleted"
+    },
+    {
+      "path": "AUTH_UPGRADE.md",
+      "status": "deleted"
+    },
+    {
+      "path": "DATABASE.md",
+      "status": "deleted"
+    },
+    {
+      "path": "FEATURE_PATTERNS.md",
+      "status": "deleted"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/lib/loadEnv.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/lib/prisma.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "next.config.ts",
+      "status": "modified"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "modified"
+    },
+    {
+      "path": "package.json",
+      "status": "modified"
+    },
+    {
+      "path": "prisma.config.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "status": "deleted"
+    },
+    {
+      "path": "prisma/seed.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "vitest.config.ts",
+      "status": "modified"
+    }
+  ],
+  "testResults": {
+    "total": 53,
+    "passed": 53,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 53,
+        "passed": 53
+      }
+    ]
+  }
+}

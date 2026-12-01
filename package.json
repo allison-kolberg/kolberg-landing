@@ -4,31 +4,23 @@
   "private": true,
   "scripts": {
     "postinstall": "[ -n \"$VERCEL\" ] || [ -n \"$CI\" ] || playwright install chromium",
-    "setup": "npm install && npm run db:push && npm run db:seed",
+    "setup": "npm install",
     "dev": "next dev --turbopack -H 127.0.0.1",
-    "build": "prisma generate && node scripts/build-app.mjs",
+    "build": "node scripts/build-app.mjs",
     "build:pages": "STATIC_EXPORT=1 npm run build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "db:push": "npx prisma db push && npx prisma generate",
-    "db:seed": "npx tsx prisma/seed.ts",
-    "db:reset": "rm -f dev.db && npm run db:push && npx tsx prisma/seed.ts"
+    "test:watch": "vitest"
   },
   "dependencies": {
-    "@prisma/adapter-better-sqlite3": "^7.4.1",
-    "@prisma/client": "^7.4.1",
-    "better-sqlite3": "^12.6.2",
     "dotenv": "^17.2.0",
     "next": "^16.1.7",
-    "prisma": "^7.4.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^22.20.7",
     "@types/react": "^19",
     "@types/react-dom": "^19",

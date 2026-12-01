@@ -1,11 +1,10 @@
 // Dotenv loader for entry points that run OUTSIDE Next.js.
 //
 // Import this for its side effect — before anything that reads
-// `process.env` — from any standalone entry point (Prisma config, seed
-// scripts, the test runner config):
+// `process.env` — from any standalone entry point (scripts, the test runner
+// config):
 //
 //   import './app/lib/loadEnv';   // from the project root
-//   import '../app/lib/loadEnv';  // from prisma/
 //
 // ---------------------------------------------------------------------------
 // Why this file exists
@@ -19,9 +18,9 @@
 // file in this template where a real secret can live uncommitted.
 //
 // The result, without this loader, is a maximally confusing split brain: the
-// dev server serves HTTP 200 against the database while `npm run db:seed`,
-// `npm run db:check`, and `npx prisma migrate` all insist `DATABASE_URL is
-// not set`. The app works; every standalone entry point is blind.
+// dev server sees a value from `.env.local` while every standalone entry
+// point insists it is not set. The app works; every standalone entry point
+// is blind.
 //
 // So: one loader module, imported by every non-Next.js entry point. Adding a
 // new entry point means adding one import, not re-deciding how env loading

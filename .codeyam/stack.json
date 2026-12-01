@@ -13,9 +13,7 @@
     "routing": "verified"
   },
   "commands": {
-    "dbPush": "npm run db:push",
     "dev": "npm run dev",
-    "seedAdapter": "npx tsx .codeyam/seed-adapter.ts",
     "setup": "npm run setup",
     "test": "npx vitest run"
   },
@@ -40,37 +38,8 @@
       "form"
     ]
   },
-  "data": {
-    "database": {
-      "type": "sqlite",
-      "url": "file:./dev.db"
-    },
-    "importStatement": "import { prisma } from '@/app/lib/prisma'",
-    "schemaFile": "prisma/schema.prisma",
-    "seedAdapterType": "prisma-sqlite",
-    "type": "prisma"
-  },
   "defaultScreenSize": "Desktop",
   "devServerRepair": [
-    {
-      "command": "npm rebuild better-sqlite3",
-      "label": "rebuild native modules (ABI mismatch)",
-      "match": [
-        "ERR_DLOPEN_FAILED",
-        "NODE_MODULE_VERSION",
-        "did not self-register"
-      ],
-      "restartsApp": true
-    },
-    {
-      "commandRef": "dbPush",
-      "label": "regenerate Prisma client",
-      "match": [
-        "Cannot find module '.prisma/client",
-        "Failed to load external module @prisma/client"
-      ],
-      "restartsApp": true
-    },
     {
       "guidance": "Next.js is refusing the preview origin's requests for its own dev resources, so the page loads with status 200 and then never hydrates. Add the preview origin to `allowedDevOrigins` in next.config.js and restart the dev server — the blocked host is named in the dev server's own message above. Run `codeyam-editor editor server-identity` to confirm which origin the browser is actually reaching.",
       "label": "preview origin is not in next.config.js allowedDevOrigins",

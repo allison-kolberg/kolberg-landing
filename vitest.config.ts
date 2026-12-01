@@ -1,5 +1,5 @@
-// Loads the full dotenv cascade (`.env.local` wins over `.env`) so DB-backed
-// tests resolve the same credentials the running app does. The loader sets
+// Loads the full dotenv cascade (`.env.local` wins over `.env`) so tests
+// resolve the same environment the running app does. The loader sets
 // `quiet: true` — a dotenv banner on stdout would corrupt `--reporter=json`.
 import './app/lib/loadEnv';
 import { defineConfig, configDefaults } from 'vitest/config';

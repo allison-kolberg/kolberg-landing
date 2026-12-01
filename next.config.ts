@@ -2,9 +2,6 @@ import type { NextConfig } from 'next';
 import { staticExportConfig } from './scripts/static-export.mjs';
 
 const nextConfig: NextConfig = {
-  // Required: better-sqlite3 is a native module that can't be bundled
-  serverExternalPackages: ['better-sqlite3'],
-
   // Dev only — KEEP THIS LINE. CodeYam never serves the preview from the
   // origin this dev server binds: it serves it from the editor host, or from
   // a dedicated preview host. Next.js blocks cross-origin access to dev

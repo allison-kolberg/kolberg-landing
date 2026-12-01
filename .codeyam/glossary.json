@@ -783,18 +783,6 @@
     "testFile": "lib/landing/scrollMath.test.ts"
   },
   {
-    "description": "Template Prisma seed entry point; unused by the landing, which has no database.",
-    "filePath": "prisma/seed.ts",
-    "name": "main",
-    "tags": [
-      "template"
-    ],
-    "untestabilityReason": {
-      "justification": "codeyam template seed script, not used by this static landing",
-      "kind": "scaffold"
-    }
-  },
-  {
     "description": "Builds the mobile-menu links: the main nav, plus a Testimonials link only while the testimonials section is shown.",
     "filePath": "lib/landing/nav.ts",
     "name": "mobileNavLinks",
