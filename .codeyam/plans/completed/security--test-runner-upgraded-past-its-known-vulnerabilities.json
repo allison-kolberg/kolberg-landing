@@ -1,0 +1,26 @@
+{
+  "claimStartedAt": "2026-12-01T15:03:14Z",
+  "completedAt": "2026-12-01T15:28:13Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.7",
+    "currentStep": "backend-step13",
+    "machine": "codeyam-editor-codeyam-editor-10",
+    "originId": "15b08c07-3212-449e-98ee-1f0d0e6aba0d",
+    "pid": 7,
+    "priority": 0,
+    "selectedPlan": "security--test-runner-upgraded-past-its-known-vulnerabilities",
+    "sessionId": "9aa2d943-8884-422a-ba90-7e786ac2fb05",
+    "startedAt": "2026-12-01T15:03:14Z"
+  },
+  "createdAt": "2026-12-01T02:39:58Z",
+  "deliverables": [
+    "package-lock.json",
+    "package.json"
+  ],
+  "journalTimestamp": "2026-12-01T15:28:13Z",
+  "mode": "backend",
+  "planFile": "completed/security--test-runner-upgraded-past-its-known-vulnerabilities.md",
+  "slug": "security--test-runner-upgraded-past-its-known-vulnerabilities",
+  "title": "security -- Test runner upgraded past its known vulnerabilities"
+}
