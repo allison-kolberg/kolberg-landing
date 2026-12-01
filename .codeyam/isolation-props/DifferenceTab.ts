@@ -8,7 +8,7 @@ type Props = ComponentProps<typeof Component>;
 export const scenarios: Record<string, Props> = {
   "Inactive": {
     "index": 1,
-    "title": "Business-minded counsel",
+    "title": "In-house experience",
     "active": false
   },
   "Active": {
@@ -18,7 +18,7 @@ export const scenarios: Record<string, Props> = {
   },
   "ClickToActivate": {
     "index": 1,
-    "title": "Business-minded counsel",
+    "title": "In-house experience",
     "active": false
   }
 } as unknown as Record<string, Props>;

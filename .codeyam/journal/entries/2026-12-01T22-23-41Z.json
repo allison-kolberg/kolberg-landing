@@ -1,0 +1,299 @@
+{
+  "timestamp": "2026-12-01T22:23:41Z",
+  "title": "Remove the economic model Difference point (Allison copy edits)",
+  "type": "feature",
+  "userRequest": "Your turn ended at step 1 (Plan), which is not a check-in — the workflow says to keep working. Continue: run `codeyam-editor editor step 1` and carry on from there. Your carry-forward note is at .codeyam/state/context-carry.md.",
+  "description": "Applied Allison's copy edits across the landing page: the Difference section now has three points (\"In-house experience\", \"Technology as a tool\"; the economic-model point removed), updated compare rows and services #3-#5, \"What's on the menu:\" intro, About closer, and the \"Designed & built by CodeYam\" credit. The About section drops the in-house ExperienceStep block (component, scenario and screenshots deleted) and its watermark is anchored to the bottom so it no longer overlaps the map. Scope verdict: no project deliverables were added or changed by this cycle; none deferred (pre-existing deferral: Vercel publishing, superseded by GitHub Pages hosting).\n\nHollow-work findings open at review (1):\n  - app/inquiry/page.tsx:13 — new public function `InquiryPage` is called by no test\n    → write a test that calls the function",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/dependency-graph/index.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding%2Fabout.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/components%2Flanding.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferencePanel.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferenceTab.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/DifferenceTabs.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/ExperienceStep.render.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/ExperienceStep.ts",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/difference-clicklastpoint.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/differencetab-clicktoactivate.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/differencetabs-selectthird.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/experiencestep-default.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": "app/globals.css",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/About.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/about/AboutCloser.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/about/ExperienceStep.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "components/landing/footer/CodeYamCredit.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/services/ServicesIntro.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/content.ts",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/differencePoints.tsx",
+      "status": "modified"
+    }
+  ],
+  "generated": {
+    "screenshots": 84,
+    "testCache": 5
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Inquiry - Full Page",
+      "screenshotPath": "inquiry-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Full Page",
+      "screenshotPath": "landing-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Mobile Menu Open",
+      "screenshotPath": "landing-mobile-menu-open--mobile.png"
+    },
+    {
+      "name": "Root Layout - Manrope Shell",
+      "screenshotPath": "root-layout-manrope-shell--laptop.png"
+    },
+    {
+      "name": "About - Default",
+      "screenshotPath": "about-default--desktop.png"
+    },
+    {
+      "name": "AboutCloser - Default",
+      "screenshotPath": "aboutcloser-default--desktop.png"
+    },
+    {
+      "name": "CodeYamCredit - Default",
+      "screenshotPath": "codeyamcredit-default--desktop.png"
+    },
+    {
+      "name": "Compare - Default",
+      "screenshotPath": "compare-default--desktop.png"
+    },
+    {
+      "name": "Compare - TwoRows",
+      "screenshotPath": "compare-tworows--desktop.png"
+    },
+    {
+      "name": "CompareRow - Last",
+      "screenshotPath": "comparerow-last--desktop.png"
+    },
+    {
+      "name": "CompareRow - Middle",
+      "screenshotPath": "comparerow-middle--desktop.png"
+    },
+    {
+      "name": "CompareTable - SingleRow",
+      "screenshotPath": "comparetable-singlerow--desktop.png"
+    },
+    {
+      "name": "CompareTable - ThreeRows",
+      "screenshotPath": "comparetable-threerows--desktop.png"
+    },
+    {
+      "name": "Contact - Default",
+      "screenshotPath": "contact-default--desktop.png"
+    },
+    {
+      "name": "Credentials - Default",
+      "screenshotPath": "credentials-default--desktop.png"
+    },
+    {
+      "name": "Credentials - ShortList",
+      "screenshotPath": "credentials-shortlist--desktop.png"
+    },
+    {
+      "name": "DesktopNav - Default",
+      "screenshotPath": "desktopnav-default--desktop.png"
+    },
+    {
+      "name": "DesktopNav - ServicesActive",
+      "screenshotPath": "desktopnav-servicesactive--desktop.png"
+    },
+    {
+      "name": "Difference - ClickLastPoint",
+      "screenshotPath": "difference-clicklastpoint--desktop.png"
+    },
+    {
+      "name": "Difference - Default",
+      "screenshotPath": "difference-default--desktop.png"
+    },
+    {
+      "name": "DifferenceHead - Default",
+      "screenshotPath": "differencehead-default--desktop.png"
+    },
+    {
+      "name": "DifferenceTab - ClickToActivate",
+      "screenshotPath": "differencetab-clicktoactivate--desktop.png"
+    },
+    {
+      "name": "DifferenceTabs - SelectThird",
+      "screenshotPath": "differencetabs-selectthird--desktop.png"
+    },
+    {
+      "name": "FooterBottom - Default",
+      "screenshotPath": "footerbottom-default--desktop.png"
+    },
+    {
+      "name": "FooterContactColumn - Default",
+      "screenshotPath": "footercontactcolumn-default--desktop.png"
+    },
+    {
+      "name": "FooterLegal - ThreeNotices",
+      "screenshotPath": "footerlegal-threenotices--desktop.png"
+    },
+    {
+      "name": "FooterLinkColumn - Firm",
+      "screenshotPath": "footerlinkcolumn-firm--desktop.png"
+    },
+    {
+      "name": "FooterTop - Default",
+      "screenshotPath": "footertop-default--desktop.png"
+    },
+    {
+      "name": "Hero - Default",
+      "screenshotPath": "hero-default--desktop.png"
+    },
+    {
+      "name": "HeroText - Default",
+      "screenshotPath": "herotext-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - AboutActiveHover",
+      "screenshotPath": "mobilemenu-aboutactivehover--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "MobileMenuFoot - Default",
+      "screenshotPath": "mobilemenufoot-default--mobile.png"
+    },
+    {
+      "name": "Position - Default",
+      "screenshotPath": "position-default--desktop.png"
+    },
+    {
+      "name": "PositionColumns - Default",
+      "screenshotPath": "positioncolumns-default--desktop.png"
+    },
+    {
+      "name": "Services - Default",
+      "screenshotPath": "services-default--desktop.png"
+    },
+    {
+      "name": "Services - TwoServicesTwoIndustries",
+      "screenshotPath": "services-twoservicestwoindustries--desktop.png"
+    },
+    {
+      "name": "ServicesIntro - Default",
+      "screenshotPath": "servicesintro-default--desktop.png"
+    },
+    {
+      "name": "SiteFooter - Default",
+      "screenshotPath": "sitefooter-default--desktop.png"
+    },
+    {
+      "name": "SiteHeader - BurgerTap",
+      "screenshotPath": "siteheader-burgertap--mobile.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "Testimonials - Default",
+      "screenshotPath": "testimonials-default--desktop.png"
+    },
+    {
+      "name": "Testimonials - RealQuotes",
+      "screenshotPath": "testimonials-realquotes--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 31,
+        "passed": 31
+      }
+    ]
+  }
+}

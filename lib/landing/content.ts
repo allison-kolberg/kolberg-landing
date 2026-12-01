@@ -37,9 +37,9 @@ export type CompareRowData = { label: string; largeFirm: string; inHouse: string
 export const COMPARE_ROWS: CompareRowData[] = [
   { label: "Senior-level expertise", largeFirm: "Yes, often at the partner level only", inHouse: "Depends on the hire", kla: "Yes, on every matter" },
   { label: "Who does the work", largeFirm: "A team, billed in layers", inHouse: "One person", kla: "A senior attorney, supported by technology" },
-  { label: "Scales with your needs", largeFirm: "Yes, at high cost", inHouse: "No, fixed salary", kla: "Yes, up or down" },
+  { label: "Scales with your needs", largeFirm: "Yes, at high cost", inHouse: "No, fixed salary", kla: "Yes, up or down, by design" },
   { label: "Knows your business", largeFirm: "Varies", inHouse: "Yes", kla: "Yes, as an embedded partner" },
-  { label: "Overhead you pay for", largeFirm: "High", inHouse: "Salary, benefits, equity", kla: "Minimal" },
+  { label: "Overhead you pay for", largeFirm: "Pyramid model", inHouse: "Salary, benefits, equity", kla: "Minimum to support outcomes" },
 ];
 
 export type ServiceData = { title: string; body: string };
@@ -47,9 +47,9 @@ export type ServiceData = { title: string; body: string };
 export const SERVICES: ServiceData[] = [
   { title: "Fractional general counsel", body: "An embedded legal partner for your leadership team, on a flexible monthly arrangement that scales with your needs." },
   { title: "Mergers and acquisitions", body: "Buy-side and sell-side transactions, from structuring and diligence through negotiation and closing." },
-  { title: "Financings and capital raises", body: "Equity and venture financings, investor agreements and board and shareholder matters." },
-  { title: "Commercial and technology agreements", body: "SaaS, data licensing, partnership, joint venture and vendor agreements, and practical guidance on the responsible use of AI." },
-  { title: "Corporate formation and governance", body: "Entity formation, operating and shareholder agreements, board consents and corporate housekeeping that holds up in diligence." },
+  { title: "Financings and capital raises", body: "Equity and venture financings, investor agreements, SAFEs, and side letters." },
+  { title: "Agreements and advice", body: "SaaS, data licensing, joint venture and vendor agreements, and practical guidance on the responsible use of AI." },
+  { title: "Board counsel and governance", body: "Entity formation, operating and shareholder agreements, and corporate housekeeping that holds up in diligence." },
 ];
 
 export const INDUSTRIES: string[] = ["Technology", "Financial services", "Outdoor recreation", "Sports & entertainment"];

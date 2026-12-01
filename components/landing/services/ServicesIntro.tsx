@@ -7,7 +7,7 @@ export default function ServicesIntro() {
     <div className="sticky">
       <Eyebrow>What we do</Eyebrow>
       <SectionTitle lead="Big-firm brains." accent="A better way to buy them." />
-      <p>We provide full-scope transactional and corporate legal services focusing on the following areas:</p>
+      <p>What&apos;s on the menu:</p>
     </div>
   );
 }

@@ -19,14 +19,6 @@
       ],
       "name": "AboutIntro"
     },
-    "components/landing/about/ExperienceStep.tsx::ExperienceStep": {
-      "filePath": "components/landing/about/ExperienceStep.tsx",
-      "importedBy": [
-        "components/landing/About.tsx::About"
-      ],
-      "imports": [],
-      "name": "ExperienceStep"
-    },
     "components/landing/about/UsMap.tsx::UsMap": {
       "filePath": "components/landing/about/UsMap.tsx",
       "importedBy": [
@@ -51,12 +43,6 @@
         "components/landing/ui/Eyebrow.tsx",
         "components/landing/ui/SectionTitle.tsx"
       ]
-    },
-    "components/landing/about/ExperienceStep.tsx": {
-      "importedBy": [
-        "components/landing/About.tsx"
-      ],
-      "imports": []
     },
     "components/landing/about/UsMap.tsx": {
       "importedBy": [

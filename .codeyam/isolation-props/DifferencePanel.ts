@@ -8,10 +8,10 @@ type Props = ComponentProps<typeof Component>;
 export const scenarios: Record<string, Props> = {
   "Active": {
     "index": 1,
-    "title": "Business-minded counsel",
+    "title": "In-house experience",
     "body": [
       "A lawyer who only answers legal questions leaves the real work to you. KLA starts with your commercial objectives, weighs risk in the context of your business, and focuses on getting the deal done.",
-      "Its in-house experience as general counsel of a fast-growing, AI-driven company means advice that reflects how operators think."
+      "Get advice that reflects how operators act, not how lawyers think."
     ],
     "active": true
   }

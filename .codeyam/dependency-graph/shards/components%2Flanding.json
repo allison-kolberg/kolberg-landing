@@ -8,7 +8,6 @@
       "imports": [
         "components/landing/about/AboutCloser.tsx::AboutCloser",
         "components/landing/about/AboutIntro.tsx::AboutIntro",
-        "components/landing/about/ExperienceStep.tsx::ExperienceStep",
         "components/landing/about/UsMap.tsx::UsMap",
         "components/landing/ui/Monogram.tsx::Monogram"
       ],
@@ -202,7 +201,6 @@
         "components/landing/ui/Monogram.tsx",
         "components/landing/about/AboutIntro.tsx",
         "components/landing/about/UsMap.tsx",
-        "components/landing/about/ExperienceStep.tsx",
         "components/landing/about/AboutCloser.tsx"
       ]
     },

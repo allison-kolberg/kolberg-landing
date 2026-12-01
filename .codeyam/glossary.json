@@ -290,17 +290,6 @@
     ]
   },
   {
-    "description": "One step on the experience path: kicker, role, description.",
-    "filePath": "components/landing/about/ExperienceStep.tsx",
-    "name": "ExperienceStep",
-    "scenarios": [
-      "experiencestep-default"
-    ],
-    "tags": [
-      "kolberg-landing"
-    ]
-  },
-  {
     "description": "Small uppercase kicker above a section title.",
     "filePath": "components/landing/ui/Eyebrow.tsx",
     "name": "Eyebrow",

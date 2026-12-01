@@ -9,18 +9,16 @@ export const scenarios: Record<string, Props> = {
   "FirstActive": {
     "titles": [
       "Big-firm pedigree",
-      "Business-minded counsel",
-      "Technology as a competitive advantage",
-      "A fundamentally better economic model"
+      "In-house experience",
+      "Technology as a tool"
     ],
     "active": 0
   },
   "SelectThird": {
     "titles": [
       "Big-firm pedigree",
-      "Business-minded counsel",
-      "Technology as a competitive advantage",
-      "A fundamentally better economic model"
+      "In-house experience",
+      "Technology as a tool"
     ],
     "active": 0
   }

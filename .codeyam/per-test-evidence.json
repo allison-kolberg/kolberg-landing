@@ -10,8 +10,8 @@
   },
   "INQUIRY_HREF › points at the inquiry page": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -154,8 +154,8 @@
   },
   "anchorScrollBehavior › is auto with reduced motion": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -163,8 +163,8 @@
   },
   "anchorScrollBehavior › is smooth otherwise": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -172,8 +172,8 @@
   },
   "brandHref › is the root off the home page": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -181,8 +181,8 @@
   },
   "brandHref › is the top anchor on the home page": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -190,8 +190,8 @@
   },
   "headerClassName › combines solid and open": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -199,8 +199,8 @@
   },
   "headerClassName › is open when the menu is open": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -208,8 +208,8 @@
   },
   "headerClassName › is solid when scrolled": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -217,8 +217,8 @@
   },
   "headerClassName › is undefined when neither solid nor open": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -226,8 +226,8 @@
   },
   "homeHref › keeps anchors as-is on the home page": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -235,8 +235,8 @@
   },
   "homeHref › leaves external and mailto links alone": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -244,8 +244,8 @@
   },
   "homeHref › leaves page paths alone": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -253,8 +253,8 @@
   },
   "homeHref › prefixes anchors with the root off the home page": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -262,8 +262,8 @@
   },
   "homeHref › turns a bare hash into the home page off home": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -271,8 +271,8 @@
   },
   "homeLinks › does not mutate the input": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -280,8 +280,8 @@
   },
   "homeLinks › handles an empty list": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -289,8 +289,8 @@
   },
   "homeLinks › maps the real nav off the home page": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -298,8 +298,8 @@
   },
   "homeLinks › returns equal links on the home page": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -307,8 +307,8 @@
   },
   "homeLinks › rewrites anchors and keeps labels off the home page": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -316,8 +316,8 @@
   },
   "isScrollableAnchor › accepts section anchors": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -325,8 +325,8 @@
   },
   "isScrollableAnchor › rejects a bare hash": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -334,8 +334,8 @@
   },
   "isScrollableAnchor › rejects non hash links": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -343,8 +343,8 @@
   },
   "isScrollableAnchor › rejects null and undefined": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -406,8 +406,8 @@
   },
   "mobileNavLinks › appends the Testimonials link when testimonials are shown": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-28T03:18:49.372Z"
@@ -415,8 +415,8 @@
   },
   "mobileNavLinks › does not mutate the input nav": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-28T03:18:49.372Z"
@@ -424,8 +424,8 @@
   },
   "mobileNavLinks › handles an empty nav": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-28T03:18:49.372Z"
@@ -433,8 +433,8 @@
   },
   "mobileNavLinks › keeps MOBILE_NAV in step with SHOW_TESTIMONIALS": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-28T03:18:49.372Z"
@@ -442,8 +442,8 @@
   },
   "mobileNavLinks › returns the main nav when testimonials are hidden": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-28T03:18:49.372Z"
@@ -451,8 +451,8 @@
   },
   "navLinkProps › highlights nothing when the key is empty": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -460,8 +460,8 @@
   },
   "navLinkProps › leaves other links unmarked": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -469,8 +469,8 @@
   },
   "navLinkProps › marks the matching link active": {
     "file": "lib/landing/nav.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-01T22:19:13.809Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"

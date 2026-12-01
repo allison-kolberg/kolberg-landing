@@ -151,7 +151,7 @@ body.menu-open { overflow: hidden; }
 
 /* Scroll-driven: the stage sticks while the tall track scrolls past, and each quarter of
    that scroll makes the next point active (its title lights up, its text fades in). */
-.diff-track { height: 380vh; position: relative; background: var(--black); }
+.diff-track { height: 285vh; position: relative; background: var(--black); }
 .diff-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
 .diff-list { list-style: none; margin: 0; padding: 0 64px 0 var(--edge); display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 40px; }
 .diff-list button { all: unset; cursor: pointer; display: block; text-align: right; }
@@ -231,7 +231,7 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- About ---------- */
 .about { background: var(--lavender); color: var(--navy); padding: 140px 0; position: relative; overflow: hidden; }
-.about .watermark { position: absolute; right: -60px; top: 50%; width: 420px; opacity: .08; pointer-events: none; }
+.about .watermark { position: absolute; right: -20px; bottom: -190px; width: 420px; opacity: .08; pointer-events: none; }
 .about .wrap { position: relative; }
 .about .eyebrow { color: rgba(15,26,46,.6); }
 /* Intro: title left, one-line idea right. */
@@ -257,13 +257,6 @@ body.menu-open { overflow: hidden; }
 /* Big pull quote; stops short of the monogram watermark on the right. */
 .about .closer { margin-top: 72px; max-width: none; margin-right: 360px; padding-left: 28px; border-left: 3px solid var(--coral); font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.3; letter-spacing: -.02em; position: relative; z-index: 1; }
 .about .closer strong { font-weight: 500; }
-/* Two career chapters as cream cards. */
-/* Career steps: light, ruled columns rather than heavy cards, so the title stays the loudest thing. */
-.about .path { display: grid; grid-template-columns: 1fr; gap: 48px; margin-top: 80px; max-width: 760px; }
-.about .step { border-top: 1px solid rgba(15,26,46,.3); padding-top: 20px; }
-.about .step .n { font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); font-weight: 600; }
-.about .step h3 { font-size: 22px; font-weight: 500; margin: 10px 0 12px; }
-.about .step p { color: #3d4250; font-size: 16.5px; line-height: 1.65; }
 /* Credentials: four short facts with their own top rule, same language as the comparison table. */
 .creds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 64px; }
 .creds div { border-top: 1px solid rgba(15,26,46,.3); padding-top: 14px; }
@@ -386,7 +379,6 @@ html { background: #141414; }
   .about .top { grid-template-columns: 1fr; gap: 48px; }
   .quote-grid { grid-template-columns: 1fr; margin-top: 48px; }
   .quote { min-height: 0; }
-  .about .path { grid-template-columns: 1fr; gap: 36px; margin-top: 56px; }
   .creds { grid-template-columns: 1fr 1fr; margin-top: 48px; }
   .closing h2 { font-size: min(5.6vw, 48px); }
   .closing p { white-space: normal; max-width: 34ch; }
@@ -441,7 +433,7 @@ html { background: #141414; }
   footer { padding-top: 130px; }
   .fbottom { margin-top: 80px; }
   .creds { grid-template-columns: 1fr; gap: 20px; }
-  .about .watermark { width: 300px; right: -90px; }
+  .about .watermark { width: 300px; right: -90px; bottom: -110px; }
   .about .closer { margin-right: 0; }
   .ctable .dim { font-size: 15px; }
   .ctable .kla { font-size: 14px; }
