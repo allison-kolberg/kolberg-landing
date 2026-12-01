@@ -35,6 +35,11 @@
       "at": "2026-12-01T04:00:35.734536275+00:00",
       "feature": "Go-live guide: hand the site to Allison first",
       "notes": "Doc-only cycle: DOMAIN_SETUP.md rewritten handover-first for the 2026-12-02 go-live with Allison. Reconcile, finalize and push were clean. Pushing still requires the gh-credential override (see context notes). Open user decisions: GitHub P…"
+    },
+    {
+      "at": "2026-12-01T15:29:37.660356886+00:00",
+      "feature": "Test runner upgraded past its known vulnerabilities",
+      "notes": "Resumed at Reconcile after a context reset. Audit was clean, the sync was a no-op, and finalize reused the green cache. The commit carried only package.json and package-lock.json plus codeyam state. A provisioning lockfile rewrite is still…"
     }
   ],
   "syntheses": [
