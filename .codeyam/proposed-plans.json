@@ -40,6 +40,11 @@
       "at": "2026-12-01T15:29:37.660356886+00:00",
       "feature": "Test runner upgraded past its known vulnerabilities",
       "notes": "Resumed at Reconcile after a context reset. Audit was clean, the sync was a no-op, and finalize reused the green cache. The commit carried only package.json and package-lock.json plus codeyam state. A provisioning lockfile rewrite is still…"
+    },
+    {
+      "at": "2026-12-01T15:39:36.409820834+00:00",
+      "feature": "Site publisher locked to reviewed versions",
+      "notes": "Config-only security cycle: pinned 4 actions in .github/workflows/pages.yml to SHAs and added .github/dependabot.yml (github-actions, weekly). Audit, finalize and push were all clean on first try. The workflow is manual-trigger and Pages i…"
     }
   ],
   "syntheses": [
