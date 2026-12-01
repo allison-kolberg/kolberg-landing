@@ -76,9 +76,8 @@ heading shorter"* or *"undo that"*.
 ### 5. Save and publish
 
 When it looks right, tell the editor you're done and it guides you through
-saving. Once your changes are saved, the live website updates (usually within a
-few minutes, if the site is set up to publish automatically. Check with us if
-you're not sure).
+saving. Once your changes are saved, they appear at
+[kolberglegal.com](https://kolberglegal.com) within a few minutes.
 
 ### 6. Close the editor when you're finished
 
@@ -104,6 +103,13 @@ to your codespace and choose **Stop codespace**.
 - **Link previews use kolberglegal.com.** When the site is shared on LinkedIn,
   in a text message or in email, the preview points at kolberglegal.com. If the
   site lives at a different address, tell us (or set `SITE_URL` on the host).
+
+## Accounts you own
+
+The website runs on accounts in your name: the domain (kolberglegal.com, at
+Squarespace Domains), the GitHub account that stores and publishes the site, and
+Google Workspace for your email. [DOMAIN_SETUP.md](DOMAIN_SETUP.md) explains how
+the domain is connected to the site and lists what to keep secure.
 
 ## What's on the page
 
@@ -165,10 +171,20 @@ npm run test    # unit tests (Vitest)
 npm run build   # production build
 ```
 
-**Deploying to Vercel:** import the repo as a Next.js project; no environment
-variables are needed. `npm run build` runs `prisma generate` first (the
-template's Prisma client must exist for type-checking), and `postinstall` skips
-the Playwright browser download when `VERCEL` is set.
+**Publishing (GitHub Pages):** `.github/workflows/pages.yml` runs
+`npm run build:pages` and deploys `out/` to GitHub Pages. That script sets
+`STATIC_EXPORT=1`, which switches `next.config.ts` to a static export and has
+`scripts/build-app.mjs` park the dev-only routes (`app/api`, `app/scenario`,
+`app/codeyam-isolate`) for that build only; plain `npm run build`, `npm run dev`
+and the CodeYam editor are unaffected. `public/CNAME` carries the custom domain
+into every export; the domain itself is set under the repo's Settings → Pages,
+and DNS lives at Squarespace Domains (see [DOMAIN_SETUP.md](DOMAIN_SETUP.md)).
+The workflow runs on manual trigger until launch, then on every push to `main`.
+Settings → Pages → Source must be **GitHub Actions**. `postinstall` skips the
+Playwright browser download when `CI` (or `VERCEL`) is set. Check a Pages build
+by serving `out/` locally: before the custom domain is set, the `github.io`
+project URL serves the site under `/kolberg-landing/`, so it looks unstyled
+there.
 
 **Codespaces:** the badge above opens a codespace that installs Node 24, the
 project's dependencies, Chromium for the pinned Playwright, the CodeYam Editor
@@ -179,14 +195,14 @@ and re-runs on every start, repairing a creation that stopped partway. The
 `codeyam-editor editor devcontainer-setup`, so don't edit them by hand. If the
 repository moves to another owner, update the owner/name in the badge link.
 
-<!-- codeyam:run-and-edit:start d=4ab0f9c77fc5 -->
+<!-- codeyam:run-and-edit:start d=f9dd50f62acb -->
 ## Develop this project with codeyam-editor
 
 This project is built with [codeyam-editor](https://codeyam.com) — code and runnable data scenarios are authored side by side against a live preview.
 
 ```bash
 # Clone the repo
-git clone https://github.com/Dani-CodeYam/kolberg-landing && cd kolberg-landing
+git clone https://github.com/nseldeib/kolberg-landing && cd kolberg-landing
 
 # Install codeyam-editor
 npm install -g @codeyam-editor/codeyam-editor@latest

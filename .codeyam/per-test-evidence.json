@@ -197,6 +197,33 @@
       "pass|full|2026-11-27T21:51:59.358Z"
     ]
   },
+  "isStaticExport › is false for any other value": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "isStaticExport › is false when STATIC_EXPORT is unset": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "isStaticExport › is true when STATIC_EXPORT is 1": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
   "jumpScrollTop › returns top when range is zero": {
     "file": "lib/landing/scrollMath.test.ts",
     "lastRunAt": "2026-11-27T21:52:41.641Z",
@@ -375,6 +402,78 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:53:06.452Z"
+    ]
+  },
+  "staticExportConfig › adds nothing for other flag values": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "staticExportConfig › adds nothing when the flag is off": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "staticExportConfig › turns on static export settings when the flag is on": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "staticExportDirs › parks the api, scenario and isolation routes": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "staticExportDirs › returns every dev-only route under the project root when the flag is on": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "staticExportDirs › returns nothing when no dev-only route exists": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "staticExportDirs › returns nothing when the flag is off": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "staticExportDirs › skips directories that do not exist": {
+    "file": "scripts/static-export.test.ts",
+    "lastRunAt": "2026-12-01T00:36:13.600Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-01T00:36:13.600Z"
     ]
   }
 }

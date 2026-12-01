@@ -1,0 +1,56 @@
+{
+  "provenAt": "2026-12-01T00:35:12Z",
+  "slug": "ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan",
+  "paths": [],
+  "runScope": [
+    "scripts/static-export.mjs",
+    "scripts/static-export.test.ts"
+  ],
+  "neuters": [
+    {
+      "file": "scripts/static-export.mjs",
+      "find": "return env.STATIC_EXPORT === \"1\";",
+      "replace": "return false;"
+    }
+  ],
+  "withFixSource": "re-run",
+  "tests": {
+    "is true when STATIC_EXPORT is 1": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    },
+    "returns every dev-only route under the project root when the flag is on": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    },
+    "skips directories that do not exist": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    },
+    "turns on static export settings when the flag is on": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    }
+  },
+  "proof": {
+    "verdict": "proven",
+    "flipped": [
+      "is true when STATIC_EXPORT is 1",
+      "returns every dev-only route under the project root when the flag is on",
+      "turns on static export settings when the flag is on",
+      "skips directories that do not exist"
+    ]
+  }
+}

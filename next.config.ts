@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { staticExportConfig } from './scripts/static-export.mjs';
 
 const nextConfig: NextConfig = {
   // Required: better-sqlite3 is a native module that can't be bundled
@@ -26,6 +27,10 @@ const nextConfig: NextConfig = {
     // when .codeyam/ exists above the project (which breaks import resolution)
     root: '.',
   },
+
+  // GitHub Pages build only (`npm run build:pages` sets STATIC_EXPORT=1).
+  // Every other build, the dev server and the CodeYam editor are unaffected.
+  ...staticExportConfig(process.env),
 };
 
 export default nextConfig;

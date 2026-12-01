@@ -199,6 +199,33 @@
       "runner": "tests"
     },
     {
+      "description": "Only the exact value 1 counts, so a stray value cannot break the dev server",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "isStaticExport › is false for any other value",
+      "line": 23,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An ordinary build, the dev server and the editor never set the flag",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "isStaticExport › is false when STATIC_EXPORT is unset",
+      "line": 19,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The Pages build sets STATIC_EXPORT=1, which must switch the static export on",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "isStaticExport › is true when STATIC_EXPORT is 1",
+      "line": 15,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
       "description": "A zero range targets the track top",
       "file": "lib/landing/scrollMath.test.ts",
       "format": "vitest",
@@ -376,6 +403,78 @@
       "key": "sectionTops › skips unresolved selectors",
       "line": 91,
       "registeredAt": "2026-11-27T21:53:06.452265583+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A non-1 value must not switch the dev server into export mode",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "staticExportConfig › adds nothing for other flag values",
+      "line": 82,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every non-Pages build keeps the normal server config untouched",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "staticExportConfig › adds nothing when the flag is off",
+      "line": 70,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The Pages build needs a static export, unoptimized images and folder-style URLs",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "staticExportConfig › turns on static export settings when the flag is on",
+      "line": 74,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The parked list covers exactly the three server routes a static export cannot build",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "staticExportDirs › parks the api, scenario and isolation routes",
+      "line": 63,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A Pages build parks every dev-only route, resolved against the project root",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "staticExportDirs › returns every dev-only route under the project root when the flag is on",
+      "line": 36,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "With none of the routes on disk there is nothing to park",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "staticExportDirs › returns nothing when no dev-only route exists",
+      "line": 57,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A normal build must not move any routes aside",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "staticExportDirs › returns nothing when the flag is off",
+      "line": 32,
+      "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A fresh clone or CI checkout lacks the gitignored routes, so missing ones are skipped",
+      "file": "scripts/static-export.test.ts",
+      "format": "vitest",
+      "key": "staticExportDirs › skips directories that do not exist",
+      "line": 46,
+      "registeredAt": "2026-12-01T00:35:56Z",
       "runner": "tests"
     }
   ],

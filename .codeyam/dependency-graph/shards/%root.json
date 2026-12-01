@@ -1,5 +1,13 @@
 {
   "entities": {
+    "next.config.ts::__file_root__": {
+      "filePath": "next.config.ts",
+      "importedBy": [],
+      "imports": [
+        "scripts/static-export.mjs::staticExportConfig"
+      ],
+      "name": "__file_root__"
+    },
     "prisma.config.ts::__file_root__": {
       "filePath": "prisma.config.ts",
       "importedBy": [],
@@ -24,7 +32,9 @@
     },
     "next.config.ts": {
       "importedBy": [],
-      "imports": []
+      "imports": [
+        "scripts/static-export.mjs"
+      ]
     },
     "postcss.config.mjs": {
       "importedBy": [],

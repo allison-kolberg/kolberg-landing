@@ -1,0 +1,47 @@
+{
+  "claimStartedAt": "2026-12-01T00:13:40Z",
+  "completedAt": "2026-12-01T00:44:06Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.7",
+    "currentStep": "backend-step15",
+    "machine": "codeyam-editor-codeyam-editor-10",
+    "originId": "15b08c07-3212-449e-98ee-1f0d0e6aba0d",
+    "pid": 7,
+    "priority": 0,
+    "selectedPlan": "ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan",
+    "sessionId": "567ace06-720a-4918-8824-aa7c4b0c51b7",
+    "startedAt": "2026-12-01T00:13:40Z"
+  },
+  "createdAt": "2026-11-30T19:42:46Z",
+  "deliverableCandidates": [
+    ".github/workflows/pages.yml",
+    ".gitignore",
+    "DOMAIN_SETUP.md",
+    "README.md",
+    "app/layout.tsx",
+    "next.config.ts",
+    "package.json",
+    "public/CNAME",
+    "scripts/build-app.mjs",
+    "scripts/static-export.mjs",
+    "scripts/static-export.test.ts"
+  ],
+  "deliverables": [
+    ".github/workflows/pages.yml",
+    "DOMAIN_SETUP.md",
+    "README.md",
+    "app/layout.tsx",
+    "next.config.ts",
+    "package.json",
+    "public/CNAME",
+    "scripts/build-app.mjs",
+    "scripts/static-export.mjs",
+    "scripts/static-export.test.ts"
+  ],
+  "journalTimestamp": "2026-12-01T00:44:06Z",
+  "mode": "backend",
+  "planFile": "completed/ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan.md",
+  "slug": "ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan",
+  "title": "ne -- Host the KLA site on GitHub Pages at kolberglegal.com, replacing the Vercel plan"
+}

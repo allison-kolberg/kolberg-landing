@@ -99,10 +99,10 @@
       "importedBy": [
         "components/landing/difference/DifferencePanel.tsx::DifferencePanel",
         "components/landing/difference/DifferenceTab.tsx::DifferenceTab",
+        "components/landing/header/MobileMenu.tsx::MobileMenu",
         "components/landing/services/IndustryChip.tsx::IndustryChip",
         "components/landing/services/ServiceItem.tsx::ServiceItem",
-        "lib/landing/format.test.ts::__file_root__",
-        "components/landing/header/MobileMenu.tsx::MobileMenu"
+        "lib/landing/format.test.ts::__file_root__"
       ],
       "imports": [],
       "name": "padIndex"
@@ -263,10 +263,10 @@
       "importedBy": [
         "components/landing/difference/DifferencePanel.tsx",
         "components/landing/difference/DifferenceTab.tsx",
+        "components/landing/header/MobileMenu.tsx",
         "components/landing/services/IndustryChip.tsx",
         "components/landing/services/ServiceItem.tsx",
-        "lib/landing/format.test.ts",
-        "components/landing/header/MobileMenu.tsx"
+        "lib/landing/format.test.ts"
       ],
       "imports": []
     },

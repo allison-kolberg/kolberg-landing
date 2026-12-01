@@ -22,6 +22,7 @@ import { spawn } from "node:child_process";
 import { existsSync, readFileSync, renameSync, mkdtempSync, rmSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
+import { staticExportDirs } from "./static-export.mjs";
 
 const projectRoot = resolve(process.env.INIT_CWD ?? process.cwd());
 
@@ -92,7 +93,12 @@ function runBuild() {
   });
 }
 
-const dirs = isolationDirs();
+// The GitHub Pages build (`STATIC_EXPORT=1`) is a static export, which cannot
+// build the dev-only server routes, so park them for that build too.
+const dirs = [
+  ...isolationDirs(),
+  ...staticExportDirs({ projectRoot, env: process.env, exists: existsSync }),
+];
 // Each moved directory is parked in its own temp dir, so a component directory
 // never collides with a same-named sibling and the restore is unambiguous.
 const parked = [];

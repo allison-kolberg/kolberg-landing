@@ -1,18 +1,16 @@
 {
   "entities": {
-    "scripts/build-app.mjs::dirs": {
+    "scripts/build-app.mjs::__file_root__": {
       "filePath": "scripts/build-app.mjs",
       "importedBy": [],
       "imports": [
-        "scripts/build-app.mjs::isolationDirs"
+        "scripts/static-export.mjs::staticExportDirs"
       ],
-      "name": "dirs"
+      "name": "__file_root__"
     },
     "scripts/build-app.mjs::isolationDirs": {
       "filePath": "scripts/build-app.mjs",
-      "importedBy": [
-        "scripts/build-app.mjs::dirs"
-      ],
+      "importedBy": [],
       "imports": [
         "scripts/build-app.mjs::projectRoot"
       ],
@@ -34,12 +32,79 @@
         "scripts/build-app.mjs::projectRoot"
       ],
       "name": "runBuild"
+    },
+    "scripts/static-export.mjs::__file_root__": {
+      "filePath": "scripts/static-export.mjs",
+      "importedBy": [
+        "scripts/static-export.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "scripts/static-export.mjs::isStaticExport": {
+      "filePath": "scripts/static-export.mjs",
+      "importedBy": [
+        "scripts/static-export.mjs::staticExportConfig",
+        "scripts/static-export.mjs::staticExportDirs",
+        "scripts/static-export.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "isStaticExport"
+    },
+    "scripts/static-export.mjs::staticExportConfig": {
+      "filePath": "scripts/static-export.mjs",
+      "importedBy": [
+        "next.config.ts::__file_root__",
+        "scripts/static-export.test.ts::__file_root__"
+      ],
+      "imports": [
+        "scripts/static-export.mjs::isStaticExport"
+      ],
+      "name": "staticExportConfig"
+    },
+    "scripts/static-export.mjs::staticExportDirs": {
+      "filePath": "scripts/static-export.mjs",
+      "importedBy": [
+        "scripts/build-app.mjs::__file_root__",
+        "scripts/static-export.test.ts::__file_root__"
+      ],
+      "imports": [
+        "scripts/static-export.mjs::isStaticExport"
+      ],
+      "name": "staticExportDirs"
+    },
+    "scripts/static-export.test.ts::__file_root__": {
+      "filePath": "scripts/static-export.test.ts",
+      "importedBy": [],
+      "imports": [
+        "scripts/static-export.mjs::__file_root__",
+        "scripts/static-export.mjs::isStaticExport",
+        "scripts/static-export.mjs::staticExportConfig",
+        "scripts/static-export.mjs::staticExportDirs"
+      ],
+      "name": "__file_root__"
     }
   },
   "files": {
     "scripts/build-app.mjs": {
       "importedBy": [],
+      "imports": [
+        "scripts/static-export.mjs"
+      ]
+    },
+    "scripts/static-export.mjs": {
+      "importedBy": [
+        "next.config.ts",
+        "scripts/build-app.mjs",
+        "scripts/static-export.test.ts"
+      ],
       "imports": []
+    },
+    "scripts/static-export.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "scripts/static-export.mjs"
+      ]
     }
   }
 }

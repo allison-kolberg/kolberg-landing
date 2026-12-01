@@ -756,6 +756,12 @@
     "testFile": "lib/landing/nav.test.ts"
   },
   {
+    "description": "True only for the GitHub Pages build, when STATIC_EXPORT is exactly '1'. Shared by build-app.mjs and next.config.ts so they never disagree.",
+    "filePath": "scripts/static-export.mjs",
+    "name": "isStaticExport",
+    "testFile": "scripts/static-export.test.ts"
+  },
+  {
     "description": "Template build helper listing isolation route directories to move aside during next build.",
     "filePath": "scripts/build-app.mjs",
     "name": "isolationDirs",
@@ -847,6 +853,18 @@
       "kolberg-landing"
     ],
     "testFile": "lib/landing/scrollMath.test.ts"
+  },
+  {
+    "description": "Next.js config fields for the Pages static export (output export, unoptimized images, trailing slash), or an empty object for every other build.",
+    "filePath": "scripts/static-export.mjs",
+    "name": "staticExportConfig",
+    "testFile": "scripts/static-export.test.ts"
+  },
+  {
+    "description": "Absolute paths of the dev-only routes (api, scenario, codeyam-isolate) that build-app.mjs parks during a Pages build; empty otherwise, and skips directories missing on disk.",
+    "filePath": "scripts/static-export.mjs",
+    "name": "staticExportDirs",
+    "testFile": "scripts/static-export.test.ts"
   },
   {
     "description": "Client hook: measures section tops on scroll/resize and returns the active nav key via activeSectionKey.",

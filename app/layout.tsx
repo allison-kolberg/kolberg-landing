@@ -11,6 +11,7 @@ const SITE_URL = process.env.SITE_URL ?? 'https://kolberglegal.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: TITLE,
   description: DESCRIPTION,
   // Link previews (LinkedIn, iMessage, Slack, email).
