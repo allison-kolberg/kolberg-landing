@@ -39,8 +39,9 @@ ownership**, and enter Allison's GitHub username. Allison then accepts from the
 email GitHub sends her.
 
 *Then Allison:* in the repository, open **Settings → Collaborators** and make
-sure Nadia and Dani are listed with **Write** access. Invite anyone who is
-missing, so they can keep helping with the site.
+sure Nadia, Dani and Jared are listed. Invite anyone who is missing (click
+**Add people**), so they can keep making changes to the site for you. Changes
+to the domain and publishing settings stay with you, as the owner.
 
 ### 2. Switch on GitHub Pages
 
@@ -155,8 +156,8 @@ Keep these in your own name, with two-factor authentication turned on:
 - [ ] **Squarespace account**: two-factor authentication on.
 - [ ] **GitHub account**: two-factor authentication on, and the **recovery
       codes** saved somewhere safe (a password manager or printed).
-- [ ] **The website's repository**: owned by your GitHub account, with us added
-      as collaborators so we can help.
+- [ ] **The website's repository**: owned by your GitHub account, with Nadia,
+      Dani and Jared added as collaborators so we can help.
 - [ ] **Google Workspace** (your email): two-factor authentication on.
 
 ## If the repository ever moves again
