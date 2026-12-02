@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-02T16:02:45Z",
+  "title": "Clear the critical cross-spawn advisory pulled in by the linter",
+  "type": "feature",
+  "userRequest": "## Root cause\nThe linter (eslint 9.39.5) depends on cross-spawn 7.0.6, which has a critical Windows-only command-injection advisory (GHSA-ghv9-86vm-4v8m). It is a dev-only dependency, so the production audit is clean. But the full npm audit keeps reporting one critical issue, and two sessions have noted it and set it aside.\n\n## Evidence\n- fnd-0e532b146337, fnd-1050135a057b\n- package-lock.json:3280 (`node_modules/cross-spawn` resolved at 7.0.6)\n- package.json:27 (`\"eslint\": \"^9\"`, the package that pulls it in)\n\n## Smallest fix\nAdd an `overrides` entry for `cross-spawn` (>=7.0.7) in package.json, or bump eslint to a release that depends on a fixed cross-spawn. Then regenerate package-lock.json and confirm `npm audit` shows 0 critical issues and lint still runs.\n\n## Implementation\nResearched 2026-12-02: cross-spawn 7.1.0–7.1.2 are published and fall outside the advisory range (7.0.0–7.0.6). eslint 9 declares `cross-spawn: ^7.0.6` (package-lock.json:3779), so 7.1.2 already satisfies it. No override and no eslint upgrade are needed.\n\n1. Run `npm update cross-spawn`, which moves the `node_modules/cross-spawn` entry in `package-lock.json` from 7.0.6 to 7.1.2. `package.json` is unchanged.\n2. Verify: `npm audit` reports 0 vulnerabilities; `npm run lint` and the static-export build still succeed; the full test suite still passes.\n\nNo application source, tests or scenarios change. Nothing on the published site changes.\n\n## Cost of leaving it\nLow real risk (Windows-only, dev-only), but every security scan keeps a standing critical issue, which trains readers to ignore the audit output.",
+  "description": "Security maintenance: the critical cross-spawn advisory (ReDoS) reached the project only through the linter's dependency tree (eslint -> cross-spawn 7.0.6). Ran `npm update cross-spawn`, which moved the lockfile to cross-spawn 7.1.2 inside eslint's existing ^7.0.6 range, so package.json is unchanged and no override was needed. `npm audit` now reports 0 vulnerabilities and `npm ls cross-spawn` resolves only 7.1.2. Dev-only dependency: nothing that ships to the published site changed.\n\nScope verdict: this cycle delivers the plan's single item (clear the advisory). It neither delivers nor defers any project deliverable; all 29 tracked deliverables are unchanged. The one standing deferral (Vercel publishing) was user-decided earlier and was superseded by GitHub Pages hosting. No agent-decided deferrals were added this cycle.\n\nFollow-ups (pre-existing, not caused by this change): (1) `npm run lint` crashes with ERR_MODULE_NOT_FOUND for eslint-config-next/core-web-vitals. package.json pins eslint-config-next ^15.3.3 while eslint.config.mjs uses the v16-style import. It fails the same way with the old lockfile. (2) app/inquiry/page.tsx InquiryPage is not exercised by any test.\n\nHollow-work findings open at review (1):\n  - app/inquiry/page.tsx:13 — new public function `InquiryPage` is called by no test\n    → write a test that calls the function",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/plans/clear-the-critical-cross-spawn-advisory-pulled-in-by-the-linter.md\t.codeyam/plans/completed/clear-the-critical-cross-spawn-advisory-pulled-in-by-the-linter.md",
+      "status": "modified"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "modified"
+    }
+  ],
+  "testResults": {
+    "total": 70,
+    "passed": 70,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 70,
+        "passed": 70
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "lastFinalizedAt": "2026-12-02T01:51:54Z",
-  "lastFinalizedSha": "e08d69b97a1e8d44ecb2cab67269da554d696f15",
-  "lastFullFinalizeSha": "e08d69b97a1e8d44ecb2cab67269da554d696f15",
-  "lastFullFinalizeTree": "4b5354d6236831f8728ff48c7e7044b723f4579ec311f19593b6b01d662c2c75",
+  "lastFinalizedAt": "2026-12-02T16:03:25Z",
+  "lastFinalizedSha": "092ca6863d79266bb91f78737ed5fd70e9e7f773",
+  "lastFullFinalizeSha": "092ca6863d79266bb91f78737ed5fd70e9e7f773",
+  "lastFullFinalizeTree": "9cf28b530d12d993ac2fe87f2e307642bc90881bc88749b083878b33d0d25d8e",
   "deferred": []
 }
