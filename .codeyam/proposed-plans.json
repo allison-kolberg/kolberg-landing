@@ -1,5 +1,30 @@
 {
-  "proposals": [],
+  "proposals": [
+    {
+      "id": "clear-the-critical-cross-spawn-advisory-pulled-in-by-the-linter",
+      "title": "Clear the critical cross-spawn advisory pulled in by the linter",
+      "mode": "backend",
+      "body": "## Root cause\nThe linter (eslint 9.39.5) depends on cross-spawn 7.0.6, which has a critical Windows-only command-injection advisory (GHSA-ghv9-86vm-4v8m). It is a dev-only dependency, so the production audit is clean. But the full npm audit keeps reporting one critical issue, and two sessions have noted it and set it aside.\n\n## Evidence\n- fnd-0e532b146337, fnd-1050135a057b\n- package-lock.json:3280 (`node_modules/cross-spawn` resolved at 7.0.6)\n- package.json:27 (`\"eslint\": \"^9\"`, the package that pulls it in)\n\n## Smallest fix\nAdd an `overrides` entry for `cross-spawn` (>=7.0.7) in package.json, or bump eslint to a release that depends on a fixed cross-spawn. Then regenerate package-lock.json and confirm `npm audit` shows 0 critical issues and lint still runs.\n\n## Cost of leaving it\nLow real risk (Windows-only, dev-only), but every security scan keeps a standing critical issue, which trains readers to ignore the audit output.",
+      "reason": "Two sessions (test-runner upgrade, database-tooling removal) reported npm audit's critical cross-spawn 7.0.6 advisory and left it as out of scope. Verified today: eslint 9.39.5 still pulls cross-spawn 7.0.6; production audit is clean, so it only affects the dev toolchain.",
+      "outcome": "The security check stops flagging a critical problem every time it runs, so real new issues are not buried under a known one.",
+      "source": "debt-synthesis",
+      "status": "pending",
+      "proposedAt": "2026-12-02T01:53:20.607838768+00:00",
+      "kind": "tech-debt",
+      "sightings": 1,
+      "evidenceIds": [
+        "fnd-0e532b146337",
+        "fnd-1050135a057b"
+      ],
+      "evidenceSessions": 2,
+      "ideaRank": 1,
+      "theme": {
+        "lane": "app",
+        "score": 196,
+        "verifiedAt": "6502908423275f709bf59e90dc6ec2e0c4eea388"
+      }
+    }
+  ],
   "rounds": [
     {
       "at": "2026-11-27T23:07:37.191966070+00:00",
@@ -65,6 +90,11 @@
       "at": "2026-12-01T22:26:32.198426296+00:00",
       "feature": "Allison's copy edits are live",
       "notes": "Copy-edit cycle shipped and deployed (Pages run green, live HTML verified over http). Local origin repointed to allison-kolberg/kolberg-landing. The HTTPS cert for kolberglegal.com was still pending at close."
+    },
+    {
+      "at": "2026-12-02T01:53:20.607838768+00:00",
+      "feature": "The site fits every screen size",
+      "notes": "Resumed at reconcile after a context reset. Audit was clean, pre-commit-sync was a no-op, and the full finalize passed 70/70 tests in about 20s. stage-feature left out .codeyam/editor.json (the screenSizes block), so it was added by hand. …"
     }
   ],
   "syntheses": [
@@ -124,6 +154,55 @@
       ],
       "notes": "Batch has two mechanisms (push token-scope preflight x2 blocked + 1 this session; badge repoint overriding a recorded decision x2). Not admitted as themes this pass: both fixes live in codeyam-editor source, which this project's tree does not contain, so no Smallest-fix file path could be named or verified here. Revisit from the codeyam-editor repo.",
       "cycle": "Go-live guide: hand the site to Allison first"
+    },
+    {
+      "at": "2026-12-02T01:53:20.607838768+00:00",
+      "consumedIds": [
+        "obs-26c594d967c2",
+        "obs-b41dc247ed06",
+        "obs-677469a1d294",
+        "obs-7ca96cfb5183",
+        "obs-1d1d1002bf13",
+        "obs-adbe0b53b318",
+        "obs-e386564e93b5"
+      ],
+      "notes": "No cluster has evidence from two different sessions: the repo-handover, Google-form, push-urgency and HTTPS-certificate observations each come from a single session (duplicates within it)."
+    },
+    {
+      "at": "2026-12-02T01:53:20.607838768+00:00",
+      "lane": "app",
+      "consumedIds": [
+        "fnd-e9587d9bee4e",
+        "fnd-72ac881ed8db",
+        "fnd-6fb4b7c1cc0a",
+        "fnd-0e532b146337",
+        "fnd-1050135a057b",
+        "fnd-bf99ff92f0ea",
+        "fnd-1de38ac59328"
+      ],
+      "keptIds": [
+        "clear-the-critical-cross-spawn-advisory-pulled-in-by-the-linter"
+      ],
+      "notes": "The README-badge, private-repo and 4900px-embed findings each come from a single session with no wrong-result, blocked or work-lost impact, so none qualifies as a theme yet.",
+      "cycle": "The site fits every screen size"
+    },
+    {
+      "at": "2026-12-02T01:53:20.607838768+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-e7c616489afc",
+        "fnd-f185509e7899",
+        "fnd-1e26a1b0a8ff",
+        "fnd-48c73a01b6ef",
+        "fnd-507eda6e74dc",
+        "fnd-f750139db4cb",
+        "fnd-34b4263683b0",
+        "fnd-c0754160c5fb",
+        "fnd-d281730b8bee",
+        "fnd-7b73f43697ec"
+      ],
+      "notes": "The badge-repoint-from-stale-origin finding recurs across two sessions, but its fix lives in codeyam-editor's source, which this repo cannot verify or name files in. Left as findings for now. The empty-seed and mtime-graph findings each come from one session only.",
+      "cycle": "The site fits every screen size"
     }
   ]
 }
