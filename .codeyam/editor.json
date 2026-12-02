@@ -144,9 +144,25 @@
       "height": 844,
       "width": 390
     },
+    "Phone Landscape": {
+      "height": 390,
+      "width": 844
+    },
+    "Small Phone": {
+      "height": 568,
+      "width": 320
+    },
     "Tablet": {
       "height": 1024,
       "width": 768
+    },
+    "Tablet Landscape": {
+      "height": 768,
+      "width": 1024
+    },
+    "Wide": {
+      "height": 1080,
+      "width": 1920
     }
   },
   "server": {

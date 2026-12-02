@@ -368,6 +368,12 @@ html { background: #141414; }
   .fbottom .credit { padding: 12px 0; }
 }
 @media (min-width: 1081px) { .mnav { display: none !important; } }
+/* Phones held sideways: tighten the menu so every link and the CTA fit on one screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mnav { justify-content: flex-start; padding-top: 112px; padding-bottom: 16px; }
+  .mnav ul a { padding: 8px 0; font-size: 22px; }
+  .mnav-foot { margin-top: 16px; grid-auto-flow: column; justify-content: start; align-items: center; gap: 28px; }
+}
 @media (max-width: 900px) {
   :root { --gutter: 28px; }
   .hero { grid-template-columns: 1fr; min-height: 0; }

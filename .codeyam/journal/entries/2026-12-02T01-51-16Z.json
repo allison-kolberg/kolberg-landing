@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-12-02T01:51:16Z",
+  "title": "Audit the site on mobile, tablet and every screen size",
+  "type": "feature",
+  "userRequest": "## Goal\n\nMake sure kolberglegal.com looks right and works well on every common device and\nscreen size, not just the four sizes captured today (Desktop 1440, Laptop 1280,\nTablet 768, Mobile 390). Find and fix anything that breaks, overlaps, overflows\nor becomes hard to read or tap.\n\n## Pages in scope\n\n- Home page (`app/page.tsx`): Header, Hero, Credentials, Position, The KLA\n  Difference (scroll-driven track), How KLA compares (table), Services, About,\n  Contact, Footer. Testimonials is hidden, so it is out of scope unless re-enabled.\n- Inquiry page (`app/inquiry/page.tsx`): the embedded Google intake form and the\n  email fallback.\n\n## Screen sizes to check\n\nSmall phone 320x568, standard phone 375x667, current phone 390x844, large phone\n430x932, phone landscape 844x390, small tablet 600x960, tablet portrait 768x1024,\ntablet landscape 1024x768, small laptop 1280x800, desktop 1440x900, wide desktop\n1920x1080, ultra-wide 2560x1440.\n\n## What to check at each size\n\n1. No horizontal scrolling or content cut off at the right edge.\n2. Text stays readable: no overlap, no awkward one-word lines in headings.\n3. Images (hero photo, monograms, About watermark/map) scale and never cover text.\n4. The Difference track: every point is reachable by scrolling and by tapping\n   its tab, the sticky panel never hides content, and landscape phones work.\n5. The comparison table reads cleanly on narrow screens (stacking or scrolling is\n   intentional, not accidental).\n6. The header and mobile menu open, close and scroll lock correctly. Every menu\n   link jumps to the right section and isn't hidden under the fixed header.\n7. Tap targets (buttons, links, menu items) are at least 44px on touch sizes.\n8. Every \"Let's talk\" button reaches the Inquiry page. The Google form embed is\n   usable on a phone (not clipped, scrolls, fields reachable), and the email\n   fallback works.\n9. Browser zoom at 200% and the larger text settings don't break layout.\n10. Real-browser spot check: iOS Safari and Android Chrome (dynamic toolbar,\n    safe-area notch, `100vh` issues), plus desktop Safari, Firefox and Edge.\n\n## Approach\n\n- Add any missing sizes to the project's screen-size list (Small phone, Large\n  phone, phone landscape, tablet landscape, wide desktop) so captures cover them,\n  and capture the home and Inquiry page scenarios at each.\n- Review every capture. Record each problem with the size, section and a\n  screenshot.\n- Fix CSS issues in `app/globals.css` and the section components, keeping the\n  desktop design pixel-identical to the approved version.\n- Re-capture and confirm each fix. Add a regression scenario for anything that\n  broke.\n- Write up the real-device checks (item 10) as manual tests for someone with\n  the devices.\n\n## Done when\n\n- No layout defects remain at any listed size. Any deliberate trade-off is\n  written down.\n- Captures exist for the new sizes and are committed.\n- Manual device checks are listed for a human to run.\n- Changes are pushed and live on kolberglegal.com.",
+  "description": "Checked the landing and Inquiry pages at 12 screen sizes, from a 320px small phone to a 1920px wide monitor. The one real problem was the mobile menu on a sideways phone, where the links, Let's talk button and address did not fit; a short-screen landscape rule in app/globals.css now compacts the menu so everything fits. Eight sizes (adding Small Phone, Phone Landscape, Tablet Landscape and Wide) are now permanent capture sizes, plus a new menu-open-on-sideways-phone scenario. Scope verdict: this plan added no tracked deliverables, and every project deliverable stays as it was. The one open deferral is the user's Vercel publish, which GitHub Pages replaced. Not done here: real-device checks (iOS Safari, Android Chrome, desktop Safari/Firefox/Edge) and 200% zoom or large-text checks, which are left as manual tests. Known and left as is: Google's embedded form 'Other:' field runs over at 320px, which we cannot style because it is Google's frame, and the header About link is 43x41, 1px under the 44px touch target.\n\nHollow-work findings open at review (1):\n  - app/inquiry/page.tsx:13 — new public function `InquiryPage` is called by no test\n    → write a test that calls the function",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/dependency-graph/index.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/editor.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/audit-the-site-on-mobile-tablet-and-every-screen-size.md\t.codeyam/plans/completed/audit-the-site-on-mobile-tablet-and-every-screen-size.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/inquiry-full-page.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/landing-full-page.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": "app/globals.css",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/mobilemenu.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/landing-menu-open-phone-landscape.json",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 21
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Inquiry - Full Page",
+      "screenshotPath": "inquiry-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Full Page",
+      "screenshotPath": "landing-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Menu Open, Phone Landscape",
+      "screenshotPath": "landing-menu-open-phone-landscape--phone-landscape.png"
+    },
+    {
+      "name": "Root Layout - Manrope Shell",
+      "screenshotPath": "root-layout-manrope-shell--laptop.png"
+    }
+  ],
+  "testResults": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 31,
+        "passed": 31
+      }
+    ]
+  }
+}

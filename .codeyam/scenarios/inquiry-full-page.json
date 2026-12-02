@@ -4,7 +4,12 @@
   "url": "/inquiry",
   "dimensions": [
     "Desktop",
-    "Mobile"
+    "Mobile",
+    "Small Phone",
+    "Phone Landscape",
+    "Tablet",
+    "Tablet Landscape",
+    "Wide"
   ],
   "mocks": {},
   "clock": {

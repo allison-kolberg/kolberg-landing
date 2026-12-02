@@ -202,7 +202,7 @@ and re-runs on every start, repairing a creation that stopped partway. The
 `codeyam-editor editor devcontainer-setup`, so don't edit them by hand. If the
 repository moves to another owner, update the owner/name in the badge link.
 
-<!-- codeyam:scenario-gallery:start d=b1085b809167 -->
+<!-- codeyam:scenario-gallery:start d=da80c795f283 -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
@@ -212,6 +212,12 @@ States captured as runnable scenarios with codeyam-editor:
 <img src=".codeyam/scenarios/screenshots/inquiry-full-page--desktop.png" alt="Inquiry - Full Page" width="280">
 
 The inquiry page every Let's talk button opens: header linking back home, the heading, Allison's live Google intake form shown whole, and the fallback line.
+
+### Landing - Menu Open, Phone Landscape
+
+<img src=".codeyam/scenarios/screenshots/landing-menu-open-phone-landscape--phone-landscape.png" alt="Landing - Menu Open, Phone Landscape" width="280">
+
+A phone held sideways after tapping the burger: the compact menu shows all three links, the Let's talk button and the address on one screen, below the header and without scrolling.
 
 ### Landing - Mobile Menu Open
 

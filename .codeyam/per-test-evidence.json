@@ -1,8 +1,8 @@
 {
   "INQUIRY_FORM_EMBED › is the embedded Google Forms view": {
     "file": "lib/landing/inquiry.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -19,8 +19,8 @@
   },
   "INQUIRY_MAILTO › addresses the firm email": {
     "file": "lib/landing/inquiry.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -28,8 +28,8 @@
   },
   "INQUIRY_MAILTO › pre-fills the encoded subject": {
     "file": "lib/landing/inquiry.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -37,8 +37,8 @@
   },
   "INQUIRY_MAILTO › round-trips the subject": {
     "file": "lib/landing/inquiry.test.ts",
-    "lastRunAt": "2026-12-01T21:11:55.623Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-01T21:11:55.623Z"
@@ -46,8 +46,8 @@
   },
   "activeIndexFromScroll › assigns a boundary to the next slice": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -55,8 +55,8 @@
   },
   "activeIndexFromScroll › clamps to 0 above the track": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -64,8 +64,8 @@
   },
   "activeIndexFromScroll › clamps to the last index below the track": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -73,8 +73,8 @@
   },
   "activeIndexFromScroll › picks the slice under the scroll position": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -82,8 +82,8 @@
   },
   "activeIndexFromScroll › returns null when range is not positive": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -91,8 +91,8 @@
   },
   "activeIndexFromScroll › returns null when there are no items": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -100,8 +100,8 @@
   },
   "activeSectionKey › clears the highlight at a mark with an empty key": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -109,8 +109,8 @@
   },
   "activeSectionKey › honors a custom threshold": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -118,8 +118,8 @@
   },
   "activeSectionKey › returns empty string for no marks": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -127,8 +127,8 @@
   },
   "activeSectionKey › returns empty string when no section crossed the threshold": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -136,8 +136,8 @@
   },
   "activeSectionKey › returns the last section above the threshold": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -145,8 +145,8 @@
   },
   "activeSectionKey › treats top equal to threshold as crossed": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -352,8 +352,8 @@
   },
   "isStaticExport › is false for any other value": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -361,8 +361,8 @@
   },
   "isStaticExport › is false when STATIC_EXPORT is unset": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -370,8 +370,8 @@
   },
   "isStaticExport › is true when STATIC_EXPORT is 1": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -379,8 +379,8 @@
   },
   "jumpScrollTop › returns top when range is zero": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -388,8 +388,8 @@
   },
   "jumpScrollTop › round trips through activeIndexFromScroll": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -397,8 +397,8 @@
   },
   "jumpScrollTop › targets the middle of slice k": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -478,8 +478,8 @@
   },
   "padIndex › does not truncate three digit ordinals": {
     "file": "lib/landing/format.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -487,8 +487,8 @@
   },
   "padIndex › labels index 0 as 01": {
     "file": "lib/landing/format.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -496,8 +496,8 @@
   },
   "padIndex › leaves two digit ordinals alone": {
     "file": "lib/landing/format.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -505,8 +505,8 @@
   },
   "padIndex › pads single digit ordinals": {
     "file": "lib/landing/format.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:51:59.358Z"
@@ -514,8 +514,8 @@
   },
   "sectionTops › feeds activeSectionKey": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:53:06.452Z"
@@ -523,8 +523,8 @@
   },
   "sectionTops › keeps a zero top": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:53:06.452Z"
@@ -532,8 +532,8 @@
   },
   "sectionTops › returns an empty list for no marks": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:53:06.452Z"
@@ -541,8 +541,8 @@
   },
   "sectionTops › returns tops in mark order": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:53:06.452Z"
@@ -550,8 +550,8 @@
   },
   "sectionTops › skips unresolved selectors": {
     "file": "lib/landing/scrollMath.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:53:06.452Z"
@@ -559,8 +559,8 @@
   },
   "staticExportConfig › adds nothing for other flag values": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -568,8 +568,8 @@
   },
   "staticExportConfig › adds nothing when the flag is off": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -577,8 +577,8 @@
   },
   "staticExportConfig › turns on static export settings when the flag is on": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -586,8 +586,8 @@
   },
   "staticExportDirs › parks the api, scenario and isolation routes": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -595,8 +595,8 @@
   },
   "staticExportDirs › returns every dev-only route under the project root when the flag is on": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -604,8 +604,8 @@
   },
   "staticExportDirs › returns nothing when no dev-only route exists": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -613,8 +613,8 @@
   },
   "staticExportDirs › returns nothing when the flag is off": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
@@ -622,8 +622,8 @@
   },
   "staticExportDirs › skips directories that do not exist": {
     "file": "scripts/static-export.test.ts",
-    "lastRunAt": "2026-12-01T21:14:56.550Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-02T01:51:47.820Z",
+    "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"

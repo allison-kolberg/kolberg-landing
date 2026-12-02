@@ -1,0 +1,21 @@
+{
+  "name": "Landing - Menu Open, Phone Landscape",
+  "id": "1c31e748-8b01-43bc-bdca-f583f4be4c3d",
+  "url": "/",
+  "dimensions": [
+    "Phone Landscape"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T22:54:14Z"
+  },
+  "scenarioType": "application",
+  "pageFilePath": "app/page.tsx",
+  "description": "A phone held sideways after tapping the burger: the compact menu shows all three links, the Let's talk button and the address on one screen, below the header and without scrolling.",
+  "interactions": [
+    {
+      "action": "click",
+      "selector": ".burger"
+    }
+  ]
+}
