@@ -100,6 +100,11 @@
       "at": "2026-12-02T01:53:20.607838768+00:00",
       "feature": "The site fits every screen size",
       "notes": "Resumed at reconcile after a context reset. Audit was clean, pre-commit-sync was a no-op, and the full finalize passed 70/70 tests in about 20s. stage-feature left out .codeyam/editor.json (the screenSizes block), so it was added by hand. …"
+    },
+    {
+      "at": "2026-12-02T16:04:15.223876411+00:00",
+      "feature": "Critical security advisory in the linter cleared",
+      "notes": "Dependency-only change: cross-spawn 7.0.6 -> 7.1.2 in package-lock.json via npm update, within eslint's existing range. npm audit is clean. The conversation was reset at reconcile, and the remaining steps (audit, journal, sync, finalize at…"
     }
   ],
   "syntheses": [
