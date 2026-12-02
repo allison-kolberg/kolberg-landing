@@ -8,16 +8,21 @@
       "reason": "Two sessions (test-runner upgrade, database-tooling removal) reported npm audit's critical cross-spawn 7.0.6 advisory and left it as out of scope. Verified today: eslint 9.39.5 still pulls cross-spawn 7.0.6; production audit is clean, so it only affects the dev toolchain.",
       "outcome": "The security check stops flagging a critical problem every time it runs, so real new issues are not buried under a known one.",
       "source": "debt-synthesis",
-      "status": "pending",
+      "status": "written",
+      "planSlug": "clear-the-critical-cross-spawn-advisory-pulled-in-by-the-linter",
       "proposedAt": "2026-12-02T01:53:20.607838768+00:00",
       "kind": "tech-debt",
       "sightings": 1,
+      "decidedAt": "2026-12-02T01:53:38Z",
+      "sightingsAtDecision": 1,
       "evidenceIds": [
         "fnd-0e532b146337",
         "fnd-1050135a057b"
       ],
       "evidenceSessions": 2,
       "ideaRank": 1,
+      "offeredCount": 1,
+      "lastOfferedAt": "2026-12-02T01:53:30.471671415+00:00",
       "theme": {
         "lane": "app",
         "score": 196,
