@@ -262,3 +262,5 @@ dev.db-journal
 .codeyam/db.sqlite3-wal
 .codeyam/db.sqlite3-shm
 /app/isolated-components/
+.codeyam/state/plan-scope-snapshots/
+.codeyam/state/push-delta-failures/
