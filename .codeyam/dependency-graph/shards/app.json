@@ -8,11 +8,21 @@
       "imports": [],
       "name": "__file_root__"
     },
+    "app/layout.tsx::RootLayout": {
+      "filePath": "app/layout.tsx",
+      "importedBy": [],
+      "imports": [
+        "components/seo/StructuredData.tsx::StructuredData"
+      ],
+      "name": "RootLayout"
+    },
     "app/layout.tsx::__file_root__": {
       "filePath": "app/layout.tsx",
       "importedBy": [],
       "imports": [
-        "app/globals.css::__file_root__"
+        "app/globals.css::__file_root__",
+        "lib/landing/site.ts::SITE_URL",
+        "lib/landing/site.ts::__file_root__"
       ],
       "name": "__file_root__"
     },
@@ -36,6 +46,44 @@
         "lib/landing/content.ts::__file_root__"
       ],
       "name": "Home"
+    },
+    "app/robots.test.ts::__file_root__": {
+      "filePath": "app/robots.test.ts",
+      "importedBy": [],
+      "imports": [
+        "app/robots.ts::robots",
+        "lib/landing/site.ts::SITE_URL"
+      ],
+      "name": "__file_root__"
+    },
+    "app/robots.ts::robots": {
+      "filePath": "app/robots.ts",
+      "importedBy": [
+        "app/robots.test.ts::__file_root__"
+      ],
+      "imports": [
+        "lib/landing/site.ts::SITE_URL"
+      ],
+      "name": "robots"
+    },
+    "app/sitemap.test.ts::__file_root__": {
+      "filePath": "app/sitemap.test.ts",
+      "importedBy": [],
+      "imports": [
+        "app/sitemap.ts::sitemap",
+        "lib/landing/site.ts::absoluteUrl"
+      ],
+      "name": "__file_root__"
+    },
+    "app/sitemap.ts::sitemap": {
+      "filePath": "app/sitemap.ts",
+      "importedBy": [
+        "app/sitemap.test.ts::__file_root__"
+      ],
+      "imports": [
+        "lib/landing/site.ts::absoluteUrl"
+      ],
+      "name": "sitemap"
     }
   },
   "files": {
@@ -48,7 +96,9 @@
     "app/layout.tsx": {
       "importedBy": [],
       "imports": [
-        "app/globals.css"
+        "app/globals.css",
+        "lib/landing/site.ts",
+        "components/seo/StructuredData.tsx"
       ]
     },
     "app/page.tsx": {
@@ -68,6 +118,36 @@
         "components/landing/SmoothAnchorScroll.tsx",
         "components/landing/LandingMain.tsx",
         "lib/landing/content.ts"
+      ]
+    },
+    "app/robots.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/robots.ts",
+        "lib/landing/site.ts"
+      ]
+    },
+    "app/robots.ts": {
+      "importedBy": [
+        "app/robots.test.ts"
+      ],
+      "imports": [
+        "lib/landing/site.ts"
+      ]
+    },
+    "app/sitemap.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/sitemap.ts",
+        "lib/landing/site.ts"
+      ]
+    },
+    "app/sitemap.ts": {
+      "importedBy": [
+        "app/sitemap.test.ts"
+      ],
+      "imports": [
+        "lib/landing/site.ts"
       ]
     }
   }

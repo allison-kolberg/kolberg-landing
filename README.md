@@ -103,6 +103,9 @@ to your codespace and choose **Stop codespace**.
 - **Link previews use kolberglegal.com.** When the site is shared on LinkedIn,
   in a text message or in email, the preview points at kolberglegal.com. If the
   site lives at a different address, tell us (or set `SITE_URL` on the host).
+- **Search engines and AI answers.** The site is set up to be found and cited
+  correctly. The remaining steps (Google Search Console, Bing, Google Business
+  Profile) happen in your own accounts: see [SEARCH_SETUP.md](SEARCH_SETUP.md).
 
 ## Accounts you own
 

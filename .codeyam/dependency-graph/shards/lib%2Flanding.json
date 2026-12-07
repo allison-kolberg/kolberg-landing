@@ -67,13 +67,17 @@
         "components/landing/Testimonials.tsx::Testimonials",
         "components/landing/compare/CompareRow.tsx::__file_root__",
         "components/landing/compare/CompareTable.tsx::__file_root__",
+        "components/landing/footer/FooterContactColumn.tsx::FooterContactColumn",
         "components/landing/footer/FooterLegal.tsx::__file_root__",
         "components/landing/footer/FooterLinkColumn.tsx::__file_root__",
         "components/landing/footer/FooterTop.tsx::FooterTop",
+        "components/landing/footer/SocialLinks.tsx::SocialLinks",
         "components/landing/header/DesktopNav.tsx::__file_root__",
         "components/landing/header/MobileMenu.tsx::__file_root__",
         "lib/landing/nav.test.ts::__file_root__",
-        "lib/landing/nav.ts::__file_root__"
+        "lib/landing/nav.ts::__file_root__",
+        "lib/landing/structuredData.test.ts::__file_root__",
+        "lib/landing/structuredData.ts::structuredData"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -122,7 +126,9 @@
         "components/landing/footer/SocialLinks.tsx::SocialLinks",
         "components/landing/inquiry/InquiryEmbed.tsx::InquiryEmbed",
         "components/landing/inquiry/InquiryFallback.tsx::InquiryFallback",
-        "lib/landing/inquiry.test.ts::__file_root__"
+        "lib/landing/inquiry.test.ts::__file_root__",
+        "lib/landing/structuredData.test.ts::__file_root__",
+        "lib/landing/structuredData.ts::structuredData"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -285,6 +291,92 @@
       ],
       "imports": [],
       "name": "sectionTops"
+    },
+    "lib/landing/site.test.ts::__file_root__": {
+      "filePath": "lib/landing/site.test.ts",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/site.ts::SITE_URL",
+        "lib/landing/site.ts::__file_root__",
+        "lib/landing/site.ts::absoluteUrl"
+      ],
+      "name": "__file_root__"
+    },
+    "lib/landing/site.ts::SITE_URL": {
+      "filePath": "lib/landing/site.ts",
+      "importedBy": [
+        "app/robots.test.ts::__file_root__",
+        "app/robots.ts::robots",
+        "lib/landing/site.test.ts::__file_root__",
+        "lib/landing/site.ts::absoluteUrl",
+        "app/layout.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "SITE_URL"
+    },
+    "lib/landing/site.ts::__file_root__": {
+      "filePath": "lib/landing/site.ts",
+      "importedBy": [
+        "lib/landing/site.test.ts::__file_root__",
+        "lib/landing/structuredData.test.ts::__file_root__",
+        "lib/landing/structuredData.ts::structuredData",
+        "app/layout.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "lib/landing/site.ts::absoluteUrl": {
+      "filePath": "lib/landing/site.ts",
+      "importedBy": [
+        "app/sitemap.test.ts::__file_root__",
+        "app/sitemap.ts::sitemap",
+        "lib/landing/site.test.ts::__file_root__",
+        "lib/landing/structuredData.test.ts::__file_root__",
+        "lib/landing/structuredData.ts::structuredData"
+      ],
+      "imports": [
+        "lib/landing/site.ts::SITE_URL"
+      ],
+      "name": "absoluteUrl"
+    },
+    "lib/landing/structuredData.test.ts::__file_root__": {
+      "filePath": "lib/landing/structuredData.test.ts",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/content.ts::__file_root__",
+        "lib/landing/inquiry.ts::__file_root__",
+        "lib/landing/site.ts::__file_root__",
+        "lib/landing/site.ts::absoluteUrl",
+        "lib/landing/structuredData.ts::structuredData",
+        "lib/landing/structuredData.ts::structuredDataJson"
+      ],
+      "name": "__file_root__"
+    },
+    "lib/landing/structuredData.ts::structuredData": {
+      "filePath": "lib/landing/structuredData.ts",
+      "importedBy": [
+        "lib/landing/structuredData.test.ts::__file_root__",
+        "lib/landing/structuredData.ts::structuredDataJson",
+        "components/seo/StructuredData.test.tsx::__file_root__"
+      ],
+      "imports": [
+        "lib/landing/content.ts::__file_root__",
+        "lib/landing/inquiry.ts::__file_root__",
+        "lib/landing/site.ts::__file_root__",
+        "lib/landing/site.ts::absoluteUrl"
+      ],
+      "name": "structuredData"
+    },
+    "lib/landing/structuredData.ts::structuredDataJson": {
+      "filePath": "lib/landing/structuredData.ts",
+      "importedBy": [
+        "lib/landing/structuredData.test.ts::__file_root__",
+        "components/seo/StructuredData.tsx::StructuredData"
+      ],
+      "imports": [
+        "lib/landing/structuredData.ts::structuredData"
+      ],
+      "name": "structuredDataJson"
     }
   },
   "files": {
@@ -299,13 +391,17 @@
         "components/landing/Testimonials.tsx",
         "components/landing/compare/CompareRow.tsx",
         "components/landing/compare/CompareTable.tsx",
+        "components/landing/footer/FooterContactColumn.tsx",
         "components/landing/footer/FooterLegal.tsx",
         "components/landing/footer/FooterLinkColumn.tsx",
         "components/landing/footer/FooterTop.tsx",
+        "components/landing/footer/SocialLinks.tsx",
         "components/landing/header/DesktopNav.tsx",
         "components/landing/header/MobileMenu.tsx",
         "lib/landing/nav.test.ts",
-        "lib/landing/nav.ts"
+        "lib/landing/nav.ts",
+        "lib/landing/structuredData.test.ts",
+        "lib/landing/structuredData.ts"
       ],
       "imports": [
         "lib/landing/nav.ts"
@@ -346,7 +442,9 @@
         "components/landing/footer/SocialLinks.tsx",
         "components/landing/inquiry/InquiryEmbed.tsx",
         "components/landing/inquiry/InquiryFallback.tsx",
-        "lib/landing/inquiry.test.ts"
+        "lib/landing/inquiry.test.ts",
+        "lib/landing/structuredData.test.ts",
+        "lib/landing/structuredData.ts"
       ],
       "imports": []
     },
@@ -393,6 +491,46 @@
         "lib/landing/scrollMath.test.ts"
       ],
       "imports": []
+    },
+    "lib/landing/site.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "lib/landing/site.ts"
+      ]
+    },
+    "lib/landing/site.ts": {
+      "importedBy": [
+        "app/robots.test.ts",
+        "app/robots.ts",
+        "app/sitemap.test.ts",
+        "app/sitemap.ts",
+        "lib/landing/site.test.ts",
+        "lib/landing/structuredData.test.ts",
+        "lib/landing/structuredData.ts",
+        "app/layout.tsx"
+      ],
+      "imports": []
+    },
+    "lib/landing/structuredData.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "lib/landing/structuredData.ts",
+        "lib/landing/content.ts",
+        "lib/landing/inquiry.ts",
+        "lib/landing/site.ts"
+      ]
+    },
+    "lib/landing/structuredData.ts": {
+      "importedBy": [
+        "lib/landing/structuredData.test.ts",
+        "components/seo/StructuredData.test.tsx",
+        "components/seo/StructuredData.tsx"
+      ],
+      "imports": [
+        "lib/landing/content.ts",
+        "lib/landing/inquiry.ts",
+        "lib/landing/site.ts"
+      ]
     }
   }
 }

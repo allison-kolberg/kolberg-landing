@@ -44,6 +44,123 @@
       "pass|full|2026-12-01T21:11:55.623Z"
     ]
   },
+  "SEARCH_TITLE › leads with the site name": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "SEARCH_TITLE › names the service and the city": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "SITE_URL › defaults to kolberglegal.com": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "SITE_URL › has no trailing slash": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "StructuredData › inlines the structured data graph": {
+    "file": "components/seo/StructuredData.test.tsx",
+    "lastRunAt": "2026-12-07T17:17:05.702Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:17:05.702Z"
+    ]
+  },
+  "StructuredData › renders no visible markup": {
+    "file": "components/seo/StructuredData.test.tsx",
+    "lastRunAt": "2026-12-07T17:17:05.702Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:17:05.702Z"
+    ]
+  },
+  "StructuredData › renders one ld+json script": {
+    "file": "components/seo/StructuredData.test.tsx",
+    "lastRunAt": "2026-12-07T17:17:05.702Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:17:05.702Z"
+    ]
+  },
+  "absoluteUrl › accepts a path without a leading slash": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "absoluteUrl › adds a trailing slash to a page path": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "absoluteUrl › does not double an existing trailing slash": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "absoluteUrl › keeps nested segments": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "absoluteUrl › maps the root path to the origin with a slash": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "absoluteUrl › treats an empty path as the root": {
+    "file": "lib/landing/site.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
   "activeIndexFromScroll › assigns a boundary to the next slice": {
     "file": "lib/landing/scrollMath.test.ts",
     "lastRunAt": "2026-12-02T01:51:47.820Z",
@@ -512,6 +629,42 @@
       "pass|full|2026-11-27T21:51:59.358Z"
     ]
   },
+  "robots › allows all crawlers everywhere": {
+    "file": "app/robots.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "robots › has no disallow rule": {
+    "file": "app/robots.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "robots › names the site host": {
+    "file": "app/robots.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "robots › points at the sitemap": {
+    "file": "app/robots.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
   "sectionTops › feeds activeSectionKey": {
     "file": "lib/landing/scrollMath.test.ts",
     "lastRunAt": "2026-12-02T01:51:47.820Z",
@@ -555,6 +708,42 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-27T21:53:06.452Z"
+    ]
+  },
+  "sitemap › lists home and inquiry": {
+    "file": "app/sitemap.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "sitemap › ranks the home page first": {
+    "file": "app/sitemap.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "sitemap › uses absolute https URLs": {
+    "file": "app/sitemap.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "sitemap › uses trailing-slash URLs": {
+    "file": "app/sitemap.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
     ]
   },
   "staticExportConfig › adds nothing for other flag values": {
@@ -627,6 +816,123 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-01T00:36:13.600Z"
+    ]
+  },
+  "structuredData › cross-references nodes by id": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › holds a LegalService, a Person and a WebSite": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › links the firm and attorney to LinkedIn": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › lists one knowsAbout entry per service": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › lists the attorney's schools": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › names the firm with the site name and legal name": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › omits phone, hours and ratings": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › uses the absolute home URL": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › uses the footer address": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › uses the inquiry email": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredData › uses the schema.org context": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredDataJson › escapes less-than signs": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
+    ]
+  },
+  "structuredDataJson › round-trips through JSON": {
+    "file": "lib/landing/structuredData.test.ts",
+    "lastRunAt": "2026-12-07T17:06:00.279Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T17:06:00.279Z"
     ]
   }
 }

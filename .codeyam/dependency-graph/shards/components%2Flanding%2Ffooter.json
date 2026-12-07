@@ -43,6 +43,7 @@
         "components/landing/footer/FooterTop.tsx::FooterTop"
       ],
       "imports": [
+        "lib/landing/content.ts::__file_root__",
         "lib/landing/nav.ts::__file_root__"
       ],
       "name": "FooterContactColumn"
@@ -129,6 +130,7 @@
       "imports": [
         "components/landing/footer/EmailIcon.tsx::EmailIcon",
         "components/landing/footer/LinkedInIcon.tsx::LinkedInIcon",
+        "lib/landing/content.ts::__file_root__",
         "lib/landing/inquiry.ts::__file_root__"
       ],
       "name": "SocialLinks"
@@ -169,7 +171,8 @@
         "components/landing/footer/FooterTop.tsx"
       ],
       "imports": [
-        "lib/landing/nav.ts"
+        "lib/landing/nav.ts",
+        "lib/landing/content.ts"
       ]
     },
     "components/landing/footer/FooterLegal.tsx": {
@@ -232,7 +235,8 @@
       "imports": [
         "components/landing/footer/LinkedInIcon.tsx",
         "components/landing/footer/EmailIcon.tsx",
-        "lib/landing/inquiry.ts"
+        "lib/landing/inquiry.ts",
+        "lib/landing/content.ts"
       ]
     }
   }

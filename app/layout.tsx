@@ -1,28 +1,22 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-
-const TITLE = 'Kolberg Law & Advisory';
-const DESCRIPTION =
-  'Kolberg Law and Advisory is a Denver-based firm providing fractional general counsel and transactional legal services to growth-stage companies, founders and investors.';
-
-// Absolute base for the link-preview image. Set SITE_URL in the host's
-// environment if the site lives somewhere other than kolberglegal.com.
-const SITE_URL = process.env.SITE_URL ?? 'https://kolberglegal.com';
+import { SEARCH_TITLE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/landing/site';
+import StructuredData from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' },
-  title: TITLE,
-  description: DESCRIPTION,
+  title: SEARCH_TITLE,
+  description: SITE_DESCRIPTION,
   // Link previews (LinkedIn, iMessage, Slack, email).
   openGraph: {
     type: 'website',
-    siteName: TITLE,
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [{ url: '/images/hero-signing.jpg', alt: 'Kolberg Law & Advisory' }],
+    siteName: SITE_NAME,
+    title: SEARCH_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: '/images/hero-signing.jpg', width: 1600, height: 1200, alt: SITE_NAME }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/images/hero-signing.jpg'] },
+  twitter: { card: 'summary_large_image', title: SEARCH_TITLE, description: SITE_DESCRIPTION, images: ['/images/hero-signing.jpg'] },
 };
 
 export const viewport: Viewport = {
@@ -49,6 +43,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href={FONTS_HREF} rel="stylesheet" />
+        <StructuredData />
       </head>
       <body>{children}</body>
     </html>

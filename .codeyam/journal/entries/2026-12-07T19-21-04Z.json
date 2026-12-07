@@ -1,0 +1,569 @@
+{
+  "timestamp": "2026-12-07T19:21:04Z",
+  "title": "SEO and AEO setup without copy changes",
+  "feature": "SEO and AEO setup without copy changes",
+  "type": "feature",
+  "userRequest": "## Summary\n\nSet kolberglegal.com up so search engines and AI answer tools (Google, Bing, ChatGPT, Perplexity, Google AI Overviews) can find the site, understand it and cite it correctly when someone searches for fractional general counsel or startup/M&A counsel in Denver. **No visible copy changes.** Everything here is metadata or a machine-readable file: a sitemap and robots file, schema.org structured data describing the firm and its attorney, a keyword-bearing page title, and PNG icon fallbacks for the existing KLA monogram favicon. The site is a static export on GitHub Pages (`npm run build:pages` → `out/`), so every addition must be something Next.js emits as a static file.\n\n## Key Decisions\n\n- **Title gets descriptive keywords, page copy stays the same.** The user approved changing the `<title>`/OG title (not on-page text) to something like `Kolberg Law & Advisory | Fractional General Counsel in Denver`. The site name stays exactly \"Kolberg Law & Advisory\" in `og:site_name` and the structured data. Inquiry page title stays as is.\n- **Structured data (JSON-LD) is the main AEO lever.** AI answer engines and Google's knowledge panel rely on schema.org data. Use a single `@graph` with `LegalService` (the firm: name, legal name \"Kolberg Law and Advisory PLLC\", URL, logo, email info@kolberglegal.com, postal address 1001 Bannock St. #1135, Denver, CO 80204, areaServed Colorado/New York/United States, `knowsAbout` built from the existing `SERVICES` titles, `sameAs` the LinkedIn URL), `Person` (Allison Kolberg, attorney, `alumniOf` Harvard Law School and Yale University, `worksFor` the firm, `sameAs` LinkedIn) and `WebSite`. Every fact comes from text already on the site: no new claims. No phone number, opening hours or reviews, because none are on the site and invented ones would be misleading.\n- **The favicon already matches the brand.** `app/icon.svg` is the cream KLA monogram on navy. Keep it as the primary icon and add PNG fallbacks: `apple-icon.png` (180×180) for iOS home-screen and Safari, plus a 48px+ PNG/ICO so Google's search-result favicon and older browsers that can't read SVG still get the mark. No change to the top nav (the user clarified that they meant the browser-tab icon).\n- **Sitemap and robots via Next.js metadata routes** (`app/sitemap.ts`, `app/robots.ts`). These export as static `sitemap.xml`/`robots.txt` and stay in sync with the routes. Robots allows all crawlers, AI crawlers included (GPTBot, ClaudeBot, PerplexityBot, Google-Extended), because being cited by AI answers is the goal. With `trailingSlash: true` in the static export, sitemap URLs must use the trailing-slash form (`/inquiry/`) so they match the canonical URLs. Check the canonical too: the inquiry page sets `alternates.canonical: '/inquiry'`, but the Pages build serves `/inquiry/`. Make both agree.\n- **Better share image proportions.** The OG image is the 1600×1200 hero photo. Add `width`/`height` to the OG image metadata so LinkedIn and Slack don't guess. A purpose-made 1200×630 card is out of scope (it would be new design).\n- **Not in this plan (manual steps, listed in the handoff):** verify the domain in Google Search Console and Bing Webmaster Tools and submit the sitemap; create or claim a Google Business Profile at the Bannock St. address. Local \"lawyer near me\" searches depend more on that profile than on anything in the code. Keep the LinkedIn profile's firm name and URL consistent with the site. Allison or the user has to do these in their own accounts.\n\n## Implementation\n\n### 1. Page titles and OG image dimensions\n\n**File**: `app/layout.tsx`\n\nSplit the title constant into a site name (\"Kolberg Law & Advisory\", still used for `siteName`) and a search title with descriptive keywords for `title`, `openGraph.title` and `twitter.title`. Add `width: 1600, height: 1200` to the OG image. The description stays the same. Fix the inquiry page's canonical in `app/inquiry/page.tsx` so it matches the trailing-slash URL the Pages build serves.\n\n### 2. Structured data\n\n**New file**: `lib/landing/structuredData.ts`\n\nA pure function that returns the JSON-LD `@graph` (LegalService + Person + WebSite), built from existing constants: `SERVICES` and `CREDENTIALS` in `lib/landing/content.ts`, `INQUIRY_EMAIL` in `lib/landing/inquiry.ts`, plus the address and LinkedIn URL. Lift the address and LinkedIn URL into shared constants so the footer (`components/landing/footer/FooterContactColumn.tsx`, `components/landing/footer/SocialLinks.tsx`) and the JSON-LD read the same value. Then render it once in `app/layout.tsx` as `<script type=\"application/ld+json\">`.\n\n**New file**: `lib/landing/structuredData.test.ts`. Unit tests: the graph parses as JSON, the address matches the footer constant, the email matches `INQUIRY_EMAIL`, there's one `knowsAbout` entry per service, and no `telephone`/`aggregateRating` fields appear.\n\n### 3. Sitemap and robots\n\n**New file**: `app/sitemap.ts`: home and inquiry, absolute URLs on `https://kolberglegal.com`, trailing slash.\n**New file**: `app/robots.ts`: allow all, point at the sitemap. Confirm both export under `STATIC_EXPORT=1` (they may need `export const dynamic = 'force-static'`) and appear in `out/`.\n\n### 4. Icon fallbacks\n\n**New file**: `app/apple-icon.png`: 180×180 render of `app/icon.svg`.\n**New file**: `app/favicon.ico` (or a 48/96px `icon` PNG): the same mark rasterized. Next.js picks these up by filename and emits the `<link>` tags. Keep `app/icon.svg` as is.\n\n### 5. Verify the built output\n\nRun `npm run build:pages`, then check `out/index.html` for the new title, the JSON-LD script and the icon links, and check that `out/sitemap.xml` and `out/robots.txt` exist. Validate the JSON-LD with Google's Rich Results Test or the schema.org validator after deploy.\n\n## Reused existing code\n\n- `SERVICES`, `CREDENTIALS` from `lib/landing/content.ts`\n- `INQUIRY_EMAIL` from `lib/landing/inquiry.ts`\n- `staticExportConfig` from `scripts/static-export.mjs` (trailingSlash / export behavior to respect)\n- Existing favicon `app/icon.svg`; metadata block in `app/layout.tsx`\n\n## Scenarios to Demonstrate\n\n- Home page: the visible page is identical to before. Head shows the new title, JSON-LD and icon links.\n- Inquiry page: title unchanged, canonical matches the served URL.\n- `sitemap.xml` and `robots.txt` present in the static export.\n- iOS \"Add to Home Screen\" shows the KLA monogram, not a screenshot.",
+  "description": "Added search and AI-answer setup without changing any visible copy: a search-friendly page title, social share image metadata, schema.org JSON-LD for the firm (address, LinkedIn, Allison Kolberg), a static sitemap.xml and robots.txt, a canonical URL on /inquiry/, and an Apple touch icon and favicon rendered from the existing icon. Footer address and LinkedIn now read shared constants with identical output, and SEARCH_SETUP.md lists the manual Google Search Console, Bing and Business Profile steps. Scope: this cycle owns no project deliverables and none are deferred. [disclosure] The structured data also names Allison as the firm's founder, which the plan did not ask for and the site does not state in words. [disclosure] Added lib/landing/site.ts and SEARCH_SETUP.md (linked from the README); the plan only said to list those steps in the handoff. [disclosure] The screen names in SEARCH_SETUP.md are written from memory, not checked against the live sites.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/capture.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/seo-and-aeo-setup-without-copy-changes.md\t.codeyam/plans/completed/seo-and-aeo-setup-without-copy-changes.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-capture-clock.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-check-attribution.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-content-probe.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-handlers.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-launch.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-mocks.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-playwright.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-targeting.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-visual-state.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/stack.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": ".gitignore",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/inquiry/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/layout.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/footer/FooterContactColumn.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "components/landing/footer/SocialLinks.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/content.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-browser-state.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-canvas-backing.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-capture-timing.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-check-attribution-retry.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-interaction-sequence.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-navigation.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-request-inventory.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-text-target.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/footercontactcolumn.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/sociallinks.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/state/dev-server-failures.jsonl",
+      "status": "added"
+    },
+    {
+      "path": "SEARCH_SETUP.md",
+      "status": "added"
+    },
+    {
+      "path": "app/apple-icon.png",
+      "status": "added"
+    },
+    {
+      "path": "app/favicon.ico",
+      "status": "added"
+    },
+    {
+      "path": "app/robots.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/robots.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/sitemap.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/sitemap.ts",
+      "status": "added"
+    },
+    {
+      "path": "components/seo/StructuredData.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "components/seo/StructuredData.tsx",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/site.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/site.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/structuredData.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/structuredData.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 154,
+    "testCache": 5,
+    "dependencyGraph": 6
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Inquiry - Full Page",
+      "screenshotPath": "inquiry-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Full Page",
+      "screenshotPath": "landing-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Menu Open, Phone Landscape",
+      "screenshotPath": "landing-menu-open-phone-landscape--phone-landscape.png"
+    },
+    {
+      "name": "Landing - Mobile Menu Open",
+      "screenshotPath": "landing-mobile-menu-open--mobile.png"
+    },
+    {
+      "name": "Root Layout - Manrope Shell",
+      "screenshotPath": "root-layout-manrope-shell--laptop.png"
+    },
+    {
+      "name": "About - Default",
+      "screenshotPath": "about-default--desktop.png"
+    },
+    {
+      "name": "AboutCloser - Default",
+      "screenshotPath": "aboutcloser-default--desktop.png"
+    },
+    {
+      "name": "AboutIntro - Default",
+      "screenshotPath": "aboutintro-default--desktop.png"
+    },
+    {
+      "name": "BurgerButton - Toggle",
+      "screenshotPath": "burgerbutton-toggle--mobile.png"
+    },
+    {
+      "name": "Button - CoralArrow",
+      "screenshotPath": "button-coralarrow--desktop.png"
+    },
+    {
+      "name": "Button - Dark",
+      "screenshotPath": "button-dark--desktop.png"
+    },
+    {
+      "name": "Button - Plain",
+      "screenshotPath": "button-plain--desktop.png"
+    },
+    {
+      "name": "CodeYamCredit - Default",
+      "screenshotPath": "codeyamcredit-default--desktop.png"
+    },
+    {
+      "name": "CodeYamWordmark - Default",
+      "screenshotPath": "codeyamwordmark-default--desktop.png"
+    },
+    {
+      "name": "Compare - Default",
+      "screenshotPath": "compare-default--desktop.png"
+    },
+    {
+      "name": "Compare - TwoRows",
+      "screenshotPath": "compare-tworows--desktop.png"
+    },
+    {
+      "name": "CompareCell - Dim",
+      "screenshotPath": "comparecell-dim--desktop.png"
+    },
+    {
+      "name": "CompareCell - Kla",
+      "screenshotPath": "comparecell-kla--desktop.png"
+    },
+    {
+      "name": "CompareCell - KlaLast",
+      "screenshotPath": "comparecell-klalast--desktop.png"
+    },
+    {
+      "name": "CompareIntro - Default",
+      "screenshotPath": "compareintro-default--desktop.png"
+    },
+    {
+      "name": "CompareRow - Last",
+      "screenshotPath": "comparerow-last--desktop.png"
+    },
+    {
+      "name": "CompareRow - Middle",
+      "screenshotPath": "comparerow-middle--desktop.png"
+    },
+    {
+      "name": "CompareTable - SingleRow",
+      "screenshotPath": "comparetable-singlerow--desktop.png"
+    },
+    {
+      "name": "CompareTable - ThreeRows",
+      "screenshotPath": "comparetable-threerows--desktop.png"
+    },
+    {
+      "name": "Contact - Default",
+      "screenshotPath": "contact-default--desktop.png"
+    },
+    {
+      "name": "ContactEmailAlt - Default",
+      "screenshotPath": "contactemailalt-default--desktop.png"
+    },
+    {
+      "name": "ContactHeadline - Default",
+      "screenshotPath": "contactheadline-default--desktop.png"
+    },
+    {
+      "name": "Credentials - Default",
+      "screenshotPath": "credentials-default--desktop.png"
+    },
+    {
+      "name": "Credentials - ShortList",
+      "screenshotPath": "credentials-shortlist--desktop.png"
+    },
+    {
+      "name": "DesktopNav - Default",
+      "screenshotPath": "desktopnav-default--desktop.png"
+    },
+    {
+      "name": "DesktopNav - ServicesActive",
+      "screenshotPath": "desktopnav-servicesactive--desktop.png"
+    },
+    {
+      "name": "Difference - ClickLastPoint",
+      "screenshotPath": "difference-clicklastpoint--desktop.png"
+    },
+    {
+      "name": "Difference - Default",
+      "screenshotPath": "difference-default--desktop.png"
+    },
+    {
+      "name": "DifferenceHead - Default",
+      "screenshotPath": "differencehead-default--desktop.png"
+    },
+    {
+      "name": "DifferencePanel - Active",
+      "screenshotPath": "differencepanel-active--desktop.png"
+    },
+    {
+      "name": "DifferenceTab - Active",
+      "screenshotPath": "differencetab-active--desktop.png"
+    },
+    {
+      "name": "DifferenceTab - ClickToActivate",
+      "screenshotPath": "differencetab-clicktoactivate--desktop.png"
+    },
+    {
+      "name": "DifferenceTab - Inactive",
+      "screenshotPath": "differencetab-inactive--desktop.png"
+    },
+    {
+      "name": "DifferenceTabs - FirstActive",
+      "screenshotPath": "differencetabs-firstactive--desktop.png"
+    },
+    {
+      "name": "DifferenceTabs - SelectThird",
+      "screenshotPath": "differencetabs-selectthird--desktop.png"
+    },
+    {
+      "name": "Eyebrow - Default",
+      "screenshotPath": "eyebrow-default--desktop.png"
+    },
+    {
+      "name": "Eyebrow - MarqueeLabel",
+      "screenshotPath": "eyebrow-marqueelabel--desktop.png"
+    },
+    {
+      "name": "FooterBottom - Default",
+      "screenshotPath": "footerbottom-default--desktop.png"
+    },
+    {
+      "name": "FooterContactColumn - Default",
+      "screenshotPath": "footercontactcolumn-default--desktop.png"
+    },
+    {
+      "name": "FooterLegal - ThreeNotices",
+      "screenshotPath": "footerlegal-threenotices--desktop.png"
+    },
+    {
+      "name": "FooterLinkColumn - Firm",
+      "screenshotPath": "footerlinkcolumn-firm--desktop.png"
+    },
+    {
+      "name": "FooterTop - Default",
+      "screenshotPath": "footertop-default--desktop.png"
+    },
+    {
+      "name": "Hero - Default",
+      "screenshotPath": "hero-default--desktop.png"
+    },
+    {
+      "name": "HeroMedia - Default",
+      "screenshotPath": "heromedia-default--desktop.png"
+    },
+    {
+      "name": "HeroText - Default",
+      "screenshotPath": "herotext-default--desktop.png"
+    },
+    {
+      "name": "IndustryChip - Default",
+      "screenshotPath": "industrychip-default--desktop.png"
+    },
+    {
+      "name": "InquiryEmbed - Default",
+      "screenshotPath": "inquiryembed-default--desktop.png"
+    },
+    {
+      "name": "InquiryFallback - Default",
+      "screenshotPath": "inquiryfallback-default--desktop.png"
+    },
+    {
+      "name": "InquiryHead - Default",
+      "screenshotPath": "inquiryhead-default--desktop.png"
+    },
+    {
+      "name": "InquirySection - Default",
+      "screenshotPath": "inquirysection-default--desktop.png"
+    },
+    {
+      "name": "LandingMain - Default",
+      "screenshotPath": "landingmain-default--desktop.png"
+    },
+    {
+      "name": "LegalNotice - FullWidth",
+      "screenshotPath": "legalnotice-fullwidth--desktop.png"
+    },
+    {
+      "name": "LegalNotice - Regular",
+      "screenshotPath": "legalnotice-regular--desktop.png"
+    },
+    {
+      "name": "Logo - Default",
+      "screenshotPath": "logo-default--desktop.png"
+    },
+    {
+      "name": "MarqueeTrack - Default",
+      "screenshotPath": "marqueetrack-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - AboutActiveHover",
+      "screenshotPath": "mobilemenu-aboutactivehover--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "MobileMenuFoot - Default",
+      "screenshotPath": "mobilemenufoot-default--mobile.png"
+    },
+    {
+      "name": "Monogram - WatermarkNavy",
+      "screenshotPath": "monogram-watermarknavy--desktop.png"
+    },
+    {
+      "name": "Position - Default",
+      "screenshotPath": "position-default--desktop.png"
+    },
+    {
+      "name": "PositionColumns - Default",
+      "screenshotPath": "positioncolumns-default--desktop.png"
+    },
+    {
+      "name": "SectionTitle - LeadOnly",
+      "screenshotPath": "sectiontitle-leadonly--desktop.png"
+    },
+    {
+      "name": "SectionTitle - WithAccent",
+      "screenshotPath": "sectiontitle-withaccent--desktop.png"
+    },
+    {
+      "name": "ServiceItem - First",
+      "screenshotPath": "serviceitem-first--desktop.png"
+    },
+    {
+      "name": "ServiceItem - TenthLongTitle",
+      "screenshotPath": "serviceitem-tenthlongtitle--desktop.png"
+    },
+    {
+      "name": "Services - Default",
+      "screenshotPath": "services-default--desktop.png"
+    },
+    {
+      "name": "Services - TwoServicesTwoIndustries",
+      "screenshotPath": "services-twoservicestwoindustries--desktop.png"
+    },
+    {
+      "name": "ServicesIntro - Default",
+      "screenshotPath": "servicesintro-default--desktop.png"
+    },
+    {
+      "name": "SiteFooter - Default",
+      "screenshotPath": "sitefooter-default--desktop.png"
+    },
+    {
+      "name": "SiteHeader - BurgerTap",
+      "screenshotPath": "siteheader-burgertap--mobile.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "SocialLinks - Default",
+      "screenshotPath": "sociallinks-default--desktop.png"
+    },
+    {
+      "name": "TestimonialCard - Feature",
+      "screenshotPath": "testimonialcard-feature--desktop.png"
+    },
+    {
+      "name": "TestimonialCard - LongQuote",
+      "screenshotPath": "testimonialcard-longquote--desktop.png"
+    },
+    {
+      "name": "TestimonialCard - Regular",
+      "screenshotPath": "testimonialcard-regular--desktop.png"
+    },
+    {
+      "name": "Testimonials - Default",
+      "screenshotPath": "testimonials-default--desktop.png"
+    },
+    {
+      "name": "Testimonials - RealQuotes",
+      "screenshotPath": "testimonials-realquotes--desktop.png"
+    },
+    {
+      "name": "TestimonialsHead - Default",
+      "screenshotPath": "testimonialshead-default--desktop.png"
+    },
+    {
+      "name": "UsMap - Default",
+      "screenshotPath": "usmap-default--desktop.png"
+    },
+    {
+      "name": "WhoWeServe - Default",
+      "screenshotPath": "whoweserve-default--desktop.png"
+    },
+    {
+      "name": "WhoWeServe - OneIndustry",
+      "screenshotPath": "whoweserve-oneindustry--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 65,
+    "passed": 65,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 65,
+        "passed": 65
+      }
+    ]
+  }
+}

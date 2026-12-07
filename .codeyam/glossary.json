@@ -707,6 +707,20 @@
     ]
   },
   {
+    "description": "Renders the site JSON-LD as an invisible script tag in the root layout head for search engines and AI answer tools.",
+    "filePath": "components/seo/StructuredData.tsx",
+    "name": "StructuredData",
+    "tags": [
+      "kolberg-landing",
+      "seo"
+    ],
+    "testFile": "components/seo/StructuredData.test.tsx",
+    "untestabilityReason": {
+      "justification": "Single invisible script tag with no props; nothing renders on screen, and its JSON output is covered by unit tests",
+      "kind": "trivial-wrapper"
+    }
+  },
+  {
     "description": "One quote card; `feature` makes it the large lead card.",
     "filePath": "components/landing/testimonials/TestimonialCard.tsx",
     "name": "TestimonialCard",
@@ -764,6 +778,16 @@
     "tags": [
       "kolberg-landing"
     ]
+  },
+  {
+    "description": "Builds an absolute kolberglegal.com URL for a site path, always with a trailing slash to match the GitHub Pages build and the canonical URLs.",
+    "filePath": "lib/landing/site.ts",
+    "name": "absoluteUrl",
+    "tags": [
+      "kolberg-landing",
+      "seo"
+    ],
+    "testFile": "lib/landing/site.test.ts"
   },
   {
     "description": "Active slice index for a tall scroll track split into n slices, clamped to 0..n-1; null when the track is not taller than the viewport.",
@@ -904,6 +928,16 @@
     "testFile": "lib/landing/format.test.ts"
   },
   {
+    "description": "Next.js metadata route emitted as static robots.txt: allows every crawler including AI answer engines and points at the sitemap.",
+    "filePath": "app/robots.ts",
+    "name": "robots",
+    "tags": [
+      "kolberg-landing",
+      "seo"
+    ],
+    "testFile": "app/robots.test.ts"
+  },
+  {
     "description": "Template build helper that runs next build with isolation routes excluded.",
     "filePath": "scripts/build-app.mjs",
     "name": "runBuild",
@@ -925,6 +959,16 @@
     "testFile": "lib/landing/scrollMath.test.ts"
   },
   {
+    "description": "Next.js metadata route emitted as static sitemap.xml: home and inquiry pages as absolute trailing-slash URLs.",
+    "filePath": "app/sitemap.ts",
+    "name": "sitemap",
+    "tags": [
+      "kolberg-landing",
+      "seo"
+    ],
+    "testFile": "app/sitemap.test.ts"
+  },
+  {
     "description": "Next.js config fields for the Pages static export (output export, unoptimized images, trailing slash), or an empty object for every other build.",
     "filePath": "scripts/static-export.mjs",
     "name": "staticExportConfig",
@@ -935,6 +979,26 @@
     "filePath": "scripts/static-export.mjs",
     "name": "staticExportDirs",
     "testFile": "scripts/static-export.test.ts"
+  },
+  {
+    "description": "Returns the schema.org JSON-LD graph for the site: LegalService for the firm, Person for Allison Kolberg and WebSite, built only from facts already on the page (address, email, services, credentials, LinkedIn).",
+    "filePath": "lib/landing/structuredData.ts",
+    "name": "structuredData",
+    "tags": [
+      "kolberg-landing",
+      "seo"
+    ],
+    "testFile": "lib/landing/structuredData.test.ts"
+  },
+  {
+    "description": "Serializes the structured-data graph to a JSON string safe to inline in a script tag, escaping less-than signs.",
+    "filePath": "lib/landing/structuredData.ts",
+    "name": "structuredDataJson",
+    "tags": [
+      "kolberg-landing",
+      "seo"
+    ],
+    "testFile": "lib/landing/structuredData.test.ts"
   },
   {
     "description": "Client hook: measures section tops on scroll/resize and returns the active nav key via activeSectionKey.",

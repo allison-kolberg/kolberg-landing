@@ -3,6 +3,19 @@ import { mobileNavLinks } from "./nav";
 
 export type NavLink = { href: string; label: string };
 
+/** Office address, shown in the footer and published in the structured data. */
+export const FIRM_ADDRESS = {
+  street: "1001 Bannock St. #1135",
+  city: "Denver",
+  region: "Colorado",
+  regionCode: "CO",
+  postalCode: "80204",
+  country: "US",
+};
+
+/** Allison Kolberg's LinkedIn profile: the footer icon link and the structured data's sameAs. */
+export const LINKEDIN_URL = "https://www.linkedin.com/in/allison-kolberg";
+
 export const NAV: NavLink[] = [
   { href: "#difference", label: "The KLA Difference" },
   { href: "#services", label: "What We Do" },

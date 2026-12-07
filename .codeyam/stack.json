@@ -46,6 +46,25 @@
       "match": [
         "Blocked cross-origin request to Next.js dev resource"
       ]
+    },
+    {
+      "command": "npm rebuild better-sqlite3",
+      "label": "rebuild native modules (ABI mismatch)",
+      "match": [
+        "ERR_DLOPEN_FAILED",
+        "NODE_MODULE_VERSION",
+        "did not self-register"
+      ],
+      "restartsApp": true
+    },
+    {
+      "commandRef": "dbPush",
+      "label": "regenerate Prisma client",
+      "match": [
+        "Cannot find module '.prisma/client",
+        "Failed to load external module @prisma/client"
+      ],
+      "restartsApp": true
     }
   ],
   "framework": "nextjs",

@@ -46,6 +46,123 @@
       "runner": "tests"
     },
     {
+      "description": "The search title starts with the unchanged site name",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "SEARCH_TITLE › leads with the site name",
+      "line": 44,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The search title carries the service and city keywords",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "SEARCH_TITLE › names the service and the city",
+      "line": 49,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Without an override the site lives on kolberglegal.com",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "SITE_URL › defaults to kolberglegal.com",
+      "line": 37,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The origin never ends in a slash, so joined URLs stay clean",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "SITE_URL › has no trailing slash",
+      "line": 33,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The script body parses back to the site graph",
+      "file": "components/seo/StructuredData.test.tsx",
+      "format": "vitest",
+      "key": "StructuredData › inlines the structured data graph",
+      "line": 16,
+      "registeredAt": "2026-12-07T17:17:05.702020478+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Nothing visible is rendered around the script",
+      "file": "components/seo/StructuredData.test.tsx",
+      "format": "vitest",
+      "key": "StructuredData › renders no visible markup",
+      "line": 21,
+      "registeredAt": "2026-12-07T17:17:05.702020478+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "It renders exactly one JSON-LD script tag",
+      "file": "components/seo/StructuredData.test.tsx",
+      "format": "vitest",
+      "key": "StructuredData › renders one ld+json script",
+      "line": 10,
+      "registeredAt": "2026-12-07T17:17:05.702020478+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A path without a leading slash still lands under the origin",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "absoluteUrl › accepts a path without a leading slash",
+      "line": 22,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Page paths get the trailing slash the Pages build serves",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "absoluteUrl › adds a trailing slash to a page path",
+      "line": 14,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A path that already ends in a slash is not doubled",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "absoluteUrl › does not double an existing trailing slash",
+      "line": 18,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Nested paths keep their inner slashes",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "absoluteUrl › keeps nested segments",
+      "line": 26,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The home page is the bare origin with one trailing slash",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "absoluteUrl › maps the root path to the origin with a slash",
+      "line": 6,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An empty path is treated as the home page",
+      "file": "lib/landing/site.test.ts",
+      "format": "vitest",
+      "key": "absoluteUrl › treats an empty path as the root",
+      "line": 10,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
       "description": "A slice boundary belongs to the following slice",
       "file": "lib/landing/scrollMath.test.ts",
       "format": "vitest",
@@ -514,6 +631,42 @@
       "runner": "tests"
     },
     {
+      "description": "Every crawler, AI crawlers included, may read the whole site",
+      "file": "app/robots.test.ts",
+      "format": "vitest",
+      "key": "robots › allows all crawlers everywhere",
+      "line": 7,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Nothing is disallowed",
+      "file": "app/robots.test.ts",
+      "format": "vitest",
+      "key": "robots › has no disallow rule",
+      "line": 11,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The host is the site origin",
+      "file": "app/robots.test.ts",
+      "format": "vitest",
+      "key": "robots › names the site host",
+      "line": 19,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Crawlers are pointed at the absolute sitemap URL",
+      "file": "app/robots.test.ts",
+      "format": "vitest",
+      "key": "robots › points at the sitemap",
+      "line": 15,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
       "description": "Combined with activeSectionKey it picks the crossed section",
       "file": "lib/landing/scrollMath.test.ts",
       "format": "vitest",
@@ -556,6 +709,42 @@
       "key": "sectionTops › skips unresolved selectors",
       "line": 91,
       "registeredAt": "2026-11-27T21:53:06.452265583+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The sitemap lists the home page and the inquiry page",
+      "file": "app/sitemap.test.ts",
+      "format": "vitest",
+      "key": "sitemap › lists home and inquiry",
+      "line": 7,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The home page carries the highest priority",
+      "file": "app/sitemap.test.ts",
+      "format": "vitest",
+      "key": "sitemap › ranks the home page first",
+      "line": 19,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every URL is absolute on https",
+      "file": "app/sitemap.test.ts",
+      "format": "vitest",
+      "key": "sitemap › uses absolute https URLs",
+      "line": 15,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every URL ends in a slash to match the canonical URLs",
+      "file": "app/sitemap.test.ts",
+      "format": "vitest",
+      "key": "sitemap › uses trailing-slash URLs",
+      "line": 11,
+      "registeredAt": "2026-12-07T17:05:58Z",
       "runner": "tests"
     },
     {
@@ -628,6 +817,123 @@
       "key": "staticExportDirs › skips directories that do not exist",
       "line": 46,
       "registeredAt": "2026-12-01T00:35:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The person, firm and website reference each other by id",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › cross-references nodes by id",
+      "line": 53,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The graph describes the firm, the attorney and the website",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › holds a LegalService, a Person and a WebSite",
+      "line": 17,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Both the firm and the attorney link to the same LinkedIn profile",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › links the firm and attorney to LinkedIn",
+      "line": 43,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "There is one knowsAbout entry per service on the page",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › lists one knowsAbout entry per service",
+      "line": 39,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The attorney's schools come from the credentials ticker",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › lists the attorney's schools",
+      "line": 48,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The firm name matches the site name exactly",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › names the firm with the site name and legal name",
+      "line": 21,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Facts not printed on the site are never published",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › omits phone, hours and ratings",
+      "line": 64,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "URLs are absolute and use the trailing-slash home URL",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › uses the absolute home URL",
+      "line": 59,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The published address is the same value the footer shows",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › uses the footer address",
+      "line": 27,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The contact email is the inquiry inbox",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › uses the inquiry email",
+      "line": 35,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The graph declares the schema.org vocabulary",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredData › uses the schema.org context",
+      "line": 13,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A less-than sign cannot close the script tag early",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredDataJson › escapes less-than signs",
+      "line": 78,
+      "registeredAt": "2026-12-07T17:05:58Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The inline script content parses back to the same graph",
+      "file": "lib/landing/structuredData.test.ts",
+      "format": "vitest",
+      "key": "structuredDataJson › round-trips through JSON",
+      "line": 74,
+      "registeredAt": "2026-12-07T17:05:58Z",
       "runner": "tests"
     }
   ],

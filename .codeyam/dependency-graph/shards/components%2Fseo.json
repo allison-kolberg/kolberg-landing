@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "components/seo/StructuredData.test.tsx::__file_root__": {
+      "filePath": "components/seo/StructuredData.test.tsx",
+      "importedBy": [],
+      "imports": [
+        "components/seo/StructuredData.tsx::StructuredData",
+        "lib/landing/structuredData.ts::structuredData"
+      ],
+      "name": "__file_root__"
+    },
+    "components/seo/StructuredData.tsx::StructuredData": {
+      "filePath": "components/seo/StructuredData.tsx",
+      "importedBy": [
+        "app/layout.tsx::RootLayout",
+        "components/seo/StructuredData.test.tsx::__file_root__"
+      ],
+      "imports": [
+        "lib/landing/structuredData.ts::structuredDataJson"
+      ],
+      "name": "StructuredData"
+    }
+  },
+  "files": {
+    "components/seo/StructuredData.test.tsx": {
+      "importedBy": [],
+      "imports": [
+        "components/seo/StructuredData.tsx",
+        "lib/landing/structuredData.ts"
+      ]
+    },
+    "components/seo/StructuredData.tsx": {
+      "importedBy": [
+        "app/layout.tsx",
+        "components/seo/StructuredData.test.tsx"
+      ],
+      "imports": [
+        "lib/landing/structuredData.ts"
+      ]
+    }
+  }
+}
