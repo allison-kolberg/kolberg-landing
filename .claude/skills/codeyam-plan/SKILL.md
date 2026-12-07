@@ -564,7 +564,16 @@ ask. Rendering these three as prose leaves the user typing "commit it" by hand
   (and any asset files) are listed; if anything else appears, run `git reset
   --soft HEAD~1` and retry with the pathspec form.
 
-  **Append `[skip ci]` only when this commit targets `main`.** A plan file changes no source or tests, so a plan commit landing directly on `main` must not trigger CI. On a branch, OMIT it: GitHub honors the token for the open PR's run, so a plan commit carrying it silently suppresses that PR's CI. The condition is the target, not the token — same rule on the initial commit and on any amend.
+  **Append `[skip ci]` only when this commit targets `main`.** A plan file changes no source or tests, so a plan commit landing directly on `main` must not trigger CI. On a branch, leave the message alone: `editor push` tags a plans-only push's tip with `[skip ci]` itself (only when everything pushed is planning or state), so the push does not cancel the open PR's in-flight CI run, and `editor merge-pr` accepts that plan-only tail over the last green run. The condition is the target, not the token — same rule on the initial commit and on any amend.
+
+  **A branch being audited, or whose PR has CI running, gets no plan commit — ship to `main` instead, without asking.** Before committing, run both checks (on a branch other than `main`):
+
+  ```bash
+  codeyam-editor editor audit-hold status --format json   # "blocksOthers": true = another session's audit holds this branch
+  gh pr checks                                            # exit 8 = CI still running; skip when gh cannot answer or the project is not on GitHub
+  ```
+
+  If either says yes, skip the `git add` / `git commit` / `editor push` below and run `codeyam-editor editor plan-ship-to-primary <slug>`, attended or unattended, with no question. It commits the plan onto the remote `main` with `[skip ci]` without touching this branch, and removes the local copy; every branch picks it up on its next sync. Report it as "Shipped to main — `<branch>` is being audited / its CI is running, so the plan stays off it." A plan commit on a branch an audit or a CI run is judging moves the tip that run is judging (on 2026-12-04 one such push cost an audit ~20 minutes of CI). Otherwise commit to the branch as below. (If a plan commit does reach `editor push` on a held branch anyway, the push reroutes it to `main` itself.)
 
   The plan file is brand-new and untracked, so it must be staged before the
   pathspec commit — `git commit -- <pathspec>` only commits *already-tracked*
@@ -577,7 +586,7 @@ ask. Rendering these three as prose leaves the user typing "commit it" by hand
   # Add the asset dir pathspec too when the plan co-located assets:
   #   git add .codeyam/plans/<slug>.md .codeyam/plans/assets/<slug>
   git add .codeyam/plans/<slug>.md
-  # On a branch (the usual case) — no [skip ci]; it would suppress the open PR's run.
+  # On a branch (the usual case) — no [skip ci]; `editor push` adds it to a plans-only push.
   # Committing directly on main? Append " [skip ci]" to the message.
   git commit -m "plan: <short description of the feature/fix>" -- .codeyam/plans/<slug>.md
   git show --stat --name-only HEAD   # verify only the plan file (and any assets) are in the commit
