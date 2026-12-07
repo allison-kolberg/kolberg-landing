@@ -88,10 +88,15 @@
       "source": "deferred-deliverable",
       "deliverableId": "plan-file-actions-deploy-pages",
       "prefix": "ne",
-      "status": "pending",
+      "status": "written",
+      "planSlug": "ne--finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 3
+      "sightings": 3,
+      "decidedAt": "2026-12-07T22:00:37Z",
+      "sightingsAtDecision": 3,
+      "offeredCount": 1,
+      "lastOfferedAt": "2026-12-07T21:20:10.129480738+00:00"
     },
     {
       "id": "finish-new-file-components-landing-inquiry-inquiryembed-tsx-exists-from-inquiry-page-with-an-on",

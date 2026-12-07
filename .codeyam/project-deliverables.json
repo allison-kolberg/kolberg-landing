@@ -184,11 +184,11 @@
       "id": "plan-file-actions-deploy-pages",
       "text": "New file `actions/deploy-pages` exists",
       "status": "dropped",
-      "resolvedAt": "2026-12-01T02:34:29.481504741+00:00",
-      "resolvedInFeature": "ne -- Host the KLA site on GitHub Pages at kolberglegal.com, replacing the Vercel plan",
-      "planSlug": null,
+      "resolvedAt": "2026-12-07T22:00:37.921978817+00:00",
+      "resolvedInFeature": null,
+      "planSlug": "ne--finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
       "note": "Plan error: actions/deploy-pages is a GitHub Action used in pages.yml line 46, not a repo file",
-      "decidedBy": "agent",
+      "decidedBy": "user",
       "track": "build",
       "fromPlan": {
         "slug": "ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan"
