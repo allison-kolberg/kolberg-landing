@@ -389,6 +389,160 @@
       "fromPlan": {
         "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
       }
+    },
+    {
+      "id": "plan-1-113e-page-titles-and-og-image-dimensions",
+      "text": "1. Page titles and OG image dimensions",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:34.852152118+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "SEARCH_TITLE in app/layout.tsx; OG image declared 1600x1200; /inquiry/ canonical",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-2-113e-structured-data",
+      "text": "2. Structured data",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:34.884212285+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "lib/landing/structuredData.ts JSON-LD rendered by components/seo/StructuredData.tsx in root layout; unit-tested",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-3-113e-sitemap-and-robots",
+      "text": "3. Sitemap and robots",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:34.933902865+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "app/sitemap.ts and app/robots.ts, force-static, tested",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-4-113e-icon-fallbacks",
+      "text": "4. Icon fallbacks",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:34.971829401+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "app/apple-icon.png (180px) and app/favicon.ico rendered from app/icon.svg",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-5-113e-verify-the-built-output",
+      "text": "5. Verify the built output",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:35.005860985+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "Static export in a scratch copy produced sitemap.xml, robots.txt, icons, JSON-LD and inquiry canonical in out/",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-file-113e-lib-landing-structureddata-ts",
+      "text": "New file `lib/landing/structuredData.ts` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:35.045897721+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "File exists, committed in a5331d1",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-file-113e-lib-landing-structureddata-test",
+      "text": "New file `lib/landing/structuredData.test.ts` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:35.084076407+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "File exists, committed in a5331d1",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-file-113e-app-sitemap-ts",
+      "text": "New file `app/sitemap.ts` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:35.120781777+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "File exists, committed in a5331d1",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-file-113e-app-robots-ts",
+      "text": "New file `app/robots.ts` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:35.156894968+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "File exists, committed in a5331d1",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-file-113e-app-apple-icon-png",
+      "text": "New file `app/apple-icon.png` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:35.191238021+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "File exists, committed in a5331d1",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
+    },
+    {
+      "id": "plan-file-113e-app-favicon-ico",
+      "text": "New file `app/favicon.ico` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-07T20:49:35.253648832+00:00",
+      "resolvedInFeature": "SEO and AEO setup without copy changes",
+      "planSlug": null,
+      "note": "File exists, committed in a5331d1",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "seo-and-aeo-setup-without-copy-changes"
+      }
     }
   ]
 }

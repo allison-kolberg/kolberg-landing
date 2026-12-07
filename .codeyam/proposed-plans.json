@@ -20,7 +20,6 @@
         "fnd-1050135a057b"
       ],
       "evidenceSessions": 2,
-      "ideaRank": 1,
       "offeredCount": 1,
       "lastOfferedAt": "2026-12-02T01:53:30.471671415+00:00",
       "theme": {
@@ -28,6 +27,106 @@
         "score": 196,
         "verifiedAt": "6502908423275f709bf59e90dc6ec2e0c4eea388"
       }
+    },
+    {
+      "id": "make-the-linter-run-again",
+      "title": "Make the linter run again",
+      "mode": "backend",
+      "body": "## Root cause\neslint.config.mjs imports `eslint-config-next/core-web-vitals` and `eslint-config-next/typescript` as flat-config modules (the eslint-config-next v16 layout), but package.json pins `eslint-config-next` ^15.3.3, which does not export those paths. ESLint fails at config load with ERR_MODULE_NOT_FOUND, so no file is ever linted.\n\n## Evidence\nfnd-1eb8fb124d6f, fnd-be8c11d4e4de. `eslint.config.mjs:2` imports `eslint-config-next/core-web-vitals`; `package.json:28` pins `\"eslint-config-next\": \"^15.3.3\"`. Re-ran `npm run lint` on a5331d1: same ERR_MODULE_NOT_FOUND.\n\n## Smallest fix\nAlign the two: either bump `eslint-config-next` in package.json to the major matching the installed `next`, or rewrite eslint.config.mjs to the v15 FlatCompat form. Then fix or suppress whatever lint errors surface, and consider adding lint as a static check in .codeyam/editor.json.\n\n## Cost of leaving it\nEvery change ships unlinted; hook-rule and accessibility mistakes that eslint-config-next catches go unnoticed, and each session spends time re-confirming the crash is pre-existing.",
+      "reason": "Two findings across sessions (one blocked) show npm run lint crashing at config load; it was still crashing on a5331d1.",
+      "outcome": "Code style and common React mistakes get caught again before they reach the live site, instead of the check crashing every time.",
+      "severity": 5,
+      "source": "debt-synthesis",
+      "status": "pending",
+      "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
+      "kind": "tech-debt",
+      "sightings": 2,
+      "evidenceIds": [
+        "fnd-1eb8fb124d6f",
+        "fnd-be8c11d4e4de"
+      ],
+      "evidenceSessions": 1,
+      "ideaRank": 1,
+      "theme": {
+        "lane": "app",
+        "score": 309,
+        "verifiedAt": "a5331d1ae975033645976126fc4ad15308b7f8c1"
+      }
+    },
+    {
+      "id": "finish-new-file-actions-upload-pages-artifact-exists-from-host-the-kla-site-on-github-pages-at",
+      "title": "Finish \"New file `actions/upload-pages-artifact` exists\" from Host the KLA site on GitHub Pages at…",
+      "mode": "backend",
+      "body": "## Summary\n\nAn open item from the plan `ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan` (\"Host the KLA site on GitHub Pages at kolberglegal.com, replacing the Vercel plan\"): \"New file `actions/upload-pages-artifact` exists\". That plan's build left it undone or only partly done, and this plan finishes it.\n\n## What the source plan asked for\n\nThe plan's `### New file `actions/upload-pages-artifact` exists` section could not be found in its Implementation section, so it is not quoted here. Read the plan at `.codeyam/plans/completed/ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan.md`.\n\n## Why it was left open\n\nPlan error: actions/upload-pages-artifact is a GitHub Action used in pages.yml line 34, not a repo file\n\n## Implementation\n\n### 1. Finish \"New file `actions/upload-pages-artifact` exists\"\n\nConfirm what is already in place at the evidence location above, then finish what the quoted section asks for.",
+      "reason": "Plan error: actions/upload-pages-artifact is a GitHub Action used in pages.yml line 34, not a repo file",
+      "severity": 3,
+      "source": "deferred-deliverable",
+      "deliverableId": "plan-file-actions-upload-pages-artifact",
+      "prefix": "ne",
+      "status": "pending",
+      "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
+      "kind": "feature",
+      "sightings": 2
+    },
+    {
+      "id": "finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
+      "title": "Finish \"New file `actions/deploy-pages` exists\" from Host the KLA site on GitHub Pages at kolbergle…",
+      "mode": "backend",
+      "body": "## Summary\n\nAn open item from the plan `ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan` (\"Host the KLA site on GitHub Pages at kolberglegal.com, replacing the Vercel plan\"): \"New file `actions/deploy-pages` exists\". That plan's build left it undone or only partly done, and this plan finishes it.\n\n## What the source plan asked for\n\nThe plan's `### New file `actions/deploy-pages` exists` section could not be found in its Implementation section, so it is not quoted here. Read the plan at `.codeyam/plans/completed/ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan.md`.\n\n## Why it was left open\n\nPlan error: actions/deploy-pages is a GitHub Action used in pages.yml line 46, not a repo file\n\n## Implementation\n\n### 1. Finish \"New file `actions/deploy-pages` exists\"\n\nConfirm what is already in place at the evidence location above, then finish what the quoted section asks for.",
+      "reason": "Plan error: actions/deploy-pages is a GitHub Action used in pages.yml line 46, not a repo file",
+      "severity": 3,
+      "source": "deferred-deliverable",
+      "deliverableId": "plan-file-actions-deploy-pages",
+      "prefix": "ne",
+      "status": "pending",
+      "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
+      "kind": "feature",
+      "sightings": 2
+    },
+    {
+      "id": "finish-new-file-components-landing-inquiry-inquiryembed-tsx-exists-from-inquiry-page-with-an-on",
+      "title": "Finish \"New file `components/landing/inquiry/InquiryEmbed.tsx` exists\" from Inquiry page with an on…",
+      "mode": "backend",
+      "body": "## Summary\n\nAn open item from the plan `ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form` (\"Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form\"): \"New file `components/landing/inquiry/InquiryEmbed.tsx` exists\". That plan's build left it undone or only partly done, and this plan finishes it.\n\n## What the source plan asked for\n\nThe plan's `### New file `components/landing/inquiry/InquiryEmbed.tsx` exists` section could not be found in its Implementation section, so it is not quoted here. Read the plan at `.codeyam/plans/completed/ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form.md`.\n\n## Why it was left open\n\nSuperseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.\n\n## Implementation\n\n### 1. Finish \"New file `components/landing/inquiry/InquiryEmbed.tsx` exists\"\n\nConfirm what is already in place at the evidence location above, then finish what the quoted section asks for.",
+      "reason": "Superseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.",
+      "severity": 3,
+      "source": "deferred-deliverable",
+      "deliverableId": "plan-file-components-landing-inquiry",
+      "prefix": "ne",
+      "status": "pending",
+      "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
+      "kind": "feature",
+      "sightings": 2
+    },
+    {
+      "id": "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
+      "title": "Finish \"Question model and submission payload\" from Inquiry page with an on-brand multi-step intake…",
+      "mode": "backend",
+      "body": "## Summary\n\nAn open item from the plan `ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form` (\"Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form\"): \"1. Question model and submission payload\". That plan's build left it undone or only partly done, and this plan finishes it.\n\n## What the source plan asked for\n\nThe plan's `### 1. Question model and submission payload` section could not be found in its Implementation section, so it is not quoted here. Read the plan at `.codeyam/plans/completed/ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form.md`.\n\n## Why it was left open\n\nSuperseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.\n\n## Implementation\n\n### 1. Finish \"Question model and submission payload\"\n\nConfirm what is already in place at the evidence location above, then finish what the quoted section asks for.",
+      "reason": "Superseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.",
+      "severity": 3,
+      "source": "deferred-deliverable",
+      "deliverableId": "plan-1-question-model-and-submission-payload",
+      "prefix": "ne",
+      "status": "pending",
+      "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
+      "kind": "feature",
+      "sightings": 2
+    },
+    {
+      "id": "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits",
+      "title": "Finish \"The form component\" from Inquiry page with an on-brand multi-step intake form that submits…",
+      "mode": "backend",
+      "body": "## Summary\n\nAn open item from the plan `ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form` (\"Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form\"): \"2. The form component\". That plan's build left it undone or only partly done, and this plan finishes it.\n\n## What the source plan asked for\n\nThe plan's `### 2. The form component` section could not be found in its Implementation section, so it is not quoted here. Read the plan at `.codeyam/plans/completed/ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form.md`.\n\n## Why it was left open\n\nSuperseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.\n\n## Implementation\n\n### 1. Finish \"The form component\"\n\nConfirm what is already in place at the evidence location above, then finish what the quoted section asks for.",
+      "reason": "Superseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.",
+      "severity": 3,
+      "source": "deferred-deliverable",
+      "deliverableId": "plan-2-the-form-component",
+      "prefix": "ne",
+      "status": "pending",
+      "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
+      "kind": "feature",
+      "sightings": 2
     }
   ],
   "rounds": [
@@ -105,6 +204,30 @@
       "at": "2026-12-02T16:04:15.223876411+00:00",
       "feature": "Critical security advisory in the linter cleared",
       "notes": "Dependency-only change: cross-spawn 7.0.6 -> 7.1.2 in package-lock.json via npm update, within eslint's existing range. npm audit is clean. The conversation was reset at reconcile, and the remaining steps (audit, journal, sync, finalize at…"
+    },
+    {
+      "at": "2026-12-07T20:49:28.109328168+00:00",
+      "feature": "Search and AI-answer setup for the Kolberg site",
+      "notes": "SEO/AEO cycle shipped as a5331d1. StructuredData was marked trivial-wrapper (invisible script tag); its JSON is unit-tested. Lint still broken (eslint-config-next v15 vs v16 import style). The live tree's static export was only verified in…",
+      "proposedIds": [
+        "finish-new-file-actions-upload-pages-artifact-exists-from-host-the-kla-site-on-github-pages-at",
+        "finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
+        "finish-new-file-components-landing-inquiry-inquiryembed-tsx-exists-from-inquiry-page-with-an-on",
+        "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
+        "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits"
+      ]
+    },
+    {
+      "at": "2026-12-07T20:49:38.373133666+00:00",
+      "feature": "Search and AI-answer setup for the Kolberg site",
+      "notes": "SEO/AEO cycle shipped as a5331d1. StructuredData was marked trivial-wrapper (invisible script tag); its JSON is unit-tested. Lint still broken (eslint-config-next v15 vs v16 import style). The live tree's static export was only verified in…",
+      "proposedIds": [
+        "finish-new-file-actions-upload-pages-artifact-exists-from-host-the-kla-site-on-github-pages-at",
+        "finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
+        "finish-new-file-components-landing-inquiry-inquiryembed-tsx-exists-from-inquiry-page-with-an-on",
+        "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
+        "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits"
+      ]
     }
   ],
   "syntheses": [
@@ -213,6 +336,22 @@
       ],
       "notes": "The badge-repoint-from-stale-origin finding recurs across two sessions, but its fix lives in codeyam-editor's source, which this repo cannot verify or name files in. Left as findings for now. The empty-seed and mtime-graph findings each come from one session only.",
       "cycle": "The site fits every screen size"
+    },
+    {
+      "at": "2026-12-07T20:49:28.109328168+00:00",
+      "lane": "app",
+      "consumedIds": [
+        "fnd-1eb8fb124d6f",
+        "fnd-be8c11d4e4de",
+        "fnd-09ef38be5f1a",
+        "fnd-e93384a673e2",
+        "fnd-659df658edf7"
+      ],
+      "keptIds": [
+        "make-the-linter-run-again"
+      ],
+      "notes": "Inquiry page missing test (fnd-09ef38be5f1a) is a single cosmetic-impact finding; not admitted as a theme.",
+      "cycle": "Search and AI-answer setup for the Kolberg site"
     }
   ]
 }
