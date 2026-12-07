@@ -91,7 +91,7 @@
       "status": "pending",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 2
+      "sightings": 3
     },
     {
       "id": "finish-new-file-components-landing-inquiry-inquiryembed-tsx-exists-from-inquiry-page-with-an-on",
@@ -106,7 +106,7 @@
       "status": "pending",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 2
+      "sightings": 3
     },
     {
       "id": "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
@@ -121,7 +121,7 @@
       "status": "pending",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 2
+      "sightings": 3
     },
     {
       "id": "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits",
@@ -136,7 +136,7 @@
       "status": "pending",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 2
+      "sightings": 3
     }
   ],
   "rounds": [
@@ -233,6 +233,17 @@
       "notes": "SEO/AEO cycle shipped as a5331d1. StructuredData was marked trivial-wrapper (invisible script tag); its JSON is unit-tested. Lint still broken (eslint-config-next v15 vs v16 import style). The live tree's static export was only verified in…",
       "proposedIds": [
         "finish-new-file-actions-upload-pages-artifact-exists-from-host-the-kla-site-on-github-pages-at",
+        "finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
+        "finish-new-file-components-landing-inquiry-inquiryembed-tsx-exists-from-inquiry-page-with-an-on",
+        "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
+        "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits"
+      ]
+    },
+    {
+      "at": "2026-12-07T21:19:59.143666992+00:00",
+      "feature": "Linting works again",
+      "notes": "Lint was broken by an outdated eslint-config-next; bumped to ^16.5.1, ignored .codeyam/ and .claude/, added an eslint static check with zero warnings allowed. useMobileMenu effect logic moved into syncMenuReveal with 5 tests. Mobile-menu c…",
+      "proposedIds": [
         "finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
         "finish-new-file-components-landing-inquiry-inquiryembed-tsx-exists-from-inquiry-page-with-an-on",
         "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
