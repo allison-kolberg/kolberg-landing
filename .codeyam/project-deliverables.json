@@ -170,11 +170,11 @@
       "id": "plan-file-actions-upload-pages-artifact",
       "text": "New file `actions/upload-pages-artifact` exists",
       "status": "dropped",
-      "resolvedAt": "2026-12-01T02:34:29.453965254+00:00",
-      "resolvedInFeature": "ne -- Host the KLA site on GitHub Pages at kolberglegal.com, replacing the Vercel plan",
-      "planSlug": null,
+      "resolvedAt": "2026-12-07T20:49:56.614435856+00:00",
+      "resolvedInFeature": null,
+      "planSlug": "ne--finish-new-file-actions-upload-pages-artifact-exists-from-host-the-kla-site-on-github-pages-at",
       "note": "Plan error: actions/upload-pages-artifact is a GitHub Action used in pages.yml line 34, not a repo file",
-      "decidedBy": "agent",
+      "decidedBy": "user",
       "track": "build",
       "fromPlan": {
         "slug": "ne--host-the-kla-site-on-github-pages-at-kolberglegal-com-replacing-the-vercel-plan"
