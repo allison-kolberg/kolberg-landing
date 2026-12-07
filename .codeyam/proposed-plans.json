@@ -37,16 +37,21 @@
       "outcome": "Code style and common React mistakes get caught again before they reach the live site, instead of the check crashing every time.",
       "severity": 5,
       "source": "debt-synthesis",
-      "status": "pending",
+      "status": "written",
+      "planSlug": "make-the-linter-run-again",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "tech-debt",
       "sightings": 2,
+      "decidedAt": "2026-12-07T20:49:55Z",
+      "sightingsAtDecision": 2,
       "evidenceIds": [
         "fnd-1eb8fb124d6f",
         "fnd-be8c11d4e4de"
       ],
       "evidenceSessions": 1,
       "ideaRank": 1,
+      "offeredCount": 1,
+      "lastOfferedAt": "2026-12-07T20:49:49.692675193+00:00",
       "theme": {
         "lane": "app",
         "score": 309,
@@ -66,7 +71,9 @@
       "status": "pending",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 2
+      "sightings": 2,
+      "offeredCount": 1,
+      "lastOfferedAt": "2026-12-07T20:49:49.692675193+00:00"
     },
     {
       "id": "finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
