@@ -1,0 +1,117 @@
+{
+  "timestamp": "2026-12-07T21:16:55Z",
+  "title": "Make the linter run again",
+  "feature": "Make the linter run again",
+  "type": "feature",
+  "userRequest": "## Root cause\neslint.config.mjs imports `eslint-config-next/core-web-vitals` and `eslint-config-next/typescript` as flat-config modules (the eslint-config-next v16 layout), but package.json pins `eslint-config-next` ^15.3.3, which does not export those paths. ESLint fails at config load with ERR_MODULE_NOT_FOUND, so no file is ever linted.\n\n## Evidence\nfnd-1eb8fb124d6f, fnd-be8c11d4e4de. `eslint.config.mjs:2` imports `eslint-config-next/core-web-vitals`; `package.json:28` pins `\"eslint-config-next\": \"^15.3.3\"`. Re-ran `npm run lint` on a5331d1: same ERR_MODULE_NOT_FOUND.\n\n## Smallest fix\nAlign the two: either bump `eslint-config-next` in package.json to the major matching the installed `next`, or rewrite eslint.config.mjs to the v15 FlatCompat form. Then fix or suppress whatever lint errors surface, and consider adding lint as a static check in .codeyam/editor.json.\n\n## Cost of leaving it\nEvery change ships unlinted; hook-rule and accessibility mistakes that eslint-config-next catches go unnoticed, and each session spends time re-confirming the crash is pre-existing.",
+  "description": "ESLint crashed at config load (ERR_MODULE_NOT_FOUND) because eslint.config.mjs uses the eslint-config-next v16 flat-config entry points while package.json pinned ^15. Bumped eslint-config-next to ^16.5.1 to match Next 16, ignored .codeyam/ and .claude/ tooling folders, removed a now-unused eslint-disable in app/layout.tsx, and fixed the one real finding: useMobileMenu called setShown synchronously in an effect body (react-hooks/set-state-in-effect). That effect logic now lives in syncMenuReveal, which hides the menu from the effect cleanup instead; 5 unit tests cover it, two proven red against the old behavior. Added an eslint static check with zero warnings allowed to .codeyam/editor.json so lint gates every change. Disclosures: eslint-config-next 16.5.1 is one minor ahead of the installed next 16.4.6, same major; the syncMenuReveal extraction was not in the plan and exists so the fix is testable without a DOM. Scope verdict: this maintenance cycle owns no project deliverables; none delivered, none deferred.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/editor.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/make-the-linter-run-again.md\t.codeyam/plans/completed/make-the-linter-run-again.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "app/layout.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "status": "modified"
+    },
+    {
+      "path": "lib/landing/hooks/useMobileMenu.ts",
+      "status": "modified"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "modified"
+    },
+    {
+      "path": "package.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/red-proofs/make-the-linter-run-again.json",
+      "status": "added"
+    },
+    {
+      "path": "lib/landing/hooks/useMobileMenu.test.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 11,
+    "testCache": 5,
+    "dependencyGraph": 3
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Inquiry - Full Page",
+      "screenshotPath": "inquiry-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Full Page",
+      "screenshotPath": "landing-full-page--desktop.png"
+    },
+    {
+      "name": "Landing - Menu Open, Phone Landscape",
+      "screenshotPath": "landing-menu-open-phone-landscape--phone-landscape.png"
+    },
+    {
+      "name": "Landing - Mobile Menu Open",
+      "screenshotPath": "landing-mobile-menu-open--mobile.png"
+    },
+    {
+      "name": "Root Layout - Manrope Shell",
+      "screenshotPath": "root-layout-manrope-shell--laptop.png"
+    },
+    {
+      "name": "SiteHeader - BurgerTap",
+      "screenshotPath": "siteheader-burgertap--mobile.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 109,
+    "passed": 109,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 109,
+        "passed": 109
+      }
+    ]
+  }
+}

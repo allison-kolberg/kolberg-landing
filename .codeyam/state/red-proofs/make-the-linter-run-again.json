@@ -1,0 +1,45 @@
+{
+  "provenAt": "2026-12-07T20:59:13Z",
+  "slug": "make-the-linter-run-again",
+  "paths": [],
+  "runScope": [
+    "lib/landing/hooks/useMobileMenu.ts",
+    "lib/landing/hooks/useMobileMenu.test.ts"
+  ],
+  "neuters": [
+    {
+      "file": "lib/landing/hooks/useMobileMenu.ts",
+      "find": "  if (!open) return undefined;",
+      "replace": "  if (!open) { deps.setShown(false); return undefined; }"
+    },
+    {
+      "file": "lib/landing/hooks/useMobileMenu.ts",
+      "find": "    deps.cancelFrame(id);\n    deps.setShown(false);",
+      "replace": "    deps.cancelFrame(id);"
+    }
+  ],
+  "withFixSource": "re-run",
+  "tests": {
+    "cleanup after opening hides the menu": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    },
+    "closed state removes menu-open and never sets shown synchronously": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    }
+  },
+  "proof": {
+    "verdict": "proven",
+    "flipped": [
+      "closed state removes menu-open and never sets shown synchronously",
+      "cleanup after opening hides the menu"
+    ]
+  }
+}

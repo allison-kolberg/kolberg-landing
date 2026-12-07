@@ -934,5 +934,50 @@
     "statusRing": [
       "pass|full|2026-12-07T17:06:00.279Z"
     ]
+  },
+  "syncMenuReveal › cleanup after opening hides the menu": {
+    "file": "lib/landing/hooks/useMobileMenu.test.ts",
+    "lastRunAt": "2026-12-07T20:59:44.780Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T20:59:44.780Z"
+    ]
+  },
+  "syncMenuReveal › cleanup before the frame cancels the pending fade-in": {
+    "file": "lib/landing/hooks/useMobileMenu.test.ts",
+    "lastRunAt": "2026-12-07T20:59:44.780Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T20:59:44.780Z"
+    ]
+  },
+  "syncMenuReveal › closed state removes menu-open and never sets shown synchronously": {
+    "file": "lib/landing/hooks/useMobileMenu.test.ts",
+    "lastRunAt": "2026-12-07T20:59:44.780Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T20:59:44.780Z"
+    ]
+  },
+  "syncMenuReveal › opening adds menu-open and defers shown to the next frame": {
+    "file": "lib/landing/hooks/useMobileMenu.test.ts",
+    "lastRunAt": "2026-12-07T20:59:44.780Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T20:59:44.780Z"
+    ]
+  },
+  "syncMenuReveal › reopen after close fades in again": {
+    "file": "lib/landing/hooks/useMobileMenu.test.ts",
+    "lastRunAt": "2026-12-07T20:59:44.780Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-07T20:59:44.780Z"
+    ]
   }
 }

@@ -935,6 +935,51 @@
       "line": 74,
       "registeredAt": "2026-12-07T17:05:58Z",
       "runner": "tests"
+    },
+    {
+      "description": "Closing an open menu runs the cleanup, which must hide it so the next open replays the fade-in instead of appearing instantly.",
+      "file": "lib/landing/hooks/useMobileMenu.test.ts",
+      "format": "vitest",
+      "key": "syncMenuReveal › cleanup after opening hides the menu",
+      "line": 66,
+      "registeredAt": "2026-12-07T20:59:43Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Closing before the frame fires must cancel the pending fade-in so a stale callback cannot mark a closed menu as shown.",
+      "file": "lib/landing/hooks/useMobileMenu.test.ts",
+      "format": "vitest",
+      "key": "syncMenuReveal › cleanup before the frame cancels the pending fade-in",
+      "line": 76,
+      "registeredAt": "2026-12-07T20:59:43Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The lint fix: a closed menu's effect body must not call setShown at all, since setState inside an effect body triggers cascading renders.",
+      "file": "lib/landing/hooks/useMobileMenu.test.ts",
+      "format": "vitest",
+      "key": "syncMenuReveal › closed state removes menu-open and never sets shown synchronously",
+      "line": 55,
+      "registeredAt": "2026-12-07T20:59:43Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Opening locks body scroll but must not set `shown` synchronously — the fade-in only starts on the next animation frame.",
+      "file": "lib/landing/hooks/useMobileMenu.test.ts",
+      "format": "vitest",
+      "key": "syncMenuReveal › opening adds menu-open and defers shown to the next frame",
+      "line": 44,
+      "registeredAt": "2026-12-07T20:59:43Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Reopening after a close must fade in again on a fresh frame.",
+      "file": "lib/landing/hooks/useMobileMenu.test.ts",
+      "format": "vitest",
+      "key": "syncMenuReveal › reopen after close fades in again",
+      "line": 86,
+      "registeredAt": "2026-12-07T20:59:43Z",
+      "runner": "tests"
     }
   ],
   "version": 2

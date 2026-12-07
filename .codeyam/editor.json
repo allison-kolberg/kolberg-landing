@@ -204,6 +204,24 @@
         "**/package-lock.json"
       ],
       "name": "lockfile-sync"
+    },
+    {
+      "command": "npx eslint --max-warnings 0",
+      "description": "ESLint (next core-web-vitals + typescript), warnings fail",
+      "excludePatterns": [
+        "**/node_modules/**",
+        ".codeyam/**",
+        ".claude/**"
+      ],
+      "filePatterns": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.mjs",
+        "**/*.js",
+        "eslint.config.mjs",
+        "package.json"
+      ],
+      "name": "eslint"
     }
   ],
   "testCacheIgnorePatterns": [],

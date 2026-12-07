@@ -1001,6 +1001,15 @@
     "testFile": "lib/landing/structuredData.test.ts"
   },
   {
+    "description": "Effect body for the mobile menu open state: toggles the body menu-open class, fades the menu in on the next animation frame, and returns a cleanup that cancels the frame and hides it. Never sets state synchronously in the effect body, per react-hooks/set-state-in-effect.",
+    "filePath": "lib/landing/hooks/useMobileMenu.ts",
+    "name": "syncMenuReveal",
+    "tags": [
+      "landing"
+    ],
+    "testFile": "lib/landing/hooks/useMobileMenu.test.ts"
+  },
+  {
     "description": "Client hook: measures section tops on scroll/resize and returns the active nav key via activeSectionKey.",
     "filePath": "lib/landing/hooks/useActiveSection.ts",
     "name": "useActiveSection",
@@ -1021,7 +1030,8 @@
     ],
     "tags": [
       "kolberg-landing"
-    ]
+    ],
+    "testFile": "lib/landing/hooks/useMobileMenu.test.ts"
   },
   {
     "description": "Client hook for the Difference track: active index from scroll position and jumpTo k smooth scroll; returns trackRef to attach.",

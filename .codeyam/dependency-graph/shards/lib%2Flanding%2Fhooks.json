@@ -11,12 +11,43 @@
       ],
       "name": "useActiveSection"
     },
+    "lib/landing/hooks/useMobileMenu.test.ts::__file_root__": {
+      "filePath": "lib/landing/hooks/useMobileMenu.test.ts",
+      "importedBy": [],
+      "imports": [
+        "lib/landing/hooks/useMobileMenu.ts::MenuRevealDeps",
+        "lib/landing/hooks/useMobileMenu.ts::syncMenuReveal"
+      ],
+      "name": "__file_root__"
+    },
+    "lib/landing/hooks/useMobileMenu.ts::MenuRevealDeps": {
+      "filePath": "lib/landing/hooks/useMobileMenu.ts",
+      "importedBy": [
+        "lib/landing/hooks/useMobileMenu.test.ts::__file_root__",
+        "lib/landing/hooks/useMobileMenu.ts::syncMenuReveal"
+      ],
+      "imports": [],
+      "name": "MenuRevealDeps"
+    },
+    "lib/landing/hooks/useMobileMenu.ts::syncMenuReveal": {
+      "filePath": "lib/landing/hooks/useMobileMenu.ts",
+      "importedBy": [
+        "lib/landing/hooks/useMobileMenu.test.ts::__file_root__",
+        "lib/landing/hooks/useMobileMenu.ts::useMobileMenu"
+      ],
+      "imports": [
+        "lib/landing/hooks/useMobileMenu.ts::MenuRevealDeps"
+      ],
+      "name": "syncMenuReveal"
+    },
     "lib/landing/hooks/useMobileMenu.ts::useMobileMenu": {
       "filePath": "lib/landing/hooks/useMobileMenu.ts",
       "importedBy": [
         "components/landing/SiteHeader.tsx::SiteHeader"
       ],
-      "imports": [],
+      "imports": [
+        "lib/landing/hooks/useMobileMenu.ts::syncMenuReveal"
+      ],
       "name": "useMobileMenu"
     },
     "lib/landing/hooks/useScrollDrivenIndex.ts::useScrollDrivenIndex": {
@@ -59,9 +90,16 @@
         "lib/landing/scrollMath.ts"
       ]
     },
+    "lib/landing/hooks/useMobileMenu.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "lib/landing/hooks/useMobileMenu.ts"
+      ]
+    },
     "lib/landing/hooks/useMobileMenu.ts": {
       "importedBy": [
-        "components/landing/SiteHeader.tsx"
+        "components/landing/SiteHeader.tsx",
+        "lib/landing/hooks/useMobileMenu.test.ts"
       ],
       "imports": []
     },

@@ -305,11 +305,11 @@
     "lib/landing/site.ts::SITE_URL": {
       "filePath": "lib/landing/site.ts",
       "importedBy": [
+        "app/layout.tsx::__file_root__",
         "app/robots.test.ts::__file_root__",
         "app/robots.ts::robots",
         "lib/landing/site.test.ts::__file_root__",
-        "lib/landing/site.ts::absoluteUrl",
-        "app/layout.tsx::__file_root__"
+        "lib/landing/site.ts::absoluteUrl"
       ],
       "imports": [],
       "name": "SITE_URL"
@@ -317,10 +317,10 @@
     "lib/landing/site.ts::__file_root__": {
       "filePath": "lib/landing/site.ts",
       "importedBy": [
+        "app/layout.tsx::__file_root__",
         "lib/landing/site.test.ts::__file_root__",
         "lib/landing/structuredData.test.ts::__file_root__",
-        "lib/landing/structuredData.ts::structuredData",
-        "app/layout.tsx::__file_root__"
+        "lib/landing/structuredData.ts::structuredData"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -355,9 +355,9 @@
     "lib/landing/structuredData.ts::structuredData": {
       "filePath": "lib/landing/structuredData.ts",
       "importedBy": [
+        "components/seo/StructuredData.test.tsx::__file_root__",
         "lib/landing/structuredData.test.ts::__file_root__",
-        "lib/landing/structuredData.ts::structuredDataJson",
-        "components/seo/StructuredData.test.tsx::__file_root__"
+        "lib/landing/structuredData.ts::structuredDataJson"
       ],
       "imports": [
         "lib/landing/content.ts::__file_root__",
@@ -370,8 +370,8 @@
     "lib/landing/structuredData.ts::structuredDataJson": {
       "filePath": "lib/landing/structuredData.ts",
       "importedBy": [
-        "lib/landing/structuredData.test.ts::__file_root__",
-        "components/seo/StructuredData.tsx::StructuredData"
+        "components/seo/StructuredData.tsx::StructuredData",
+        "lib/landing/structuredData.test.ts::__file_root__"
       ],
       "imports": [
         "lib/landing/structuredData.ts::structuredData"
@@ -500,14 +500,14 @@
     },
     "lib/landing/site.ts": {
       "importedBy": [
+        "app/layout.tsx",
         "app/robots.test.ts",
         "app/robots.ts",
         "app/sitemap.test.ts",
         "app/sitemap.ts",
         "lib/landing/site.test.ts",
         "lib/landing/structuredData.test.ts",
-        "lib/landing/structuredData.ts",
-        "app/layout.tsx"
+        "lib/landing/structuredData.ts"
       ],
       "imports": []
     },
@@ -522,9 +522,9 @@
     },
     "lib/landing/structuredData.ts": {
       "importedBy": [
-        "lib/landing/structuredData.test.ts",
         "components/seo/StructuredData.test.tsx",
-        "components/seo/StructuredData.tsx"
+        "components/seo/StructuredData.tsx",
+        "lib/landing/structuredData.test.ts"
       ],
       "imports": [
         "lib/landing/content.ts",
