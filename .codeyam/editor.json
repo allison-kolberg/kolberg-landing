@@ -191,6 +191,14 @@
         "**/*.ts",
         "**/*.tsx"
       ],
+      "inputs": [
+        "**/*.ts",
+        "**/*.tsx",
+        "tsconfig.json",
+        "next-env.d.ts",
+        "package.json",
+        "package-lock.json"
+      ],
       "name": "tsc"
     },
     {
@@ -200,6 +208,10 @@
         "**/node_modules/**"
       ],
       "filePatterns": [
+        "**/package.json",
+        "**/package-lock.json"
+      ],
+      "inputs": [
         "**/package.json",
         "**/package-lock.json"
       ],
@@ -220,6 +232,16 @@
         "**/*.js",
         "eslint.config.mjs",
         "package.json"
+      ],
+      "inputs": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.mjs",
+        "**/*.js",
+        "eslint.config.mjs",
+        "tsconfig.json",
+        "package.json",
+        "package-lock.json"
       ],
       "name": "eslint"
     }

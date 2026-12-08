@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-12-08T20:01:43Z",
+  "title": "Let code checks skip when their files are unchanged",
+  "feature": "Let code checks skip when their files are unchanged",
+  "type": "feature",
+  "userRequest": "## Summary\n\nThe project's three automatic code checks (`tsc`, `eslint`, `lockfile-sync`) declare no `inputs`, so the editor treats them as \"always runs\": they re-run at every gate instead of being credited as passing when the files they read have not changed. `codeyam-editor editor config-query` reports a `noInputs` advisory for all three, each with a suggested inputs list. This plan declares those inputs. Evidence (speed review 2026-12-07, `.codeyam/analysis/speed/2026-12-07.md`): `check-lockfile-sync` ran 58 times in 14 days (~1 s each); `tsc`/`eslint` are not timed separately. Estimated saving: under a minute per session (estimate, not measured). Tests owed per edit are unaffected (—).\n\n## Key Decisions\n\n- Use the advisory's suggested inputs as the starting point, then add every other file each check reads. A missing input makes a check skip when it should not have, which is worse than the current over-running. So `tsc` also needs `tsconfig.json` and `next-env.d.ts`, and `eslint` needs `eslint.config.mjs`, `package.json` and `tsconfig.json`, which its TypeScript rules read.\n- Change the config through the editor's config commands where they exist. Only if no command covers `inputs`, edit `.codeyam/editor.json` with Edit.\n- No source code or test changes.\n\n## Implementation\n\n### 1. Declare inputs on the three static checks\n\n**File**: `.codeyam/editor.json`\n\n- `tsc`: `inputs` = `**/*.ts`, `**/*.tsx`, `tsconfig.json`, `next-env.d.ts`, `package.json`\n- `eslint`: `inputs` = `**/*.ts`, `**/*.tsx`, `**/*.mjs`, `**/*.js`, `eslint.config.mjs`, `package.json`, `tsconfig.json`\n- `lockfile-sync`: `inputs` = `**/package.json`, `**/package-lock.json`\n\n### 2. Verify\n\nRun `codeyam-editor editor config-query --format json` and confirm the `noInputs` advisories are gone. Run each check once to confirm it still passes, then run again with no changes and confirm it is credited (skipped) rather than re-run.\n\n## Reused existing code\n\n- The `noInputs` advisory and its `suggestedInputs`, reported by `codeyam-editor editor config-query`\n\nDone when `config-query` reports 0 `noInputs` advisories (currently 3).\n\n## Scenarios to Demonstrate\n\n- None. This is a configuration-only change with no visual effect.",
+  "description": "Declared an inputs list on the three static checks (tsc, eslint, lockfile-sync) in .codeyam/editor.json, so the editor can skip a check whose files are unchanged instead of re-running it at every gate. tsc and eslint also watch tsconfig.json and package-lock.json, beyond the plan's lists, so a dependency or compiler-config change still re-runs them. Config only: no app source or tests changed. config-query reports 0 noInputs advisories (was 3), and all three checks pass. Scope verdict: delivered both deliverables, declare inputs on the three static checks and verify; none deferred. Both were resolved by the agent. Follow-up: skipping was observed only as a diff-scoped skip with nothing changed, not yet as a later gate reusing an earlier pass.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/editor.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/perf--let-code-checks-skip-when-their-files-are-unchanged.md\t.codeyam/plans/completed/perf--let-code-checks-skip-when-their-files-are-unchanged.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/project-deliverables.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    }
+  ],
+  "generated": {
+    "testCache": 3,
+    "dependencyGraph": 1
+  },
+  "testResults": {
+    "total": 109,
+    "passed": 109,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 109,
+        "passed": 109
+      }
+    ]
+  }
+}

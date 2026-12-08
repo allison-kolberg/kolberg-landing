@@ -1,0 +1,23 @@
+{
+  "claimStartedAt": "2026-12-08T16:09:37Z",
+  "completedAt": "2026-12-08T20:01:43Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.7",
+    "currentStep": "backend-step14",
+    "machine": "codeyam-editor-codeyam-editor-10",
+    "originId": "15b08c07-3212-449e-98ee-1f0d0e6aba0d",
+    "pid": 1805253,
+    "priority": 0,
+    "selectedPlan": "perf--let-code-checks-skip-when-their-files-are-unchanged",
+    "sessionId": "2e2bcda0-7f01-4d9b-9108-567878851e22",
+    "startedAt": "2026-12-08T16:09:37Z"
+  },
+  "createdAt": "2026-12-07T22:17:02Z",
+  "deliverables": [],
+  "journalTimestamp": "2026-12-08T20:01:43Z",
+  "mode": "backend",
+  "planFile": "completed/perf--let-code-checks-skip-when-their-files-are-unchanged.md",
+  "slug": "perf--let-code-checks-skip-when-their-files-are-unchanged",
+  "title": "perf -- Let code checks skip when their files are unchanged"
+}

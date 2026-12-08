@@ -543,6 +543,46 @@
       "fromPlan": {
         "slug": "seo-and-aeo-setup-without-copy-changes"
       }
+    },
+    {
+      "id": "plan-1-684d-declare-inputs-on-the-three-static",
+      "text": "1. Declare inputs on the three static checks",
+      "status": "delivered",
+      "resolvedAt": "2026-12-08T20:01:39.337271161+00:00",
+      "resolvedInFeature": "Let code checks skip when their files are unchanged",
+      "planSlug": null,
+      "note": "inputs declared on tsc, eslint and lockfile-sync via configure-static-check",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "perf--let-code-checks-skip-when-their-files-are-unchanged"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "value": ".codeyam/editor.json"
+        }
+      ]
+    },
+    {
+      "id": "plan-2-684d-verify",
+      "text": "2. Verify",
+      "status": "delivered",
+      "resolvedAt": "2026-12-08T20:01:39.384042095+00:00",
+      "resolvedInFeature": "Let code checks skip when their files are unchanged",
+      "planSlug": null,
+      "note": "config-query reports 0 noInputs advisories; verify-build --all passed 3/3; with no matching changes verify-build skipped all three. Reuse of an earlier pass at a later gate not separately observed, recorded as a follow-up approval deviation",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "perf--let-code-checks-skip-when-their-files-are-unchanged"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "value": ".codeyam/editor.json"
+        }
+      ]
     }
   ]
 }
