@@ -130,7 +130,7 @@
       "status": "pending",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 3
+      "sightings": 4
     },
     {
       "id": "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits",
@@ -145,7 +145,7 @@
       "status": "pending",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 3
+      "sightings": 4
     }
   ],
   "rounds": [
@@ -255,6 +255,15 @@
       "proposedIds": [
         "finish-new-file-actions-deploy-pages-exists-from-host-the-kla-site-on-github-pages-at-kolbergle",
         "finish-new-file-components-landing-inquiry-inquiryembed-tsx-exists-from-inquiry-page-with-an-on",
+        "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
+        "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits"
+      ]
+    },
+    {
+      "at": "2026-12-08T20:03:14.379484806+00:00",
+      "feature": "Code checks skip when their files are unchanged",
+      "notes": "Config-only perf plan: added inputs to tsc, eslint and lockfile-sync in .codeyam/editor.json. Finalize ran all three because there was no recorded pass yet; their passes are now recorded, so the next gate with unchanged inputs should credi…",
+      "proposedIds": [
         "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
         "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits"
       ]
