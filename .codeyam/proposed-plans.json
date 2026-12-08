@@ -127,10 +127,14 @@
       "source": "deferred-deliverable",
       "deliverableId": "plan-1-question-model-and-submission-payload",
       "prefix": "ne",
-      "status": "pending",
+      "status": "ignored",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 4
+      "sightings": 4,
+      "decidedAt": "2026-12-08T20:03:34Z",
+      "sightingsAtDecision": 4,
+      "offeredCount": 1,
+      "lastOfferedAt": "2026-12-08T20:03:25.143784271+00:00"
     },
     {
       "id": "finish-the-form-component-from-inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits",

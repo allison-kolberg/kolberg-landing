@@ -324,11 +324,11 @@
       "id": "plan-1-question-model-and-submission-payload",
       "text": "1. Question model and submission payload",
       "status": "dropped",
-      "resolvedAt": "2026-12-01T21:22:34.895363580+00:00",
-      "resolvedInFeature": "ne -- Inquiry page with an on-brand multi-step intake form that submits to Allison's Google Form",
+      "resolvedAt": "2026-12-08T20:03:34.091509005+00:00",
+      "resolvedInFeature": null,
       "planSlug": null,
       "note": "Superseded: the user asked (Dec 1, previous conversation) to embed Allison's live Google Form instead of the custom native form; InquiryForm was deleted at their request.",
-      "decidedBy": "agent",
+      "decidedBy": "user",
       "track": "build",
       "fromPlan": {
         "slug": "ne--inquiry-page-with-an-on-brand-multi-step-intake-form-that-submits-to-allison-s-google-form"
