@@ -108,10 +108,14 @@
       "source": "deferred-deliverable",
       "deliverableId": "plan-file-components-landing-inquiry",
       "prefix": "ne",
-      "status": "pending",
+      "status": "ignored",
       "proposedAt": "2026-12-07T20:49:28.109328168+00:00",
       "kind": "feature",
-      "sightings": 3
+      "sightings": 3,
+      "decidedAt": "2026-12-08T15:13:13Z",
+      "sightingsAtDecision": 3,
+      "offeredCount": 1,
+      "lastOfferedAt": "2026-12-08T15:04:01.416742244+00:00"
     },
     {
       "id": "finish-question-model-and-submission-payload-from-inquiry-page-with-an-on-brand-multi-step-intake",
